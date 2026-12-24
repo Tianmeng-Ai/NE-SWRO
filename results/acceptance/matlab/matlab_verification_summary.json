@@ -1,0 +1,2109 @@
+{
+  "generated_at_utc": "2026-12-23T07:26:34Z",
+  "matlab_version": "24.2.0.2712019 (R2024b)",
+  "algorithm_version": "acceptance-3.0.0",
+  "scope": "MATLAB independent re-computation of model equations, battery states and acceptance metrics; Simulink cross-platform comparison",
+  "case_results": [
+    {
+      "scenario": "summer_clear",
+      "rows": 288,
+      "dt_h": 0.083333333333333329,
+      "signal_max_abs_error": {
+        "p_pv_kw": 4.9097281795695835E-11,
+        "p_wind_kw": 4.9311665861750953E-11,
+        "p_re_available_kw": 4.9794834922067821E-11,
+        "p_re_kw": 4.9794834922067821E-11,
+        "p_export_curtail_kw": 4.7790216228804638E-11,
+        "permeate_m3_h": 4.9581672101339791E-11,
+        "sec_kwh_m3": 4.9706905258517509E-11,
+        "permeate_tds_mg_l": 4.9922732614504639E-11,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "soc_next": 4.9925341638612508E-11,
+        "soh_next": 4.9741544216885814E-11,
+        "p_bess_loss_kw": 5.1194604111515218E-11,
+        "p_bess_aux_kw": 0,
+        "throughput_next_kwh": 8.1172402133233845E-11,
+        "forecast_kw": 7.7818640420446172E-11,
+        "physical_power_balance_kw": 1.0004441719502211E-10,
+        "export_limit_kw": 0
+      },
+      "physical_power_balance_max_abs_kw": 1.0004441719502211E-10,
+      "metrics_max_abs_error": 4.7862158680800349E-11,
+      "metrics_max_normalized_error": 2.8421709430404007E-8,
+      "electrical_screening_max_abs_error": 0,
+      "checks_match_python": true,
+      "mismatched_checks": [],
+      "status_python": "PASS",
+      "status_matlab": "PASS",
+      "all_checks_pass": true,
+      "metrics_comparison": [
+        {
+          "metric": "cv_baseline",
+          "python_value": 0.71070248698917948,
+          "matlab_value": 0.71070248698917871,
+          "abs_error": 7.7715611723760958E-16,
+          "normalized_error": 1.0935041476074669E-15
+        },
+        {
+          "metric": "cv_optimized",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "cv_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_rms_baseline_kw",
+          "python_value": 87.05300257099438,
+          "matlab_value": 87.0530025709946,
+          "abs_error": 2.1316282072803006E-13,
+          "normalized_error": 2.4486555826054279E-15
+        },
+        {
+          "metric": "ramp_rms_optimized_kw",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "renewable_available_energy_kwh",
+          "python_value": 10348.997867253385,
+          "matlab_value": 10348.997867253433,
+          "abs_error": 4.7293724492192268E-11,
+          "normalized_error": 4.56988445633374E-15
+        },
+        {
+          "metric": "renewable_usable_energy_kwh",
+          "python_value": 10259.782418231009,
+          "matlab_value": 10259.782418231043,
+          "abs_error": 3.4560798667371273E-11,
+          "normalized_error": 3.368570332052933E-15
+        },
+        {
+          "metric": "ro_energy_kwh",
+          "python_value": 8640,
+          "matlab_value": 8640,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "grid_energy_kwh",
+          "python_value": 925.0809372246058,
+          "matlab_value": 925.0809372246,
+          "abs_error": 5.7980287238024175E-12,
+          "normalized_error": 6.2675907485429893E-15
+        },
+        {
+          "metric": "grid_energy_share",
+          "python_value": 0.10706955291951456,
+          "matlab_value": 0.10706955291951389,
+          "abs_error": 6.6613381477509392E-16,
+          "normalized_error": 6.2215055224507617E-15
+        },
+        {
+          "metric": "bus_curtailment_kwh",
+          "python_value": 2841.166236585319,
+          "matlab_value": 2841.1662365853081,
+          "abs_error": 1.0913936421275139E-11,
+          "normalized_error": 3.8413579187088155E-15
+        },
+        {
+          "metric": "export_limit_curtailment_kwh",
+          "python_value": 89.2154490223769,
+          "matlab_value": 89.215449022391653,
+          "abs_error": 1.475086719437968E-11,
+          "normalized_error": 1.6533983022021094E-13
+        },
+        {
+          "metric": "curtailment_kwh",
+          "python_value": 2930.381685607696,
+          "matlab_value": 2930.3816856076996,
+          "abs_error": 3.637978807091713E-12,
+          "normalized_error": 1.2414692683070319E-15
+        },
+        {
+          "metric": "renewable_utilization",
+          "python_value": 0.71684391830052463,
+          "matlab_value": 0.71684391830052552,
+          "abs_error": 8.8817841970012523E-16,
+          "normalized_error": 1.2390122829050375E-15
+        },
+        {
+          "metric": "water_production_m3",
+          "python_value": 2145.2102460478072,
+          "matlab_value": 2145.2102460477831,
+          "abs_error": 2.4101609596982598E-11,
+          "normalized_error": 1.123508040360417E-14
+        },
+        {
+          "metric": "mean_sec_kwh_m3",
+          "python_value": 4.0275772577153042,
+          "matlab_value": 4.0275772577153495,
+          "abs_error": 4.5297099404706387E-14,
+          "normalized_error": 1.1246736314724788E-14
+        },
+        {
+          "metric": "battery_loss_kwh",
+          "python_value": 135.68890067717069,
+          "matlab_value": 135.68890067715833,
+          "abs_error": 1.2363443602225743E-11,
+          "normalized_error": 9.1116101173527017E-14
+        },
+        {
+          "metric": "battery_auxiliary_kwh",
+          "python_value": 48,
+          "matlab_value": 48,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_throughput_kwh",
+          "python_value": 2588.2072613996097,
+          "matlab_value": 2588.207261399632,
+          "abs_error": 2.2282620193436742E-11,
+          "normalized_error": 8.6092874113130728E-15
+        },
+        {
+          "metric": "battery_equivalent_cycles",
+          "python_value": 1.0784196922498375,
+          "matlab_value": 1.0784196922498466,
+          "abs_error": 9.1038288019262836E-15,
+          "normalized_error": 8.4418235936823E-15
+        },
+        {
+          "metric": "battery_soh_end",
+          "python_value": 0.999978431606155,
+          "matlab_value": 0.999978431606155,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "water_shortage_volume_m3",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "max_power_balance_residual_kw",
+          "python_value": 2.8421709430404007E-14,
+          "matlab_value": 0,
+          "abs_error": 2.8421709430404007E-14,
+          "normalized_error": 2.8421709430404007E-8
+        },
+        {
+          "metric": "soc_min",
+          "python_value": 0.15,
+          "matlab_value": 0.15,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "soc_max",
+          "python_value": 0.89999166666666663,
+          "matlab_value": 0.8999916667,
+          "abs_error": 3.33333360913457E-11,
+          "normalized_error": 3.7037383040227076E-11
+        },
+        {
+          "metric": "tank_min_m3",
+          "python_value": 614.0347791407479,
+          "matlab_value": 614.0347791407,
+          "abs_error": 4.7862158680800349E-11,
+          "normalized_error": 7.7946983308952721E-14
+        },
+        {
+          "metric": "permeate_tds_max_mg_l",
+          "python_value": 91.824863631869334,
+          "matlab_value": 91.8248636319,
+          "abs_error": 3.0667024475405924E-11,
+          "normalized_error": 3.3397299230796166E-13
+        }
+      ]
+    },
+    {
+      "scenario": "summer_cloudy",
+      "rows": 288,
+      "dt_h": 0.083333333333333329,
+      "signal_max_abs_error": {
+        "p_pv_kw": 4.9965365178650245E-11,
+        "p_wind_kw": 5.0022208597511053E-11,
+        "p_re_available_kw": 5.0022208597511053E-11,
+        "p_re_kw": 5.0022208597511053E-11,
+        "p_export_curtail_kw": 4.9155346459883731E-11,
+        "permeate_m3_h": 4.9865889195643831E-11,
+        "sec_kwh_m3": 4.9761084142119216E-11,
+        "permeate_tds_mg_l": 4.9965365178650245E-11,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "soc_next": 4.9819814940121887E-11,
+        "soh_next": 4.948674803273434E-11,
+        "p_bess_loss_kw": 6.5878857924417389E-11,
+        "p_bess_aux_kw": 0,
+        "throughput_next_kwh": 1.1573320080060512E-10,
+        "forecast_kw": 8.3304030340514146E-11,
+        "physical_power_balance_kw": 1.0015810403274372E-10,
+        "export_limit_kw": 0
+      },
+      "physical_power_balance_max_abs_kw": 1.0015810403274372E-10,
+      "metrics_max_abs_error": 6.8666849983856082E-11,
+      "metrics_max_normalized_error": 2.8421709430404007E-8,
+      "electrical_screening_max_abs_error": 4.929390229335695E-14,
+      "checks_match_python": true,
+      "mismatched_checks": [],
+      "status_python": "PASS",
+      "status_matlab": "PASS",
+      "all_checks_pass": true,
+      "metrics_comparison": [
+        {
+          "metric": "cv_baseline",
+          "python_value": 0.406960257163872,
+          "matlab_value": 0.40696025716386952,
+          "abs_error": 2.4980018054066022E-15,
+          "normalized_error": 6.1381959575495442E-15
+        },
+        {
+          "metric": "cv_optimized",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "cv_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_rms_baseline_kw",
+          "python_value": 98.570170225903482,
+          "matlab_value": 98.570170225903325,
+          "abs_error": 1.5631940186722204E-13,
+          "normalized_error": 1.585869249378069E-15
+        },
+        {
+          "metric": "ramp_rms_optimized_kw",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "renewable_available_energy_kwh",
+          "python_value": 15512.233989205444,
+          "matlab_value": 15512.233989205433,
+          "abs_error": 1.0913936421275139E-11,
+          "normalized_error": 7.0356961021022895E-16
+        },
+        {
+          "metric": "renewable_usable_energy_kwh",
+          "python_value": 14805.172144270866,
+          "matlab_value": 14805.172144270868,
+          "abs_error": 1.8189894035458565E-12,
+          "normalized_error": 1.2286175302931198E-16
+        },
+        {
+          "metric": "ro_energy_kwh",
+          "python_value": 8640,
+          "matlab_value": 8640,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "grid_energy_kwh",
+          "python_value": 195.59345476357055,
+          "matlab_value": 195.5934547635583,
+          "abs_error": 1.2249756764504127E-11,
+          "normalized_error": 6.2628664028207831E-14
+        },
+        {
+          "metric": "grid_energy_share",
+          "python_value": 0.022638131338376222,
+          "matlab_value": 0.022638131338374803,
+          "abs_error": 1.4190038033490282E-15,
+          "normalized_error": 6.268202008986179E-14
+        },
+        {
+          "metric": "bus_curtailment_kwh",
+          "python_value": 5838.0483268355038,
+          "matlab_value": 5838.0483268355,
+          "abs_error": 3.637978807091713E-12,
+          "normalized_error": 6.2314982737795672E-16
+        },
+        {
+          "metric": "export_limit_curtailment_kwh",
+          "python_value": 707.06184493457681,
+          "matlab_value": 707.06184493456669,
+          "abs_error": 1.0118128557223827E-11,
+          "normalized_error": 1.4310104030800927E-14
+        },
+        {
+          "metric": "curtailment_kwh",
+          "python_value": 6545.11017177008,
+          "matlab_value": 6545.1101717700667,
+          "abs_error": 1.3642420526593924E-11,
+          "normalized_error": 2.0843683556978882E-15
+        },
+        {
+          "metric": "renewable_utilization",
+          "python_value": 0.57806785429328555,
+          "matlab_value": 0.57806785429328611,
+          "abs_error": 5.5511151231257827E-16,
+          "normalized_error": 9.60287807373803E-16
+        },
+        {
+          "metric": "water_production_m3",
+          "python_value": 2074.8839239236313,
+          "matlab_value": 2074.883923923675,
+          "abs_error": 4.3655745685100555E-11,
+          "normalized_error": 2.1040090571691837E-14
+        },
+        {
+          "metric": "mean_sec_kwh_m3",
+          "python_value": 4.1640883619463649,
+          "matlab_value": 4.164088361946277,
+          "abs_error": 8.79296635503124E-14,
+          "normalized_error": 2.1116185802842232E-14
+        },
+        {
+          "metric": "battery_loss_kwh",
+          "python_value": 118.77230284004477,
+          "matlab_value": 118.77230284005,
+          "abs_error": 5.2295945351943374E-12,
+          "normalized_error": 4.403042132000449E-14
+        },
+        {
+          "metric": "battery_auxiliary_kwh",
+          "python_value": 48,
+          "matlab_value": 48,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_throughput_kwh",
+          "python_value": 2273.5100802306497,
+          "matlab_value": 2273.5100802307184,
+          "abs_error": 6.8666849983856082E-11,
+          "normalized_error": 3.020301100969377E-14
+        },
+        {
+          "metric": "battery_equivalent_cycles",
+          "python_value": 0.94729586676277067,
+          "matlab_value": 0.94729586676279931,
+          "abs_error": 2.8643754035329039E-14,
+          "normalized_error": 3.02373894369606E-14
+        },
+        {
+          "metric": "battery_soh_end",
+          "python_value": 0.9999810540826648,
+          "matlab_value": 0.99998105408266469,
+          "abs_error": 1.1102230246251565E-16,
+          "normalized_error": 1.1102440592173244E-16
+        },
+        {
+          "metric": "water_shortage_volume_m3",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "max_power_balance_residual_kw",
+          "python_value": 2.8421709430404007E-14,
+          "matlab_value": 0,
+          "abs_error": 2.8421709430404007E-14,
+          "normalized_error": 2.8421709430404007E-8
+        },
+        {
+          "metric": "soc_min",
+          "python_value": 0.15,
+          "matlab_value": 0.15,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "soc_max",
+          "python_value": 0.89999166666666663,
+          "matlab_value": 0.8999916667,
+          "abs_error": 3.33333360913457E-11,
+          "normalized_error": 3.7037383040227076E-11
+        },
+        {
+          "metric": "tank_min_m3",
+          "python_value": 564.88392392363176,
+          "matlab_value": 564.8839239236,
+          "abs_error": 3.1718627724330872E-11,
+          "normalized_error": 5.6150699959765544E-14
+        },
+        {
+          "metric": "permeate_tds_max_mg_l",
+          "python_value": 93.999999999998,
+          "matlab_value": 94,
+          "abs_error": 2.0037305148434825E-12,
+          "normalized_error": 2.131628207280346E-14
+        }
+      ]
+    },
+    {
+      "scenario": "winter_gusty",
+      "rows": 288,
+      "dt_h": 0.083333333333333329,
+      "signal_max_abs_error": {
+        "p_pv_kw": 4.9340087571181357E-11,
+        "p_wind_kw": 4.9794834922067821E-11,
+        "p_re_available_kw": 4.9794834922067821E-11,
+        "p_re_kw": 4.9794834922067821E-11,
+        "p_export_curtail_kw": 4.9396930990042165E-11,
+        "permeate_m3_h": 0,
+        "sec_kwh_m3": 4.4444448121794267E-11,
+        "permeate_tds_mg_l": 4.9936943469219841E-11,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "soc_next": 4.8696602306108616E-11,
+        "soh_next": 4.9970139137656133E-11,
+        "p_bess_loss_kw": 5.09017272776191E-11,
+        "p_bess_aux_kw": 0,
+        "throughput_next_kwh": 9.3677954282611609E-11,
+        "forecast_kw": 8.5947249317541718E-11,
+        "physical_power_balance_kw": 1.0010126061388291E-10,
+        "export_limit_kw": 0
+      },
+      "physical_power_balance_max_abs_kw": 1.0010126061388291E-10,
+      "metrics_max_abs_error": 4.1382008930668235E-11,
+      "metrics_max_normalized_error": 5.4623292330141342E-11,
+      "electrical_screening_max_abs_error": 0,
+      "checks_match_python": true,
+      "mismatched_checks": [],
+      "status_python": "PASS",
+      "status_matlab": "PASS",
+      "all_checks_pass": true,
+      "metrics_comparison": [
+        {
+          "metric": "cv_baseline",
+          "python_value": 0.1924521812096836,
+          "matlab_value": 0.19245218120968394,
+          "abs_error": 3.3306690738754696E-16,
+          "normalized_error": 1.730647609676393E-15
+        },
+        {
+          "metric": "cv_optimized",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "cv_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_rms_baseline_kw",
+          "python_value": 78.210770274766986,
+          "matlab_value": 78.210770274766134,
+          "abs_error": 8.5265128291212022E-13,
+          "normalized_error": 1.0901967592399608E-14
+        },
+        {
+          "metric": "ramp_rms_optimized_kw",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "renewable_available_energy_kwh",
+          "python_value": 19334.359283895752,
+          "matlab_value": 19334.359283895741,
+          "abs_error": 1.0913936421275139E-11,
+          "normalized_error": 5.6448399768621912E-16
+        },
+        {
+          "metric": "renewable_usable_energy_kwh",
+          "python_value": 18608.389347532637,
+          "matlab_value": 18608.389347532626,
+          "abs_error": 1.0913936421275139E-11,
+          "normalized_error": 5.8650623745263918E-16
+        },
+        {
+          "metric": "ro_energy_kwh",
+          "python_value": 8640,
+          "matlab_value": 8640,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "grid_energy_kwh",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "grid_energy_share",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "bus_curtailment_kwh",
+          "python_value": 9440.2846558382953,
+          "matlab_value": 9440.2846558382989,
+          "abs_error": 3.637978807091713E-12,
+          "normalized_error": 3.8536749046458296E-16
+        },
+        {
+          "metric": "export_limit_curtailment_kwh",
+          "python_value": 725.96993636311583,
+          "matlab_value": 725.96993636311663,
+          "abs_error": 7.9580786405131221E-13,
+          "normalized_error": 1.0961994763007167E-15
+        },
+        {
+          "metric": "curtailment_kwh",
+          "python_value": 10166.254592201411,
+          "matlab_value": 10166.254592201416,
+          "abs_error": 5.4569682106375694E-12,
+          "normalized_error": 5.3677272796449929E-16
+        },
+        {
+          "metric": "renewable_utilization",
+          "python_value": 0.474187148230496,
+          "matlab_value": 0.47418714823049546,
+          "abs_error": 5.5511151231257827E-16,
+          "normalized_error": 1.1706591255879967E-15
+        },
+        {
+          "metric": "water_production_m3",
+          "python_value": 1944,
+          "matlab_value": 1944,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "mean_sec_kwh_m3",
+          "python_value": 4.4444444444444446,
+          "matlab_value": 4.4444444444444446,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_loss_kwh",
+          "python_value": 60.115632372956327,
+          "matlab_value": 60.115632372933334,
+          "abs_error": 2.2993162929196842E-11,
+          "normalized_error": 3.82482259964391E-13
+        },
+        {
+          "metric": "battery_auxiliary_kwh",
+          "python_value": 48,
+          "matlab_value": 48,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_throughput_kwh",
+          "python_value": 1127.6718062391246,
+          "matlab_value": 1127.6718062390833,
+          "abs_error": 4.1382008930668235E-11,
+          "normalized_error": 3.6696855150330069E-14
+        },
+        {
+          "metric": "battery_equivalent_cycles",
+          "python_value": 0.46986325259963524,
+          "matlab_value": 0.46986325259961803,
+          "abs_error": 1.7208456881689926E-14,
+          "normalized_error": 3.6624393983738589E-14
+        },
+        {
+          "metric": "battery_soh_end",
+          "python_value": 0.999990602734948,
+          "matlab_value": 0.999990602734948,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "water_shortage_volume_m3",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "max_power_balance_residual_kw",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "soc_min",
+          "python_value": 0.56786253193101854,
+          "matlab_value": 0.5678625319,
+          "abs_error": 3.1018521085002249E-11,
+          "normalized_error": 5.4623292330141342E-11
+        },
+        {
+          "metric": "soc_max",
+          "python_value": 0.89999166666666663,
+          "matlab_value": 0.8999916667,
+          "abs_error": 3.33333360913457E-11,
+          "normalized_error": 3.7037383040227076E-11
+        },
+        {
+          "metric": "tank_min_m3",
+          "python_value": 434.00000000000017,
+          "matlab_value": 434,
+          "abs_error": 1.7053025658242404E-13,
+          "normalized_error": 3.9292685848484786E-16
+        },
+        {
+          "metric": "permeate_tds_max_mg_l",
+          "python_value": 86.499999999998153,
+          "matlab_value": 86.5,
+          "abs_error": 1.8474111129762605E-12,
+          "normalized_error": 2.1357353907240462E-14
+        }
+      ]
+    },
+    {
+      "scenario": "transition_variable",
+      "rows": 288,
+      "dt_h": 0.083333333333333329,
+      "signal_max_abs_error": {
+        "p_pv_kw": 4.9681148084346205E-11,
+        "p_wind_kw": 4.9737991503207013E-11,
+        "p_re_available_kw": 4.96598318022734E-11,
+        "p_re_kw": 4.96598318022734E-11,
+        "p_export_curtail_kw": 4.8608228553348454E-11,
+        "permeate_m3_h": 0,
+        "sec_kwh_m3": 4.4444448121794267E-11,
+        "permeate_tds_mg_l": 4.9880100050359033E-11,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "soc_next": 4.98114882674372E-11,
+        "soh_next": 4.9744874885959689E-11,
+        "p_bess_loss_kw": 5.1393556077528046E-11,
+        "p_bess_aux_kw": 0,
+        "throughput_next_kwh": 6.3209881773218513E-11,
+        "forecast_kw": 7.9012352216523141E-11,
+        "physical_power_balance_kw": 1.0004441719502211E-10,
+        "export_limit_kw": 0
+      },
+      "physical_power_balance_max_abs_kw": 1.0004441719502211E-10,
+      "metrics_max_abs_error": 4.9112713895738125E-11,
+      "metrics_max_normalized_error": 1.4210854715202004E-8,
+      "electrical_screening_max_abs_error": 4.6407322429331543E-14,
+      "checks_match_python": true,
+      "mismatched_checks": [],
+      "status_python": "PASS",
+      "status_matlab": "PASS",
+      "all_checks_pass": true,
+      "metrics_comparison": [
+        {
+          "metric": "cv_baseline",
+          "python_value": 0.57849199904172244,
+          "matlab_value": 0.578491999041724,
+          "abs_error": 1.5543122344752192E-15,
+          "normalized_error": 2.6868344541496725E-15
+        },
+        {
+          "metric": "cv_optimized",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "cv_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_rms_baseline_kw",
+          "python_value": 121.11776794994667,
+          "matlab_value": 121.11776794994682,
+          "abs_error": 1.5631940186722204E-13,
+          "normalized_error": 1.2906397179629571E-15
+        },
+        {
+          "metric": "ramp_rms_optimized_kw",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "renewable_available_energy_kwh",
+          "python_value": 12207.359282050675,
+          "matlab_value": 12207.359282050626,
+          "abs_error": 4.9112713895738125E-11,
+          "normalized_error": 4.023205409211798E-15
+        },
+        {
+          "metric": "renewable_usable_energy_kwh",
+          "python_value": 11637.539998842418,
+          "matlab_value": 11637.539998842392,
+          "abs_error": 2.5465851649641991E-11,
+          "normalized_error": 2.1882504079191194E-15
+        },
+        {
+          "metric": "ro_energy_kwh",
+          "python_value": 8640,
+          "matlab_value": 8640,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "grid_energy_kwh",
+          "python_value": 189.9798382952612,
+          "matlab_value": 189.97983829526666,
+          "abs_error": 5.4569682106375694E-12,
+          "normalized_error": 2.8723933337370813E-14
+        },
+        {
+          "metric": "grid_energy_share",
+          "python_value": 0.021988407210099675,
+          "matlab_value": 0.021988407210100307,
+          "abs_error": 6.3143934525555778E-16,
+          "normalized_error": 2.8716920658333369E-14
+        },
+        {
+          "metric": "bus_curtailment_kwh",
+          "python_value": 3373.2856003440356,
+          "matlab_value": 3373.2856003440338,
+          "abs_error": 1.8189894035458565E-12,
+          "normalized_error": 5.3923373797947637E-16
+        },
+        {
+          "metric": "export_limit_curtailment_kwh",
+          "python_value": 569.81928320825682,
+          "matlab_value": 569.81928320823329,
+          "abs_error": 2.3533175408374518E-11,
+          "normalized_error": 4.129936648664388E-14
+        },
+        {
+          "metric": "curtailment_kwh",
+          "python_value": 3943.1048835522924,
+          "matlab_value": 3943.104883552267,
+          "abs_error": 2.5465851649641991E-11,
+          "normalized_error": 6.4583246963241144E-15
+        },
+        {
+          "metric": "renewable_utilization",
+          "python_value": 0.67698952800134982,
+          "matlab_value": 0.67698952800135048,
+          "abs_error": 6.6613381477509392E-16,
+          "normalized_error": 9.83964725040423E-16
+        },
+        {
+          "metric": "water_production_m3",
+          "python_value": 1944,
+          "matlab_value": 1944,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "mean_sec_kwh_m3",
+          "python_value": 4.4444444444444446,
+          "matlab_value": 4.4444444444444446,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_loss_kwh",
+          "python_value": 189.28578799944927,
+          "matlab_value": 189.28578799944995,
+          "abs_error": 6.8212102632969618E-13,
+          "normalized_error": 3.6036568489319482E-15
+        },
+        {
+          "metric": "battery_auxiliary_kwh",
+          "python_value": 48,
+          "matlab_value": 48,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_throughput_kwh",
+          "python_value": 3628.6735562353724,
+          "matlab_value": 3628.6735562353751,
+          "abs_error": 2.7284841053187847E-12,
+          "normalized_error": 7.519232752778941E-16
+        },
+        {
+          "metric": "battery_equivalent_cycles",
+          "python_value": 1.5119473150980718,
+          "matlab_value": 1.5119473150980729,
+          "abs_error": 1.1102230246251565E-15,
+          "normalized_error": 7.3430007351356843E-16
+        },
+        {
+          "metric": "battery_soh_end",
+          "python_value": 0.99996976105369806,
+          "matlab_value": 0.99996976105369806,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "water_shortage_volume_m3",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "max_power_balance_residual_kw",
+          "python_value": 1.4210854715202004E-14,
+          "matlab_value": 0,
+          "abs_error": 1.4210854715202004E-14,
+          "normalized_error": 1.4210854715202004E-8
+        },
+        {
+          "metric": "soc_min",
+          "python_value": 0.15,
+          "matlab_value": 0.15,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "soc_max",
+          "python_value": 0.89999166666666663,
+          "matlab_value": 0.8999916667,
+          "abs_error": 3.33333360913457E-11,
+          "normalized_error": 3.7037383040227076E-11
+        },
+        {
+          "metric": "tank_min_m3",
+          "python_value": 434.00000000000017,
+          "matlab_value": 434,
+          "abs_error": 1.7053025658242404E-13,
+          "normalized_error": 3.9292685848484786E-16
+        },
+        {
+          "metric": "permeate_tds_max_mg_l",
+          "python_value": 88.9999999999981,
+          "matlab_value": 89,
+          "abs_error": 1.9042545318370685E-12,
+          "normalized_error": 2.139611833524842E-14
+        }
+      ]
+    },
+    {
+      "scenario": "extreme_cutout",
+      "rows": 288,
+      "dt_h": 0.083333333333333329,
+      "signal_max_abs_error": {
+        "p_pv_kw": 4.9240611588174943E-11,
+        "p_wind_kw": 4.6497916628140956E-11,
+        "p_re_available_kw": 4.9240611588174943E-11,
+        "p_re_kw": 4.9240611588174943E-11,
+        "p_export_curtail_kw": 4.6476600346068153E-11,
+        "permeate_m3_h": 4.8515857997699641E-11,
+        "sec_kwh_m3": 4.9611870167609595E-11,
+        "permeate_tds_mg_l": 4.9979576033365447E-11,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "soc_next": 4.9333814811092225E-11,
+        "soh_next": 4.9771298193945768E-11,
+        "p_bess_loss_kw": 1.36081368395935E-10,
+        "p_bess_aux_kw": 0,
+        "throughput_next_kwh": 5.0249582272954285E-11,
+        "forecast_kw": 7.6255446401773952E-11,
+        "physical_power_balance_kw": 9.99804683488037E-11,
+        "export_limit_kw": 0
+      },
+      "physical_power_balance_max_abs_kw": 9.99804683488037E-11,
+      "metrics_max_abs_error": 4.18367562815547E-11,
+      "metrics_max_normalized_error": 1.4210854715202004E-8,
+      "electrical_screening_max_abs_error": 0,
+      "checks_match_python": true,
+      "mismatched_checks": [],
+      "status_python": "PASS",
+      "status_matlab": "PASS",
+      "all_checks_pass": true,
+      "metrics_comparison": [
+        {
+          "metric": "cv_baseline",
+          "python_value": 2.01170460412131,
+          "matlab_value": 2.0117046041213129,
+          "abs_error": 3.1086244689504383E-15,
+          "normalized_error": 1.5452688543744974E-15
+        },
+        {
+          "metric": "cv_optimized",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "cv_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_rms_baseline_kw",
+          "python_value": 135.76193595927433,
+          "matlab_value": 135.76193595927452,
+          "abs_error": 1.9895196601282805E-13,
+          "normalized_error": 1.4654473259169594E-15
+        },
+        {
+          "metric": "ramp_rms_optimized_kw",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_suppression",
+          "python_value": 1,
+          "matlab_value": 1,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "renewable_available_energy_kwh",
+          "python_value": 3324.5834577417359,
+          "matlab_value": 3324.5834577417,
+          "abs_error": 3.5925040720030665E-11,
+          "normalized_error": 1.0805877240462837E-14
+        },
+        {
+          "metric": "renewable_usable_energy_kwh",
+          "python_value": 3312.4078801567011,
+          "matlab_value": 3312.407880156667,
+          "abs_error": 3.4106051316484809E-11,
+          "normalized_error": 1.0296452777087146E-14
+        },
+        {
+          "metric": "ro_energy_kwh",
+          "python_value": 8640,
+          "matlab_value": 8640,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "grid_energy_kwh",
+          "python_value": 5328.5490450549914,
+          "matlab_value": 5328.5490450550333,
+          "abs_error": 4.18367562815547E-11,
+          "normalized_error": 7.8514349643417687E-15
+        },
+        {
+          "metric": "grid_energy_share",
+          "python_value": 0.61673021354803137,
+          "matlab_value": 0.61673021354803625,
+          "abs_error": 4.8849813083506888E-15,
+          "normalized_error": 7.9207750829127224E-15
+        },
+        {
+          "metric": "bus_curtailment_kwh",
+          "python_value": 323.85704362970046,
+          "matlab_value": 323.8570436297,
+          "abs_error": 4.5474735088646412E-13,
+          "normalized_error": 1.4041607549731856E-15
+        },
+        {
+          "metric": "export_limit_curtailment_kwh",
+          "python_value": 12.175577585035379,
+          "matlab_value": 12.175577585033333,
+          "abs_error": 2.0463630789890885E-12,
+          "normalized_error": 1.6807112966075707E-13
+        },
+        {
+          "metric": "curtailment_kwh",
+          "python_value": 336.03262121473585,
+          "matlab_value": 336.03262121473335,
+          "abs_error": 2.5011104298755527E-12,
+          "normalized_error": 7.443058417466145E-15
+        },
+        {
+          "metric": "renewable_utilization",
+          "python_value": 0.89892489525800923,
+          "matlab_value": 0.89892489525800889,
+          "abs_error": 3.3306690738754696E-16,
+          "normalized_error": 3.7051694657088141E-16
+        },
+        {
+          "metric": "water_production_m3",
+          "python_value": 1989.0633144412841,
+          "matlab_value": 1989.0633144412918,
+          "abs_error": 7.73070496506989E-12,
+          "normalized_error": 3.8866057751617617E-15
+        },
+        {
+          "metric": "mean_sec_kwh_m3",
+          "python_value": 4.3437531310695983,
+          "matlab_value": 4.3437531310695814,
+          "abs_error": 1.6875389974302379E-14,
+          "normalized_error": 3.8849790642100817E-15
+        },
+        {
+          "metric": "battery_loss_kwh",
+          "python_value": 109.09842199756389,
+          "matlab_value": 109.09842199752501,
+          "abs_error": 3.8880898500792682E-11,
+          "normalized_error": 3.5638369271428026E-13
+        },
+        {
+          "metric": "battery_auxiliary_kwh",
+          "python_value": 48,
+          "matlab_value": 48,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_throughput_kwh",
+          "python_value": 2104.2334517513414,
+          "matlab_value": 2104.2334517513414,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_equivalent_cycles",
+          "python_value": 0.87676393822972554,
+          "matlab_value": 0.87676393822972554,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_soh_end",
+          "python_value": 0.99998246472123542,
+          "matlab_value": 0.99998246472123542,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "water_shortage_volume_m3",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "max_power_balance_residual_kw",
+          "python_value": 1.4210854715202004E-14,
+          "matlab_value": 0,
+          "abs_error": 1.4210854715202004E-14,
+          "normalized_error": 1.4210854715202004E-8
+        },
+        {
+          "metric": "soc_min",
+          "python_value": 0.15,
+          "matlab_value": 0.15,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "soc_max",
+          "python_value": 0.52352967836257314,
+          "matlab_value": 0.5235296784,
+          "abs_error": 3.7426839405441115E-11,
+          "normalized_error": 7.1489432122549068E-11
+        },
+        {
+          "metric": "tank_min_m3",
+          "python_value": 479.06331444128466,
+          "matlab_value": 479.0633144413,
+          "abs_error": 1.5347723092418164E-11,
+          "normalized_error": 3.2036940900635847E-14
+        },
+        {
+          "metric": "permeate_tds_max_mg_l",
+          "python_value": 96.499999999997939,
+          "matlab_value": 96.5,
+          "abs_error": 2.0605739337042905E-12,
+          "normalized_error": 2.1353097758594139E-14
+        }
+      ]
+    },
+    {
+      "scenario": "annual_8760",
+      "rows": 8760,
+      "dt_h": 1,
+      "signal_max_abs_error": {
+        "p_pv_kw": 4.9993786888080649E-11,
+        "p_wind_kw": 5.0022208597511053E-11,
+        "p_re_available_kw": 5.0022208597511053E-11,
+        "p_re_kw": 5.0022208597511053E-11,
+        "p_export_curtail_kw": 4.9979576033365447E-11,
+        "permeate_m3_h": 4.9993786888080649E-11,
+        "sec_kwh_m3": 4.9968917892329046E-11,
+        "permeate_tds_mg_l": 4.9993786888080649E-11,
+        "pressure_bar": 4.9979576033365447E-11,
+        "recovery": 7.46369632764754E-12,
+        "soc_next": 5.0159543185657185E-11,
+        "soh_next": 4.9997450624061912E-11,
+        "p_bess_loss_kw": 2.5121238422798342E-10,
+        "p_bess_aux_kw": 0,
+        "throughput_next_kwh": 3.8999132812023163E-9,
+        "forecast_kw": 9.1660012913052924E-11,
+        "physical_power_balance_kw": 1.0010126061388291E-10,
+        "export_limit_kw": 0
+      },
+      "physical_power_balance_max_abs_kw": 1.0010126061388291E-10,
+      "metrics_max_abs_error": 3.7398422136902809E-9,
+      "metrics_max_normalized_error": 7.460698725481052E-8,
+      "electrical_screening_max_abs_error": 0,
+      "checks_match_python": true,
+      "mismatched_checks": [],
+      "status_python": "PASS",
+      "status_matlab": "PASS",
+      "all_checks_pass": true,
+      "metrics_comparison": [
+        {
+          "metric": "cv_baseline",
+          "python_value": 0.41427164769930541,
+          "matlab_value": 0.41427164769930863,
+          "abs_error": 3.219646771412954E-15,
+          "normalized_error": 7.7718250555970936E-15
+        },
+        {
+          "metric": "cv_optimized",
+          "python_value": 0.010232048739049052,
+          "matlab_value": 0.010232048739048044,
+          "abs_error": 1.0078743395425249E-15,
+          "normalized_error": 9.8501714099164363E-14
+        },
+        {
+          "metric": "cv_suppression",
+          "python_value": 0.97530111269773434,
+          "matlab_value": 0.975301112697737,
+          "abs_error": 2.6645352591003757E-15,
+          "normalized_error": 2.7320129387837266E-15
+        },
+        {
+          "metric": "ramp_rms_baseline_kw",
+          "python_value": 73.285454969252044,
+          "matlab_value": 73.285454969252342,
+          "abs_error": 2.9842794901924208E-13,
+          "normalized_error": 4.0721306723749179E-15
+        },
+        {
+          "metric": "ramp_rms_optimized_kw",
+          "python_value": 0.5342477984294618,
+          "matlab_value": 0.5342477984294618,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "ramp_suppression",
+          "python_value": 0.99271004323226741,
+          "matlab_value": 0.99271004323226741,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "renewable_available_energy_kwh",
+          "python_value": 5.0694322065812582E+6,
+          "matlab_value": 5.0694322065812619E+6,
+          "abs_error": 3.7252902984619141E-9,
+          "normalized_error": 7.3485355887108083E-16
+        },
+        {
+          "metric": "renewable_usable_energy_kwh",
+          "python_value": 4.9899260486718435E+6,
+          "matlab_value": 4.9899260486718453E+6,
+          "abs_error": 1.862645149230957E-9,
+          "normalized_error": 3.7328111299900582E-16
+        },
+        {
+          "metric": "ro_energy_kwh",
+          "python_value": 3.5885E+6,
+          "matlab_value": 3.5885E+6,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "grid_energy_kwh",
+          "python_value": 359756.40258425416,
+          "matlab_value": 359756.40258425445,
+          "abs_error": 2.9103830456733704E-10,
+          "normalized_error": 8.0898714373589643E-16
+        },
+        {
+          "metric": "grid_energy_share",
+          "python_value": 0.10025258536554386,
+          "matlab_value": 0.10025258536554395,
+          "abs_error": 8.3266726846886741E-17,
+          "normalized_error": 8.3056937178504877E-16
+        },
+        {
+          "metric": "bus_curtailment_kwh",
+          "python_value": 1.7218167613192645E+6,
+          "matlab_value": 1.7218167613192624E+6,
+          "abs_error": 2.0954757928848267E-9,
+          "normalized_error": 1.2170144001149475E-15
+        },
+        {
+          "metric": "export_limit_curtailment_kwh",
+          "python_value": 79506.157909415269,
+          "matlab_value": 79506.157909413712,
+          "abs_error": 1.5570549294352531E-9,
+          "normalized_error": 1.958407965341844E-14
+        },
+        {
+          "metric": "curtailment_kwh",
+          "python_value": 1.8013229192286797E+6,
+          "matlab_value": 1.8013229192286762E+6,
+          "abs_error": 3.4924596548080444E-9,
+          "normalized_error": 1.9388304104316307E-15
+        },
+        {
+          "metric": "renewable_utilization",
+          "python_value": 0.64466968965673133,
+          "matlab_value": 0.64466968965673233,
+          "abs_error": 9.9920072216264089E-16,
+          "normalized_error": 1.5499421458680451E-15
+        },
+        {
+          "metric": "water_production_m3",
+          "python_value": 857741.03666229744,
+          "matlab_value": 857741.03666229779,
+          "abs_error": 3.4924596548080444E-10,
+          "normalized_error": 4.071694725482822E-16
+        },
+        {
+          "metric": "mean_sec_kwh_m3",
+          "python_value": 4.1836636544333068,
+          "matlab_value": 4.183663654433305,
+          "abs_error": 1.7763568394002505E-15,
+          "normalized_error": 4.2459360649556442E-16
+        },
+        {
+          "metric": "battery_loss_kwh",
+          "python_value": 21427.175307954793,
+          "matlab_value": 21427.175307958532,
+          "abs_error": 3.7398422136902809E-9,
+          "normalized_error": 1.7453734148065111E-13
+        },
+        {
+          "metric": "battery_auxiliary_kwh",
+          "python_value": 17520,
+          "matlab_value": 17520,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "battery_throughput_kwh",
+          "python_value": 401620.26690714766,
+          "matlab_value": 401620.26690715051,
+          "abs_error": 2.852175384759903E-9,
+          "normalized_error": 7.1016719517775479E-15
+        },
+        {
+          "metric": "battery_equivalent_cycles",
+          "python_value": 167.34177787797819,
+          "matlab_value": 167.34177787797938,
+          "abs_error": 1.1937117960769683E-12,
+          "normalized_error": 7.1333758444194117E-15
+        },
+        {
+          "metric": "battery_soh_end",
+          "python_value": 0.99665316444244045,
+          "matlab_value": 0.99665316444244045,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "water_shortage_volume_m3",
+          "python_value": 0,
+          "matlab_value": 0,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "max_power_balance_residual_kw",
+          "python_value": 7.460698725481052E-14,
+          "matlab_value": 0,
+          "abs_error": 7.460698725481052E-14,
+          "normalized_error": 7.460698725481052E-8
+        },
+        {
+          "metric": "soc_min",
+          "python_value": 0.15,
+          "matlab_value": 0.15,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "soc_max",
+          "python_value": 0.8999,
+          "matlab_value": 0.8999,
+          "abs_error": 0,
+          "normalized_error": 0
+        },
+        {
+          "metric": "tank_min_m3",
+          "python_value": 100.49585369029998,
+          "matlab_value": 100.4958536903,
+          "abs_error": 1.4210854715202004E-14,
+          "normalized_error": 1.4140737347230136E-16
+        },
+        {
+          "metric": "permeate_tds_max_mg_l",
+          "python_value": 94.764661115747188,
+          "matlab_value": 94.7646611157,
+          "abs_error": 4.7194248509185854E-11,
+          "normalized_error": 4.9801527229166137E-13
+        }
+      ]
+    }
+  ],
+  "cross_platform": [
+    {
+      "scenario": "summer_clear",
+      "rows_python": 288,
+      "rows_simulink": 288,
+      "signal_max_abs_difference": {
+        "p_pv_kw": 4.909705975109091E-11,
+        "p_wind_kw": 4.8999027058016509E-11,
+        "p_re_available_kw": 5.0022208597511053E-11,
+        "p_re_kw": 5.0022208597511053E-11,
+        "p_export_curtail_kw": 4.7790216228804638E-11,
+        "p_ro_baseline_kw": 4.8999027058016509E-11,
+        "p_ro_kw": 0,
+        "p_bess_kw": 4.9993786888080649E-11,
+        "p_curtail_kw": 4.9993786888080649E-11,
+        "p_grid_kw": 4.8999027058016509E-11,
+        "soc_next": 4.9941994983981886E-11,
+        "tank_next_m3": 5.0022208597511053E-11,
+        "permeate_m3_h": 4.9595882956054993E-11,
+        "sec_kwh_m3": 4.9710457972196309E-11,
+        "permeate_tds_mg_l": 4.9894310905074235E-11,
+        "forecast_kw": 5.0022208597511053E-11,
+        "power_balance_residual_kw": 2.8421709430404E-14,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "objective": 4.9761084142119216E-11,
+        "water_shortage_m3": 0,
+        "p_bess_loss_kw": 4.9740211949256263E-11,
+        "p_bess_aux_kw": 0,
+        "soh_next": 4.9741988306095664E-11,
+        "throughput_next_kwh": 5.0022208597511053E-11
+      },
+      "maximum_absolute_difference": 5.0022208597511053E-11,
+      "tolerance": 1E-6,
+      "pass": true,
+      "python_cross_platform_max": 5.0022208597511053E-11,
+      "cross_platform_recompute_error": 0
+    },
+    {
+      "scenario": "summer_cloudy",
+      "rows_python": 288,
+      "rows_simulink": 288,
+      "signal_max_abs_difference": {
+        "p_pv_kw": 5.0022208597511053E-11,
+        "p_wind_kw": 5.0022208597511053E-11,
+        "p_re_available_kw": 5.0022208597511053E-11,
+        "p_re_kw": 5.0022208597511053E-11,
+        "p_export_curtail_kw": 4.9205084451386938E-11,
+        "p_ro_baseline_kw": 5.0022208597511053E-11,
+        "p_ro_kw": 0,
+        "p_bess_kw": 4.9891007991575975E-11,
+        "p_curtail_kw": 4.9993786888080649E-11,
+        "p_grid_kw": 4.9695358939061407E-11,
+        "soc_next": 4.9808990265631792E-11,
+        "tank_next_m3": 5.0022208597511053E-11,
+        "permeate_m3_h": 4.9894310905074235E-11,
+        "sec_kwh_m3": 4.9760195963699516E-11,
+        "permeate_tds_mg_l": 4.9993786888080649E-11,
+        "forecast_kw": 5.0022208597511053E-11,
+        "power_balance_residual_kw": 2.8421709430404E-14,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "objective": 4.9734993901040525E-11,
+        "water_shortage_m3": 0,
+        "p_bess_loss_kw": 4.9891007991575975E-11,
+        "p_bess_aux_kw": 0,
+        "soh_next": 4.9486970077339265E-11,
+        "throughput_next_kwh": 5.0022208597511053E-11
+      },
+      "maximum_absolute_difference": 5.0022208597511053E-11,
+      "tolerance": 1E-6,
+      "pass": true,
+      "python_cross_platform_max": 5.0022208597511053E-11,
+      "cross_platform_recompute_error": 0
+    },
+    {
+      "scenario": "winter_gusty",
+      "rows_python": 288,
+      "rows_simulink": 288,
+      "signal_max_abs_difference": {
+        "p_pv_kw": 4.9098503041022923E-11,
+        "p_wind_kw": 5.0022208597511053E-11,
+        "p_re_available_kw": 5.0022208597511053E-11,
+        "p_re_kw": 5.0022208597511053E-11,
+        "p_export_curtail_kw": 4.8999027058016509E-11,
+        "p_ro_baseline_kw": 4.8032688937382773E-11,
+        "p_ro_kw": 0,
+        "p_bess_kw": 4.9917986411074367E-11,
+        "p_curtail_kw": 5.0022208597511053E-11,
+        "p_grid_kw": 0,
+        "soc_next": 4.8726023216261183E-11,
+        "tank_next_m3": 5.0022208597511053E-11,
+        "permeate_m3_h": 0,
+        "sec_kwh_m3": 4.4440007229695766E-11,
+        "permeate_tds_mg_l": 4.9908521759789437E-11,
+        "forecast_kw": 5.0022208597511053E-11,
+        "power_balance_residual_kw": 0,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "objective": 4.9956982994814325E-11,
+        "water_shortage_m3": 0,
+        "p_bess_loss_kw": 4.9917986411074367E-11,
+        "p_bess_aux_kw": 0,
+        "soh_next": 4.9969917093051208E-11,
+        "throughput_next_kwh": 5.0022208597511053E-11
+      },
+      "maximum_absolute_difference": 5.0022208597511053E-11,
+      "tolerance": 1E-6,
+      "pass": true,
+      "python_cross_platform_max": 5.0022208597511053E-11,
+      "cross_platform_recompute_error": 0
+    },
+    {
+      "scenario": "transition_variable",
+      "rows_python": 288,
+      "rows_simulink": 288,
+      "signal_max_abs_difference": {
+        "p_pv_kw": 5.0022208597511053E-11,
+        "p_wind_kw": 5.0022208597511053E-11,
+        "p_re_available_kw": 5.0022208597511053E-11,
+        "p_re_kw": 4.9702464366419008E-11,
+        "p_export_curtail_kw": 4.8594017698633252E-11,
+        "p_ro_baseline_kw": 4.8999027058016509E-11,
+        "p_ro_kw": 0,
+        "p_bess_kw": 4.9965365178650245E-11,
+        "p_curtail_kw": 5.0022208597511053E-11,
+        "p_grid_kw": 4.7009507397888228E-11,
+        "soc_next": 4.9799941947981097E-11,
+        "tank_next_m3": 5.0022208597511053E-11,
+        "permeate_m3_h": 0,
+        "sec_kwh_m3": 4.4440007229695766E-11,
+        "permeate_tds_mg_l": 4.9908521759789437E-11,
+        "forecast_kw": 5.0022208597511053E-11,
+        "power_balance_residual_kw": 1.4210854715202E-14,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "objective": 4.9974024918242321E-11,
+        "water_shortage_m3": 0,
+        "p_bess_loss_kw": 4.9901416332431836E-11,
+        "p_bess_aux_kw": 0,
+        "soh_next": 4.9744985908262151E-11,
+        "throughput_next_kwh": 5.0022208597511053E-11
+      },
+      "maximum_absolute_difference": 5.0022208597511053E-11,
+      "tolerance": 1E-6,
+      "pass": true,
+      "python_cross_platform_max": 5.0022208597511053E-11,
+      "cross_platform_recompute_error": 0
+    },
+    {
+      "scenario": "extreme_cutout",
+      "rows_python": 288,
+      "rows_simulink": 288,
+      "signal_max_abs_difference": {
+        "p_pv_kw": 4.9197979024029337E-11,
+        "p_wind_kw": 4.695266397902742E-11,
+        "p_re_available_kw": 4.9794834922067821E-11,
+        "p_re_kw": 4.9197979024029337E-11,
+        "p_export_curtail_kw": 4.6497916628140956E-11,
+        "p_ro_baseline_kw": 4.8999027058016509E-11,
+        "p_ro_kw": 0,
+        "p_bess_kw": 4.8999027058016509E-11,
+        "p_curtail_kw": 4.0998315853357781E-11,
+        "p_grid_kw": 4.8999027058016509E-11,
+        "soc_next": 4.9334009100121534E-11,
+        "tank_next_m3": 5.0022208597511053E-11,
+        "permeate_m3_h": 4.8501647142984439E-11,
+        "sec_kwh_m3": 4.9610093810770195E-11,
+        "permeate_tds_mg_l": 5.0007997742795851E-11,
+        "forecast_kw": 5.0022208597511053E-11,
+        "power_balance_residual_kw": 1.4210854715202E-14,
+        "pressure_bar": 0,
+        "recovery": 0,
+        "objective": 4.9739989904651338E-11,
+        "water_shortage_m3": 0,
+        "p_bess_loss_kw": 4.8100190497279982E-11,
+        "p_bess_aux_kw": 0,
+        "soh_next": 4.977096512703838E-11,
+        "throughput_next_kwh": 4.3087311496492475E-11
+      },
+      "maximum_absolute_difference": 5.0022208597511053E-11,
+      "tolerance": 1E-6,
+      "pass": true,
+      "python_cross_platform_max": 5.0022208597511053E-11,
+      "cross_platform_recompute_error": 0
+    },
+    {
+      "scenario": "annual_8760",
+      "rows_python": 8760,
+      "rows_simulink": 8760,
+      "signal_max_abs_difference": {
+        "p_pv_kw": 5.0022208597511053E-11,
+        "p_wind_kw": 5.0022208597511053E-11,
+        "p_re_available_kw": 5.0022208597511053E-11,
+        "p_re_kw": 5.0022208597511053E-11,
+        "p_export_curtail_kw": 5.0022208597511053E-11,
+        "p_ro_baseline_kw": 5.0022208597511053E-11,
+        "p_ro_kw": 0,
+        "p_bess_kw": 5.0022208597511053E-11,
+        "p_curtail_kw": 5.0022208597511053E-11,
+        "p_grid_kw": 5.0022208597511053E-11,
+        "soc_next": 4.9990012129796924E-11,
+        "tank_next_m3": 0,
+        "permeate_m3_h": 5.0007997742795851E-11,
+        "sec_kwh_m3": 4.9970694249168446E-11,
+        "permeate_tds_mg_l": 5.0007997742795851E-11,
+        "forecast_kw": 5.0022208597511053E-11,
+        "power_balance_residual_kw": 7.105427357601E-14,
+        "pressure_bar": 5.0007997742795851E-11,
+        "recovery": 7.4640293945549274E-12,
+        "objective": 5.000000413701855E-11,
+        "water_shortage_m3": 0,
+        "p_bess_loss_kw": 5.000089231543825E-11,
+        "p_bess_aux_kw": 0,
+        "soh_next": 4.9997006534852062E-11,
+        "throughput_next_kwh": 6.4028427004814148E-10
+      },
+      "maximum_absolute_difference": 6.4028427004814148E-10,
+      "tolerance": 1E-6,
+      "pass": true,
+      "python_cross_platform_max": 6.4028427004814148E-10,
+      "cross_platform_recompute_error": 0
+    }
+  ],
+  "figures": [
+    "figures/matlab_verification/fig_matlab_verification_consistency.png",
+    "figures/matlab_verification/fig_matlab_annual_monthly.png",
+    "figures/matlab_verification/fig_matlab_dispatch_comparison.png",
+    "figures/matlab_verification/fig_matlab_cross_platform_error.png"
+  ],
+  "monthly_annual": [
+    {
+      "month": 1,
+      "ro_mwh": 301.94000000000096,
+      "grid_mwh": 0,
+      "curtailment_mwh": 302.29201968291676,
+      "water_1e3_m3": 69.247218750000428,
+      "grid_share_pct": 0
+    },
+    {
+      "month": 2,
+      "ro_mwh": 275.51999999999936,
+      "grid_mwh": 0,
+      "curtailment_mwh": 279.69561593005409,
+      "water_1e3_m3": 63.283500000000387,
+      "grid_share_pct": 0
+    },
+    {
+      "month": 3,
+      "ro_mwh": 305.04000000000116,
+      "grid_mwh": 0,
+      "curtailment_mwh": 272.19925434111929,
+      "water_1e3_m3": 70.063875000000436,
+      "grid_share_pct": 0
+    },
+    {
+      "month": 4,
+      "ro_mwh": 295.20000000000056,
+      "grid_mwh": 8.8029132771462,
+      "curtailment_mwh": 167.60736541082366,
+      "water_1e3_m3": 67.815446906460892,
+      "grid_share_pct": 2.9820166928001974
+    },
+    {
+      "month": 5,
+      "ro_mwh": 305.04000000000116,
+      "grid_mwh": 30.774148409745809,
+      "curtailment_mwh": 91.448290727432507,
+      "water_1e3_m3": 72.06523960371787,
+      "grid_share_pct": 10.088561634456363
+    },
+    {
+      "month": 6,
+      "ro_mwh": 295.20000000000056,
+      "grid_mwh": 69.882374814694316,
+      "curtailment_mwh": 41.7518388398689,
+      "water_1e3_m3": 75.3269263009879,
+      "grid_share_pct": 23.672891197389628
+    },
+    {
+      "month": 7,
+      "ro_mwh": 305.04000000000116,
+      "grid_mwh": 85.772311156955,
+      "curtailment_mwh": 26.678962089378093,
+      "water_1e3_m3": 81.27786035392846,
+      "grid_share_pct": 28.118381575188394
+    },
+    {
+      "month": 8,
+      "ro_mwh": 305.04000000000116,
+      "grid_mwh": 83.78115492845059,
+      "curtailment_mwh": 33.985401588439196,
+      "water_1e3_m3": 79.239220014422528,
+      "grid_share_pct": 27.465629074367389
+    },
+    {
+      "month": 9,
+      "ro_mwh": 295.20000000000056,
+      "grid_mwh": 58.480308521520492,
+      "curtailment_mwh": 38.1236178699169,
+      "water_1e3_m3": 71.25275293079946,
+      "grid_share_pct": 19.810402615691185
+    },
+    {
+      "month": 10,
+      "ro_mwh": 305.04000000000116,
+      "grid_mwh": 20.678386300064709,
+      "curtailment_mwh": 97.926171098276626,
+      "water_1e3_m3": 70.301371801982583,
+      "grid_share_pct": 6.7789097495622315
+    },
+    {
+      "month": 11,
+      "ro_mwh": 295.20000000000056,
+      "grid_mwh": 1.5848051756773,
+      "curtailment_mwh": 178.14464779647005,
+      "water_1e3_m3": 67.80375000000042,
+      "grid_share_pct": 0.53685812184190285
+    },
+    {
+      "month": 12,
+      "ro_mwh": 305.04000000000116,
+      "grid_mwh": 0,
+      "curtailment_mwh": 271.46973385398019,
+      "water_1e3_m3": 70.063875000000436,
+      "grid_share_pct": 0
+    }
+  ],
+  "parameter_audit": [
+    {
+      "parameter": "pv.capacity_kw",
+      "matlab_value": 600,
+      "expected_value": 600,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "pv.dc_system_efficiency",
+      "matlab_value": 0.958,
+      "expected_value": 0.958,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "pv.inverter_efficiency_rated",
+      "matlab_value": 0.98,
+      "expected_value": 0.98,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "pv.mppt_efficiency",
+      "matlab_value": 0.995,
+      "expected_value": 0.995,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "wind.capacity_kw",
+      "matlab_value": 900,
+      "expected_value": 900,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "wind.cut_in_m_s",
+      "matlab_value": 3,
+      "expected_value": 3,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "wind.rated_m_s",
+      "matlab_value": 12,
+      "expected_value": 12,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "wind.cut_out_m_s",
+      "matlab_value": 25,
+      "expected_value": 25,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "wind.standard_air_density_kg_m3",
+      "matlab_value": 1.225,
+      "expected_value": 1.225,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.capacity_kwh",
+      "matlab_value": 1200,
+      "expected_value": 1200,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.max_power_kw",
+      "matlab_value": 400,
+      "expected_value": 400,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.soc_min",
+      "matlab_value": 0.15,
+      "expected_value": 0.15,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.soc_max",
+      "matlab_value": 0.9,
+      "expected_value": 0.9,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.soc_initial",
+      "matlab_value": 0.55,
+      "expected_value": 0.55,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.self_discharge_rate_per_h",
+      "matlab_value": 0.0001,
+      "expected_value": 0.0001,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.pcs_auxiliary_kw",
+      "matlab_value": 2,
+      "expected_value": 2,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.degradation_per_efc",
+      "matlab_value": 2E-5,
+      "expected_value": 2E-5,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "battery.degradation_floor_soh",
+      "matlab_value": 0.8,
+      "expected_value": 0.8,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "ro.design_power_kw",
+      "matlab_value": 360,
+      "expected_value": 360,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "ro.min_power_kw",
+      "matlab_value": 180,
+      "expected_value": 180,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "ro.max_power_kw",
+      "matlab_value": 420,
+      "expected_value": 420,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "ro.design_permeate_m3_h",
+      "matlab_value": 90,
+      "expected_value": 90,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "ro.design_pressure_bar",
+      "matlab_value": 65,
+      "expected_value": 65,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "ro.design_recovery",
+      "matlab_value": 0.45,
+      "expected_value": 0.45,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "ro.ramp_limit_kw_per_h",
+      "matlab_value": 240,
+      "expected_value": 240,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "water_tank.capacity_m3",
+      "matlab_value": 1000,
+      "expected_value": 1000,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "water_tank.reserve_min_m3",
+      "matlab_value": 100,
+      "expected_value": 100,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "water_tank.initial_m3",
+      "matlab_value": 650,
+      "expected_value": 650,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "water_tank.target_m3",
+      "matlab_value": 600,
+      "expected_value": 600,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "grid_backup.max_power_kw",
+      "matlab_value": 420,
+      "expected_value": 420,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "grid_connection.pcc_export_limit_kw",
+      "matlab_value": 1000,
+      "expected_value": 1000,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "controller.forecast_alpha",
+      "matlab_value": 0.65,
+      "expected_value": 0.65,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "controller.weights.grid",
+      "matlab_value": 3,
+      "expected_value": 3,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "controller.weights.stability",
+      "matlab_value": 1.8,
+      "expected_value": 1.8,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "controller.weights.curtailment",
+      "matlab_value": 0.4,
+      "expected_value": 0.4,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "controller.weights.battery",
+      "matlab_value": 0.35,
+      "expected_value": 0.35,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "controller.weights.membrane",
+      "matlab_value": 0.5,
+      "expected_value": 0.5,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "controller.weights.tank",
+      "matlab_value": 2.5,
+      "expected_value": 2.5,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "controller.weights.sec",
+      "matlab_value": 0.1,
+      "expected_value": 0.1,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "acceptance.minimum_cv_suppression",
+      "matlab_value": 0.2,
+      "expected_value": 0.2,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "acceptance.minimum_ramp_suppression",
+      "matlab_value": 0.2,
+      "expected_value": 0.2,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "parameter": "acceptance.normal_scenario_grid_energy_share_max",
+      "matlab_value": 0.15,
+      "expected_value": 0.15,
+      "abs_error": 0,
+      "pass": true
+    }
+  ],
+  "derived_audit": [
+    {
+      "quantity": "RO design SEC (kWh/m3)",
+      "value": 4,
+      "expected_value": 4,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "quantity": "Battery energy-to-power duration (h)",
+      "value": 3,
+      "expected_value": 3,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "quantity": "Renewable-to-RO capacity ratio",
+      "value": 4.166666666666667,
+      "expected_value": 4.166666666666667,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "quantity": "PCC export limit / renewable capacity",
+      "value": 0.66666666666666663,
+      "expected_value": 0.66666666666666663,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "quantity": "Design annual water demand (m3)",
+      "value": 788400,
+      "expected_value": 788400,
+      "abs_error": 0,
+      "pass": true
+    },
+    {
+      "quantity": "SOH degradation at 167.34 EFC",
+      "value": 0.9966532,
+      "expected_value": 0.9966532,
+      "abs_error": 0,
+      "pass": true
+    }
+  ],
+  "parameter_audit_pass": true,
+  "data_manifest": [
+    {
+      "file": "summer_clear.csv",
+      "sha256": "5ec4b25f45a840228e6c4010f8feb922744c0e830c3a371eb3a5f31bfb96ef04",
+      "match": true
+    },
+    {
+      "file": "summer_cloudy.csv",
+      "sha256": "191bc613e218f451668611394a643709330b3774c9dc678d4cbccf8225e4a1e6",
+      "match": true
+    },
+    {
+      "file": "winter_gusty.csv",
+      "sha256": "e96f0f0628c925ecf4093d148a507db7d9851c093bb24cfdd8cb05bda37e32e9",
+      "match": true
+    },
+    {
+      "file": "transition_variable.csv",
+      "sha256": "5ace29fd47b161f24dc4c11c2befa9706e6d949861f0d22d0a1124fb69d2f494",
+      "match": true
+    },
+    {
+      "file": "extreme_cutout.csv",
+      "sha256": "72cb4b0543ac813748a1e61b0be8b67cdf63798b986bce98d44f0a5ad0a7a587",
+      "match": true
+    },
+    {
+      "file": "annual_8760.csv",
+      "sha256": "ccce07e04731f8b16efff4a6ebc6fccb28dd971d98c1364a64758063efd587ad",
+      "match": true
+    }
+  ],
+  "data_manifest_pass": true,
+  "config_sha256_raw": "815b0508a4378d374cd8269b4e7bea98e773a1a599a52b4dd220aade6cd49642",
+  "cross_platform_max_abs_difference": 6.4028427004814148E-10,
+  "cross_platform_tolerance": 1E-6,
+  "cross_platform_pass": true,
+  "overall_status": "PASS",
+  "simulink_model_sha256": "6da4d93c5826f82e0398ca17d313511f75a6156886c432ee2b52a07f7f94f823",
+  "simulink_top_level_blocks": 43
+}

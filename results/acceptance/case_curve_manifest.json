@@ -1,0 +1,1074 @@
+{
+  "schema_version": "1.0",
+  "mode": "key",
+  "signal_order": [
+    "p_pv_kw",
+    "p_wind_kw",
+    "p_re_available_kw",
+    "forecast_kw",
+    "p_re_kw",
+    "p_export_curtail_kw",
+    "p_curtail_kw",
+    "p_grid_kw",
+    "p_ro_baseline_kw",
+    "p_ro_kw",
+    "p_bess_kw",
+    "soc_next",
+    "soh_next",
+    "throughput_next_kwh",
+    "p_bess_loss_kw",
+    "p_bess_aux_kw",
+    "permeate_m3_h",
+    "water_demand_m3_h",
+    "tank_next_m3",
+    "water_shortage_m3",
+    "water_spill_m3",
+    "sec_kwh_m3",
+    "permeate_tds_mg_l",
+    "pressure_bar",
+    "recovery",
+    "feed_temp_c",
+    "feed_tds_mg_l",
+    "unmet_power_kw",
+    "power_balance_residual_kw",
+    "objective"
+  ],
+  "key_signals": [
+    "p_pv_kw",
+    "p_wind_kw",
+    "p_re_kw",
+    "p_curtail_kw",
+    "p_grid_kw",
+    "p_ro_kw",
+    "p_bess_kw",
+    "soc_next",
+    "tank_next_m3",
+    "water_shortage_m3"
+  ],
+  "signals": {
+    "p_pv_kw": {
+      "cn": "光伏出力",
+      "ylabel": "功率 / kW"
+    },
+    "p_wind_kw": {
+      "cn": "风电出力",
+      "ylabel": "功率 / kW"
+    },
+    "p_re_available_kw": {
+      "cn": "新能源可用功率",
+      "ylabel": "功率 / kW"
+    },
+    "p_re_kw": {
+      "cn": "新能源并网可用功率",
+      "ylabel": "功率 / kW"
+    },
+    "p_export_curtail_kw": {
+      "cn": "并网上限弃电功率",
+      "ylabel": "功率 / kW"
+    },
+    "p_curtail_kw": {
+      "cn": "母线弃电功率",
+      "ylabel": "功率 / kW"
+    },
+    "feed_temp_c": {
+      "cn": "原水温度",
+      "ylabel": "温度 / ℃"
+    },
+    "feed_tds_mg_l": {
+      "cn": "原水 TDS",
+      "ylabel": "TDS / (mg/L)"
+    },
+    "water_demand_m3_h": {
+      "cn": "用水需求",
+      "ylabel": "流量 / (m³/h)"
+    },
+    "p_ro_baseline_kw": {
+      "cn": "直接跟随基准 RO 功率",
+      "ylabel": "功率 / kW"
+    },
+    "p_ro_kw": {
+      "cn": "优化 RO 功率",
+      "ylabel": "功率 / kW"
+    },
+    "p_bess_kw": {
+      "cn": "储能功率（正充负放）",
+      "ylabel": "功率 / kW"
+    },
+    "p_bess_loss_kw": {
+      "cn": "储能损耗功率",
+      "ylabel": "功率 / kW"
+    },
+    "p_bess_aux_kw": {
+      "cn": "储能 PCS 辅助功率",
+      "ylabel": "功率 / kW"
+    },
+    "p_grid_kw": {
+      "cn": "备用电网功率",
+      "ylabel": "功率 / kW"
+    },
+    "soc_next": {
+      "cn": "下一时刻 SOC",
+      "ylabel": "SOC / p.u."
+    },
+    "soh_next": {
+      "cn": "下一时刻 SOH",
+      "ylabel": "SOH / p.u."
+    },
+    "throughput_next_kwh": {
+      "cn": "累计储能吞吐电量",
+      "ylabel": "电量 / kWh"
+    },
+    "unmet_power_kw": {
+      "cn": "未满足功率",
+      "ylabel": "功率 / kW"
+    },
+    "power_balance_residual_kw": {
+      "cn": "功率平衡残差",
+      "ylabel": "残差 / kW"
+    },
+    "permeate_m3_h": {
+      "cn": "产水流量",
+      "ylabel": "流量 / (m³/h)"
+    },
+    "sec_kwh_m3": {
+      "cn": "单位产水能耗 SEC",
+      "ylabel": "SEC / (kWh/m³)"
+    },
+    "permeate_tds_mg_l": {
+      "cn": "产水 TDS",
+      "ylabel": "TDS / (mg/L)"
+    },
+    "pressure_bar": {
+      "cn": "操作压力",
+      "ylabel": "压力 / bar"
+    },
+    "recovery": {
+      "cn": "回收率",
+      "ylabel": "回收率 / p.u."
+    },
+    "tank_next_m3": {
+      "cn": "下一时刻储罐水量",
+      "ylabel": "水量 / m³"
+    },
+    "water_shortage_m3": {
+      "cn": "供水缺口",
+      "ylabel": "水量 / m³"
+    },
+    "water_spill_m3": {
+      "cn": "溢流水量",
+      "ylabel": "水量 / m³"
+    },
+    "forecast_kw": {
+      "cn": "预测可用功率",
+      "ylabel": "功率 / kW"
+    },
+    "objective": {
+      "cn": "目标函数值",
+      "ylabel": "目标函数 / p.u."
+    }
+  },
+  "cases": [
+    {
+      "key": "summer_clear",
+      "group": "scenario",
+      "title": "夏季晴天",
+      "desc": "参数化基准下的典型夏季晴天工况：高辐照、中等风速，重点考察午间富余与夜间缺电并存时的调度。",
+      "source": "results/acceptance/python/summer_clear_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/summer_clear_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summer_cloudy",
+      "group": "scenario",
+      "title": "夏季多云",
+      "desc": "参数化基准下的夏季多云工况：辐照存在云团凹陷、风速扰动较强，重点考察短时波动平抑。",
+      "source": "results/acceptance/python/summer_cloudy_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/summer_cloudy_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "winter_gusty",
+      "group": "scenario",
+      "title": "冬季阵风",
+      "desc": "参数化基准下的冬季阵风工况：低辐照、强风，重点考察高出力时的并网上限弃电与储能充电。",
+      "source": "results/acceptance/python/winter_gusty_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/winter_gusty_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "transition_variable",
+      "group": "scenario",
+      "title": "过渡季高波动",
+      "desc": "参数化基准下的过渡季高波动工况：风光资源变化快，重点考察滚动候选调度的跟随能力。",
+      "source": "results/acceptance/python/transition_variable_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/transition_variable_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extreme_cutout",
+      "group": "scenario",
+      "title": "极端风机切出",
+      "desc": "参数化基准下的极端风机切出工况：风速越过切出限值导致风电骤降，属于配置豁免场景，仅作安全边界记录。",
+      "source": "results/acceptance/python/extreme_cutout_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/extreme_cutout_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "annual_8760",
+      "group": "annual",
+      "title": "8760 小时年度工况",
+      "desc": "全年 8760 小时连续仿真（1 小时步长），覆盖四季风光资源、用水需求与海水温度的年周期变化，是年度指标与容量配比分析的基线案例。",
+      "source": "results/acceptance/python/annual_8760_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/annual_8760_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mix_pv000",
+      "group": "mix",
+      "title": "光伏占比 0%（全风电，1500 kW）",
+      "desc": "总装机 1500 kW，光伏 0 kW、风电 1500 kW；用于考察无光伏时的年度运行边界。",
+      "source": "results/acceptance/capacity_mix/python/mix_pv000_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/mix_pv000_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mix_pv025",
+      "group": "mix",
+      "title": "光伏占比 25%（375 kW PV + 1125 kW 风电）",
+      "desc": "总装机 1500 kW，光伏占比 25%，对应光伏 375 kW、风电 1125 kW。",
+      "source": "results/acceptance/capacity_mix/python/mix_pv025_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/mix_pv025_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mix_pv040",
+      "group": "mix",
+      "title": "光伏占比 40%（基线，600 kW PV + 900 kW 风电）",
+      "desc": "总装机 1500 kW，光伏占比 40%，即基线配置（光伏 600 kW、风电 900 kW）。",
+      "source": "results/acceptance/capacity_mix/python/mix_pv040_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/mix_pv040_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mix_pv060",
+      "group": "mix",
+      "title": "光伏占比 60%（900 kW PV + 600 kW 风电）",
+      "desc": "总装机 1500 kW，光伏占比 60%，对应光伏 900 kW、风电 600 kW。",
+      "source": "results/acceptance/capacity_mix/python/mix_pv060_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/mix_pv060_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mix_pv075",
+      "group": "mix",
+      "title": "光伏占比 75%（1125 kW PV + 375 kW 风电）",
+      "desc": "总装机 1500 kW，光伏占比 75%，对应光伏 1125 kW、风电 375 kW。",
+      "source": "results/acceptance/capacity_mix/python/mix_pv075_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/mix_pv075_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mix_pv100",
+      "group": "mix",
+      "title": "光伏占比 100%（全光伏，1500 kW）",
+      "desc": "总装机 1500 kW，光伏 1500 kW、风电 0 kW；用于考察纯光伏工况的年度供能边界。",
+      "source": "results/acceptance/capacity_mix/python/mix_pv100_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/mix_pv100_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scale_1200",
+      "group": "mix",
+      "title": "总装机 1200 kW（40:60，480 kW PV + 720 kW 风电）",
+      "desc": "保持 40:60 风光配比，总装机降至 1200 kW，用于容量规模对照。",
+      "source": "results/acceptance/capacity_mix/python/scale_1200_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/scale_1200_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "scale_1800",
+      "group": "mix",
+      "title": "总装机 1800 kW（40:60，720 kW PV + 1080 kW 风电）",
+      "desc": "保持 40:60 风光配比，总装机升至 1800 kW，用于容量规模对照。",
+      "source": "results/acceptance/capacity_mix/python/scale_1800_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/scale_1800_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "overcast_low_irradiance",
+      "group": "robust",
+      "title": "连续低辐照（阴天）",
+      "desc": "辐照降至基准 15%，风速降至 60%；基于夏季多云日输入。",
+      "source": "results/acceptance/robustness/overcast_low_irradiance_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/overcast_low_irradiance_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "calm_low_wind",
+      "group": "robust",
+      "title": "小风/无风",
+      "desc": "风速压至 0.5~4 m/s、辐照 90%；基于过渡季高波动日输入。",
+      "source": "results/acceptance/robustness/calm_low_wind_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/calm_low_wind_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "islanded_grid_outage",
+      "group": "robust",
+      "title": "备用电源失联（离网）",
+      "desc": "关闭备用电网、允许记录供水缺口；基于夏季晴天日输入。",
+      "source": "results/acceptance/robustness/islanded_grid_outage_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/islanded_grid_outage_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "islanded_low_re",
+      "group": "robust",
+      "title": "离网叠加低辐照",
+      "desc": "备用电源失联且辐照降至 15%；基于夏季多云日输入。",
+      "source": "results/acceptance/robustness/islanded_low_re_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/islanded_low_re_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "battery_aged_soh80",
+      "group": "robust",
+      "title": "储能寿命末段（SOH=80%）",
+      "desc": "初始 SOH 设为 0.80，按全年 8760 小时运行。",
+      "source": "results/acceptance/robustness/battery_aged_soh80_timeseries.csv",
+      "samples": 8760,
+      "dt_s": 3600.0,
+      "duration_h": 8760.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/battery_aged_soh80_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pv_string_outage_50pct",
+      "group": "robust",
+      "title": "光伏 N-1（容量 50%）",
+      "desc": "光伏容量由 600 kW 降至 300 kW；基于夏季晴天日输入。",
+      "source": "results/acceptance/robustness/pv_string_outage_50pct_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/pv_string_outage_50pct_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wind_turbine_outage_33pct",
+      "group": "robust",
+      "title": "风电 N-1（容量 2/3）",
+      "desc": "风电容量由 900 kW 降至 600 kW；基于冬季阵风日输入。",
+      "source": "results/acceptance/robustness/wind_turbine_outage_33pct_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/wind_turbine_outage_33pct_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bess_derated_50pct",
+      "group": "robust",
+      "title": "储能 N-1（容量与功率 50%）",
+      "desc": "储能由 1200 kWh/400 kW 降至 600 kWh/200 kW；基于过渡季高波动日输入。",
+      "source": "results/acceptance/robustness/bess_derated_50pct_timeseries.csv",
+      "samples": 288,
+      "dt_s": 300.0,
+      "duration_h": 24.0,
+      "figures": [
+        {
+          "part": 1,
+          "title": "关键输出信号",
+          "file": "figures/case_curves/bess_derated_50pct_key.png",
+          "signals": [
+            "p_pv_kw",
+            "p_wind_kw",
+            "p_re_kw",
+            "p_curtail_kw",
+            "p_grid_kw",
+            "p_ro_kw",
+            "p_bess_kw",
+            "soc_next",
+            "tank_next_m3",
+            "water_shortage_m3"
+          ],
+          "signal_indices": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            10,
+            11,
+            12,
+            19,
+            20
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-23T06:59:50.410213+00:00",
+  "algorithm_version": "acceptance-3.0.0",
+  "config_sha256": "7f37653d313b3003fe447b0233d3d002e99223fc794b8f2062b0528c00add737",
+  "cases": {
+    "summer_clear": {
+      "status": "provisional_pending_Q1",
+      "currency": "CNY",
+      "scope_note": "仅电气侧购电/弃电/储能损耗分项测算；综合能耗率与吨水费用主体属技经口径，待Q1确认",
+      "grid_purchase_cost": 601.3026091959938,
+      "curtailment_assessed_cost": 293.03816856076963,
+      "battery_degradation_cost": 258.820726139961,
+      "total_energy_related_cost": 1153.1615038967243,
+      "energy_related_cost_per_m3": 0.5375517416165769,
+      "assumptions": {
+        "grid_tariff_cny_per_kwh": 0.65,
+        "curtailment_penalty_cny_per_kwh": 0.1,
+        "battery_degradation_cost_cny_per_kwh_throughput": 0.1
+      }
+    },
+    "summer_cloudy": {
+      "status": "provisional_pending_Q1",
+      "currency": "CNY",
+      "scope_note": "仅电气侧购电/弃电/储能损耗分项测算；综合能耗率与吨水费用主体属技经口径，待Q1确认",
+      "grid_purchase_cost": 127.13574559632086,
+      "curtailment_assessed_cost": 654.5110171770081,
+      "battery_degradation_cost": 227.351008023065,
+      "total_energy_related_cost": 1008.9977707963939,
+      "energy_related_cost_per_m3": 0.4862911891901724,
+      "assumptions": {
+        "grid_tariff_cny_per_kwh": 0.65,
+        "curtailment_penalty_cny_per_kwh": 0.1,
+        "battery_degradation_cost_cny_per_kwh_throughput": 0.1
+      }
+    },
+    "winter_gusty": {
+      "status": "provisional_pending_Q1",
+      "currency": "CNY",
+      "scope_note": "仅电气侧购电/弃电/储能损耗分项测算；综合能耗率与吨水费用主体属技经口径，待Q1确认",
+      "grid_purchase_cost": 0.0,
+      "curtailment_assessed_cost": 1016.6254592201411,
+      "battery_degradation_cost": 112.76718062391247,
+      "total_energy_related_cost": 1129.3926398440535,
+      "energy_related_cost_per_m3": 0.5809632921008506,
+      "assumptions": {
+        "grid_tariff_cny_per_kwh": 0.65,
+        "curtailment_penalty_cny_per_kwh": 0.1,
+        "battery_degradation_cost_cny_per_kwh_throughput": 0.1
+      }
+    },
+    "transition_variable": {
+      "status": "provisional_pending_Q1",
+      "currency": "CNY",
+      "scope_note": "仅电气侧购电/弃电/储能损耗分项测算；综合能耗率与吨水费用主体属技经口径，待Q1确认",
+      "grid_purchase_cost": 123.48689489191979,
+      "curtailment_assessed_cost": 394.31048835522927,
+      "battery_degradation_cost": 362.86735562353726,
+      "total_energy_related_cost": 880.6647388706863,
+      "energy_related_cost_per_m3": 0.4530168409828633,
+      "assumptions": {
+        "grid_tariff_cny_per_kwh": 0.65,
+        "curtailment_penalty_cny_per_kwh": 0.1,
+        "battery_degradation_cost_cny_per_kwh_throughput": 0.1
+      }
+    },
+    "extreme_cutout": {
+      "status": "provisional_pending_Q1",
+      "currency": "CNY",
+      "scope_note": "仅电气侧购电/弃电/储能损耗分项测算；综合能耗率与吨水费用主体属技经口径，待Q1确认",
+      "grid_purchase_cost": 3463.5568792857443,
+      "curtailment_assessed_cost": 33.603262121473584,
+      "battery_degradation_cost": 210.42334517513416,
+      "total_energy_related_cost": 3707.583486582352,
+      "energy_related_cost_per_m3": 1.8639846502944477,
+      "assumptions": {
+        "grid_tariff_cny_per_kwh": 0.65,
+        "curtailment_penalty_cny_per_kwh": 0.1,
+        "battery_degradation_cost_cny_per_kwh_throughput": 0.1
+      }
+    }
+  },
+  "annual_8760": {
+    "status": "provisional_pending_Q1",
+    "currency": "CNY",
+    "scope_note": "仅电气侧购电/弃电/储能损耗分项测算；综合能耗率与吨水费用主体属技经口径，待Q1确认",
+    "grid_purchase_cost": 233841.6616797652,
+    "curtailment_assessed_cost": 180132.291922868,
+    "battery_degradation_cost": 40162.02669071477,
+    "total_energy_related_cost": 454135.98029334797,
+    "energy_related_cost_per_m3": 0.529455815779217,
+    "assumptions": {
+      "grid_tariff_cny_per_kwh": 0.65,
+      "curtailment_penalty_cny_per_kwh": 0.1,
+      "battery_degradation_cost_cny_per_kwh_throughput": 0.1
+    }
+  }
+}

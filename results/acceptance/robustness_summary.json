@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-23T06:59:50.410213+00:00",
+  "algorithm_version": "acceptance-3.0.0",
+  "config_sha256": "7f37653d313b3003fe447b0233d3d002e99223fc794b8f2062b0528c00add737",
+  "cases": [
+    {
+      "case": "overcast_low_irradiance",
+      "description": "连续低辐照/阴天：辐照降至基准15%，风速降至60%",
+      "status": "PASS",
+      "failed_constraints": [],
+      "water_shortage_check": true,
+      "grid_share_check": true,
+      "shortage_hours": 0.0,
+      "resilience": {
+        "water_shortage_volume_m3": 0.0,
+        "unserved_energy_kwh": 1.1842378929335002e-14,
+        "tank_min_m3": 564.8839239236197
+      },
+      "metrics": {
+        "cv_suppression": 1.0,
+        "ramp_suppression": 1.0,
+        "grid_energy_share": 0.575274740399972,
+        "renewable_utilization": 1.0,
+        "curtailment_kwh": 0.0,
+        "battery_soh_end": 0.9999951877294455,
+        "water_production_m3": 2074.8839239236195,
+        "max_power_balance_residual_kw": 3.552713678800501e-14
+      }
+    },
+    {
+      "case": "calm_low_wind",
+      "description": "无风/小风：风速压至0.5~4 m/s，辐照90%",
+      "status": "PASS",
+      "failed_constraints": [],
+      "water_shortage_check": true,
+      "grid_share_check": true,
+      "shortage_hours": 0.0,
+      "resilience": {
+        "water_shortage_volume_m3": 0.0,
+        "unserved_energy_kwh": 0.0,
+        "tank_min_m3": 434.0
+      },
+      "metrics": {
+        "cv_suppression": 1.0,
+        "ramp_suppression": 1.0,
+        "grid_energy_share": 0.667880033861734,
+        "renewable_utilization": 1.0,
+        "curtailment_kwh": 0.0,
+        "battery_soh_end": 0.999996168273041,
+        "water_production_m3": 1944.0,
+        "max_power_balance_residual_kw": 3.375077994860476e-14
+      }
+    },
+    {
+      "case": "islanded_grid_outage",
+      "description": "备用电网失联（离网）：仅新能源+储能+储罐，允许记录失供风险",
+      "status": "FAIL",
+      "failed_constraints": [
+        "cv_suppression",
+        "ro_ramp",
+        "tank_reserve"
+      ],
+      "water_shortage_check": false,
+      "grid_share_check": true,
+      "shortage_hours": 14.5,
+      "resilience": {
+        "water_shortage_volume_m3": 1496.7798913190557,
+        "unserved_energy_kwh": 7.105427357601002e-15,
+        "tank_min_m3": 0.0
+      },
+      "metrics": {
+        "cv_suppression": -2.405333402742536,
+        "ramp_suppression": 0.7625782336814843,
+        "grid_energy_share": 0.0,
+        "renewable_utilization": 0.17478937481516787,
+        "curtailment_kwh": 8540.10300007851,
+        "battery_soh_end": 0.9999870856276992,
+        "water_production_m3": 287.47147320462295,
+        "max_power_balance_residual_kw": 0.0
+      }
+    },
+    {
+      "case": "islanded_low_re",
+      "description": "离网叠加低辐照：允许供水缺口以量化失供风险",
+      "status": "FAIL",
+      "failed_constraints": [
+        "cv_suppression",
+        "ro_ramp",
+        "tank_reserve"
+      ],
+      "water_shortage_check": false,
+      "grid_share_check": true,
+      "shortage_hours": 16.5,
+      "resilience": {
+        "water_shortage_volume_m3": 1708.7916578052339,
+        "unserved_energy_kwh": 4.736951571734001e-15,
+        "tank_min_m3": 0.0
+      },
+      "metrics": {
+        "cv_suppression": -1.4024814621949444,
+        "ramp_suppression": 0.806790455331998,
+        "grid_energy_share": 0.0,
+        "renewable_utilization": 0.31233547682975293,
+        "curtailment_kwh": 2247.405907139895,
+        "battery_soh_end": 0.9999885431198117,
+        "water_production_m3": 108.0,
+        "max_power_balance_residual_kw": 0.0
+      }
+    },
+    {
+      "case": "battery_aged_soh80",
+      "description": "储能寿命末段（SOH=80%）年度运行",
+      "status": "PASS",
+      "failed_constraints": [],
+      "water_shortage_check": true,
+      "grid_share_check": true,
+      "shortage_hours": 0.0,
+      "resilience": {
+        "water_shortage_volume_m3": 0.0,
+        "unserved_energy_kwh": 2.33946195749013e-12,
+        "tank_min_m3": 100.49585369022081
+      },
+      "metrics": {
+        "cv_suppression": 0.9753011126977323,
+        "ramp_suppression": 0.9927100432322737,
+        "grid_energy_share": 0.1082762071058697,
+        "renewable_utilization": 0.6383213593551071,
+        "curtailment_kwh": 1833505.3493174603,
+        "battery_soh_end": 0.8,
+        "water_production_m3": 857741.0366623045,
+        "max_power_balance_residual_kw": 7.105427357601002e-14
+      }
+    },
+    {
+      "case": "pv_string_outage_50pct",
+      "description": "光伏N-1：可用容量降为50%",
+      "status": "PASS",
+      "failed_constraints": [],
+      "water_shortage_check": true,
+      "grid_share_check": true,
+      "shortage_hours": 0.0,
+      "resilience": {
+        "water_shortage_volume_m3": 0.0,
+        "unserved_energy_kwh": 1.4506914188435378e-14,
+        "tank_min_m3": 614.0347791407612
+      },
+      "metrics": {
+        "cv_suppression": 1.0,
+        "ramp_suppression": 1.0,
+        "grid_energy_share": 0.12558682338692687,
+        "renewable_utilization": 0.8893544576908224,
+        "curtailment_kwh": 904.1288921358622,
+        "battery_soh_end": 0.9999770132276039,
+        "water_production_m3": 2145.210246047753,
+        "max_power_balance_residual_kw": 2.842170943040401e-14
+      }
+    },
+    {
+      "case": "wind_turbine_outage_33pct",
+      "description": "风机N-1：可用容量降为2/3",
+      "status": "PASS",
+      "failed_constraints": [],
+      "water_shortage_check": true,
+      "grid_share_check": true,
+      "shortage_hours": 0.0,
+      "resilience": {
+        "water_shortage_volume_m3": 0.0,
+        "unserved_energy_kwh": 3.2566542055671257e-15,
+        "tank_min_m3": 434.0
+      },
+      "metrics": {
+        "cv_suppression": 1.0,
+        "ramp_suppression": 1.0,
+        "grid_energy_share": 0.0,
+        "renewable_utilization": 0.6813651939432988,
+        "curtailment_kwh": 4304.171544447941,
+        "battery_soh_end": 0.9999847667567265,
+        "water_production_m3": 1944.0,
+        "max_power_balance_residual_kw": 0.0
+      }
+    },
+    {
+      "case": "bess_derated_50pct",
+      "description": "储能N-1：容量/功率降为50%",
+      "status": "PASS",
+      "failed_constraints": [],
+      "water_shortage_check": true,
+      "grid_share_check": true,
+      "shortage_hours": 0.0,
+      "resilience": {
+        "water_shortage_volume_m3": 0.0,
+        "unserved_energy_kwh": 1.4210854715202004e-14,
+        "tank_min_m3": 434.0
+      },
+      "metrics": {
+        "cv_suppression": 1.0,
+        "ramp_suppression": 1.0,
+        "grid_energy_share": 0.11512716320002012,
+        "renewable_utilization": 0.6196048895152877,
+        "curtailment_kwh": 4643.619782821323,
+        "battery_soh_end": 0.9999646093365798,
+        "water_production_m3": 1944.0,
+        "max_power_balance_residual_kw": 2.842170943040401e-14
+      }
+    }
+  ],
+  "monte_carlo": {
+    "samples": 30,
+    "disturbance": "wind speed N(1,0.10), irradiance N(1,0.08), water demand N(1,0.05), seed 20261223",
+    "probability_hard_constraints_pass": 1.0,
+    "probability_no_water_shortage": 1.0,
+    "mean_grid_energy_share": 0.04246497665729851,
+    "p95_grid_energy_share": 0.16203208993382626,
+    "mean_renewable_utilization": 0.6826500052209536,
+    "mean_cv_suppression": 1.0,
+    "mean_ramp_suppression": 1.0,
+    "min_tank_m3": 234.09836085659205,
+    "expected_unserved_energy_kwh": 1.9361923330062246e-14,
+    "p95_unserved_energy_kwh": 2.6612667509510557e-14
+  },
+  "weight_sensitivity": [
+    {
+      "variant": "baseline",
+      "weights": {
+        "grid": 3.0,
+        "stability": 1.8,
+        "curtailment": 0.4,
+        "battery": 0.35,
+        "membrane": 0.5,
+        "tank": 2.5,
+        "sec": 0.1
+      },
+      "status": "PASS",
+      "grid_energy_share": 0.10025258536559549,
+      "renewable_utilization": 0.6446696896567928,
+      "curtailment_kwh": 1801322.919228084,
+      "cv_suppression": 0.9753011126977323,
+      "ramp_suppression": 0.9927100432322737,
+      "mean_sec_kwh_m3": 4.183663654433272,
+      "tank_min_m3": 100.49585369022081
+    },
+    {
+      "variant": "relaxed_smoothness_energy_focus",
+      "weights": {
+        "grid": 3.0,
+        "stability": 1.0,
+        "curtailment": 1.0,
+        "battery": 0.35,
+        "membrane": 0.25,
+        "tank": 2.5,
+        "sec": 0.4
+      },
+      "status": "PASS",
+      "grid_energy_share": 0.06651688208353052,
+      "renewable_utilization": 0.6311058174997248,
+      "curtailment_kwh": 1870084.049587065,
+      "cv_suppression": 0.7529119269606583,
+      "ramp_suppression": 0.6081527870142276,
+      "mean_sec_kwh_m3": 4.230602061022239,
+      "tank_min_m3": 100.00639245272255
+    },
+    {
+      "variant": "smoothness_priority",
+      "weights": {
+        "grid": 3.0,
+        "stability": 4.0,
+        "curtailment": 0.4,
+        "battery": 0.35,
+        "membrane": 1.0,
+        "tank": 2.5,
+        "sec": 0.1
+      },
+      "status": "PASS",
+      "grid_energy_share": 0.10025258536559549,
+      "renewable_utilization": 0.6446696896567928,
+      "curtailment_kwh": 1801322.919228084,
+      "cv_suppression": 0.9753011126977323,
+      "ramp_suppression": 0.9927100432322737,
+      "mean_sec_kwh_m3": 4.183663654433272,
+      "tank_min_m3": 100.49585369022081
+    }
+  ]
+}

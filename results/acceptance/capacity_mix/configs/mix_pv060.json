@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0",
+  "algorithm_version": "acceptance-3.0.0",
+  "scenario_sample_time_s": 300,
+  "pv": {
+    "capacity_kw": 900.0,
+    "g_stc_w_m2": 1000.0,
+    "t_stc_c": 25.0,
+    "noct_c": 45.0,
+    "temp_coeff_per_c": -0.0035,
+    "dc_system_efficiency": 0.958,
+    "inverter_rated_kw": 900.0,
+    "inverter_efficiency_rated": 0.98,
+    "inverter_light_load_loss_coeff": 0.06,
+    "inverter_min_efficiency": 0.9,
+    "mppt_efficiency": 0.995,
+    "availability": 1.0,
+    "reactive_power_capability_pf": 0.95,
+    "provisional_fields": [
+      "dc_system_efficiency",
+      "reactive_power_capability_pf"
+    ]
+  },
+  "wind": {
+    "capacity_kw": 600.0,
+    "cut_in_m_s": 3.0,
+    "rated_m_s": 12.0,
+    "cut_out_m_s": 25.0,
+    "hub_height_m": 80.0,
+    "reference_height_m": 10.0,
+    "shear_exponent": 0.14,
+    "standard_air_density_kg_m3": 1.225,
+    "air_pressure_pa": 101325.0,
+    "gas_constant_dry_air": 287.05,
+    "reference_temperature_c": 15.0,
+    "availability": 1.0,
+    "provisional_fields": [
+      "air_pressure_pa"
+    ]
+  },
+  "battery": {
+    "capacity_kwh": 1200.0,
+    "max_power_kw": 400.0,
+    "soc_min": 0.15,
+    "soc_max": 0.9,
+    "soc_initial": 0.55,
+    "soc_nominal_target": 0.55,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "self_discharge_rate_per_h": 0.0001,
+    "pcs_auxiliary_kw": 2.0,
+    "degradation_per_efc": 2e-05,
+    "degradation_floor_soh": 0.8,
+    "soh_initial": 1.0,
+    "pcs_part_load_curve_status": "pending_Q7"
+  },
+  "ro": {
+    "design_power_kw": 360.0,
+    "min_power_kw": 180.0,
+    "max_power_kw": 420.0,
+    "ramp_limit_kw_per_h": 240.0,
+    "candidate_step_kw": 10.0,
+    "design_permeate_m3_h": 90.0,
+    "design_pressure_bar": 65.0,
+    "design_recovery": 0.45,
+    "design_feed_tds_mg_l": 35000.0,
+    "permeate_tds_limit_mg_l": 500.0,
+    "pump_power_fraction": 0.73,
+    "booster_power_fraction": 0.1,
+    "pretreatment_power_fraction": 0.05,
+    "auxiliary_power_fraction": 0.12,
+    "station_power_factor": 0.92,
+    "current_thd": 0.04,
+    "electrical_parameters_status": "typical_values_pending_Q4_Q6"
+  },
+  "water_tank": {
+    "capacity_m3": 1000.0,
+    "reserve_min_m3": 100.0,
+    "initial_m3": 650.0,
+    "target_m3": 600.0
+  },
+  "grid_backup": {
+    "enabled": true,
+    "max_power_kw": 420.0
+  },
+  "grid_connection": {
+    "restrict_export": true,
+    "pcc_export_limit_kw": 1000.0,
+    "allow_reverse_flow": false,
+    "voltage_level_kv": 10.0,
+    "transformer_rating_kva": 1000.0,
+    "short_circuit_capacity_mva": 20.0,
+    "x_r_ratio": 10.0,
+    "voltage_min_pu": 0.95,
+    "voltage_max_pu": 1.05,
+    "power_factor_min": 0.95,
+    "enforce_checks": false,
+    "status": "provisional_pending_Q6"
+  },
+  "controller": {
+    "forecast_alpha": 0.65,
+    "forecast_method": "ewma_one_step",
+    "forecast_error_nrmse": 0.0,
+    "weights": {
+      "grid": 3.0,
+      "stability": 1.8,
+      "curtailment": 0.4,
+      "battery": 0.35,
+      "membrane": 0.5,
+      "tank": 2.5,
+      "sec": 0.1
+    }
+  },
+  "acceptance": {
+    "minimum_cv_suppression": 0.2,
+    "minimum_ramp_suppression": 0.2,
+    "power_balance_tolerance_kw": 1e-06,
+    "cross_platform_tolerance": 1e-06,
+    "normal_scenario_grid_energy_share_max": 0.15,
+    "grid_share_exempt_scenarios": [
+      "extreme_cutout"
+    ],
+    "minimum_soh": 0.8,
+    "export_limit_tolerance_kw": 1e-06
+  },
+  "economics": {
+    "status": "provisional_pending_Q1",
+    "currency": "CNY",
+    "grid_tariff_cny_per_kwh": 0.65,
+    "curtailment_penalty_cny_per_kwh": 0.1,
+    "battery_degradation_cost_cny_per_kwh_throughput": 0.1
+  }
+}

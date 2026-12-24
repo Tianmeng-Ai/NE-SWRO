@@ -1,0 +1,778 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-23T06:59:50.410213+00:00",
+  "algorithm_version": "acceptance-3.0.0",
+  "config_sha256": "7f37653d313b3003fe447b0233d3d002e99223fc794b8f2062b0528c00add737",
+  "datasets": {
+    "summer_clear": {
+      "method": "ewma_one_step_level_forecast",
+      "alpha": 0.65,
+      "definitions": {
+        "forecast": "level[t] = alpha * P_available[t] + (1-alpha) * level[t-1]; prediction for t+h equals level[t]",
+        "nrmse": "RMSE divided by total installed renewable capacity"
+      },
+      "horizon_metrics": {
+        "1_step": {
+          "horizon_hours": 0.08333333333333333,
+          "metrics": {
+            "mae_kw": 95.58424185741337,
+            "rmse_kw": 131.7145966243209,
+            "nrmse": 0.08780973108288061,
+            "bias_kw": 0.39565300322729324
+          }
+        },
+        "3_step": {
+          "horizon_hours": 0.25,
+          "metrics": {
+            "mae_kw": 139.9885903521705,
+            "rmse_kw": 189.87228067706516,
+            "nrmse": 0.12658152045137677,
+            "bias_kw": 1.4513107230832534
+          }
+        },
+        "6_step": {
+          "horizon_hours": 0.5,
+          "metrics": {
+            "mae_kw": 159.611821001953,
+            "rmse_kw": 216.93394899974538,
+            "nrmse": 0.14462263266649691,
+            "bias_kw": 2.412411341100198
+          }
+        }
+      },
+      "alpha_sensitivity_one_step": [
+        {
+          "alpha": 0.2,
+          "mae_kw": 110.66006663378717,
+          "rmse_kw": 148.78497414093272,
+          "nrmse": 0.09918998276062181,
+          "bias_kw": 1.3906158511823212
+        },
+        {
+          "alpha": 0.35,
+          "mae_kw": 103.34480017326635,
+          "rmse_kw": 140.25661457148888,
+          "nrmse": 0.09350440971432591,
+          "bias_kw": 0.8324962323501973
+        },
+        {
+          "alpha": 0.5,
+          "mae_kw": 98.4611637001451,
+          "rmse_kw": 134.85695493994524,
+          "nrmse": 0.08990463662663016,
+          "bias_kw": 0.5555387396185761
+        },
+        {
+          "alpha": 0.65,
+          "mae_kw": 95.58424185741337,
+          "rmse_kw": 131.7145966243209,
+          "nrmse": 0.08780973108288061,
+          "bias_kw": 0.39565300322729324
+        },
+        {
+          "alpha": 0.8,
+          "mae_kw": 93.28708220042463,
+          "rmse_kw": 130.6538769779228,
+          "nrmse": 0.08710258465194853,
+          "bias_kw": 0.2956492175198538
+        }
+      ],
+      "persistence_reference_one_step": {
+        "mae_kw": 93.63799194367681,
+        "rmse_kw": 132.38942796072612,
+        "nrmse": 0.08825961864048408,
+        "bias_kw": 0.2147683067786735
+      }
+    },
+    "summer_cloudy": {
+      "method": "ewma_one_step_level_forecast",
+      "alpha": 0.65,
+      "definitions": {
+        "forecast": "level[t] = alpha * P_available[t] + (1-alpha) * level[t-1]; prediction for t+h equals level[t]",
+        "nrmse": "RMSE divided by total installed renewable capacity"
+      },
+      "horizon_metrics": {
+        "1_step": {
+          "horizon_hours": 0.08333333333333333,
+          "metrics": {
+            "mae_kw": 158.90657296629178,
+            "rmse_kw": 210.7925694786991,
+            "nrmse": 0.14052837965246606,
+            "bias_kw": 0.637924833365936
+          }
+        },
+        "3_step": {
+          "horizon_hours": 0.25,
+          "metrics": {
+            "mae_kw": 237.87883961118402,
+            "rmse_kw": 296.2903205457353,
+            "nrmse": 0.19752688036382354,
+            "bias_kw": 2.1320029087731878
+          }
+        },
+        "6_step": {
+          "horizon_hours": 0.5,
+          "metrics": {
+            "mae_kw": 269.830546177124,
+            "rmse_kw": 326.13482914349026,
+            "nrmse": 0.2174232194289935,
+            "bias_kw": -1.095454854304559
+          }
+        }
+      },
+      "alpha_sensitivity_one_step": [
+        {
+          "alpha": 0.2,
+          "mae_kw": 194.95101430147983,
+          "rmse_kw": 233.6117775361621,
+          "nrmse": 0.15574118502410805,
+          "bias_kw": -1.8774431075578892
+        },
+        {
+          "alpha": 0.35,
+          "mae_kw": 177.90517284633825,
+          "rmse_kw": 221.36906514771565,
+          "nrmse": 0.14757937676514377,
+          "bias_kw": -0.011728601613061293
+        },
+        {
+          "alpha": 0.5,
+          "mae_kw": 166.27401282223755,
+          "rmse_kw": 214.16485325729053,
+          "nrmse": 0.14277656883819367,
+          "bias_kw": 0.518498639300477
+        },
+        {
+          "alpha": 0.65,
+          "mae_kw": 158.90657296629178,
+          "rmse_kw": 210.7925694786991,
+          "nrmse": 0.14052837965246606,
+          "bias_kw": 0.637924833365936
+        },
+        {
+          "alpha": 0.8,
+          "mae_kw": 155.7528948911082,
+          "rmse_kw": 210.89216346095276,
+          "nrmse": 0.14059477564063516,
+          "bias_kw": 0.6169651574737961
+        }
+      ],
+      "persistence_reference_one_step": {
+        "mae_kw": 157.1674919226002,
+        "rmse_kw": 216.61663622097745,
+        "nrmse": 0.14441109081398498,
+        "bias_kw": 0.5422347738628626
+      }
+    },
+    "winter_gusty": {
+      "method": "ewma_one_step_level_forecast",
+      "alpha": 0.65,
+      "definitions": {
+        "forecast": "level[t] = alpha * P_available[t] + (1-alpha) * level[t-1]; prediction for t+h equals level[t]",
+        "nrmse": "RMSE divided by total installed renewable capacity"
+      },
+      "horizon_metrics": {
+        "1_step": {
+          "horizon_hours": 0.08333333333333333,
+          "metrics": {
+            "mae_kw": 147.8944712101004,
+            "rmse_kw": 222.64438913270885,
+            "nrmse": 0.14842959275513923,
+            "bias_kw": -1.4081504395864384
+          }
+        },
+        "3_step": {
+          "horizon_hours": 0.25,
+          "metrics": {
+            "mae_kw": 195.66015141625334,
+            "rmse_kw": 274.47620999507507,
+            "nrmse": 0.1829841399967167,
+            "bias_kw": -1.855452646243858
+          }
+        },
+        "6_step": {
+          "horizon_hours": 0.5,
+          "metrics": {
+            "mae_kw": 234.1964085021639,
+            "rmse_kw": 317.66720694061013,
+            "nrmse": 0.21177813796040676,
+            "bias_kw": -0.25921479496843103
+          }
+        }
+      },
+      "alpha_sensitivity_one_step": [
+        {
+          "alpha": 0.2,
+          "mae_kw": 174.35024589725325,
+          "rmse_kw": 228.26652504571143,
+          "nrmse": 0.15217768336380763,
+          "bias_kw": -3.5156974614753684
+        },
+        {
+          "alpha": 0.35,
+          "mae_kw": 159.5523620095256,
+          "rmse_kw": 220.3312059331957,
+          "nrmse": 0.14688747062213045,
+          "bias_kw": -2.3347352804629233
+        },
+        {
+          "alpha": 0.5,
+          "mae_kw": 151.32161567353694,
+          "rmse_kw": 219.0895923887879,
+          "nrmse": 0.14605972825919195,
+          "bias_kw": -1.758800668768187
+        },
+        {
+          "alpha": 0.65,
+          "mae_kw": 147.8944712101004,
+          "rmse_kw": 222.64438913270885,
+          "nrmse": 0.14842959275513923,
+          "bias_kw": -1.4081504395864384
+        },
+        {
+          "alpha": 0.8,
+          "mae_kw": 148.90825603117074,
+          "rmse_kw": 230.4860312202355,
+          "nrmse": 0.15365735414682366,
+          "bias_kw": -1.1609404479716472
+        }
+      ],
+      "persistence_reference_one_step": {
+        "mae_kw": 153.69734437809927,
+        "rmse_kw": 247.81148121059744,
+        "nrmse": 0.16520765414039829,
+        "bias_kw": -0.9307153500580666
+      }
+    },
+    "transition_variable": {
+      "method": "ewma_one_step_level_forecast",
+      "alpha": 0.65,
+      "definitions": {
+        "forecast": "level[t] = alpha * P_available[t] + (1-alpha) * level[t-1]; prediction for t+h equals level[t]",
+        "nrmse": "RMSE divided by total installed renewable capacity"
+      },
+      "horizon_metrics": {
+        "1_step": {
+          "horizon_hours": 0.08333333333333333,
+          "metrics": {
+            "mae_kw": 161.0004780167405,
+            "rmse_kw": 221.63149646734584,
+            "nrmse": 0.14775433097823057,
+            "bias_kw": 0.8815631963179039
+          }
+        },
+        "3_step": {
+          "horizon_hours": 0.25,
+          "metrics": {
+            "mae_kw": 238.6889337025787,
+            "rmse_kw": 314.8056359840319,
+            "nrmse": 0.2098704239893546,
+            "bias_kw": 0.6600052661092968
+          }
+        },
+        "6_step": {
+          "horizon_hours": 0.5,
+          "metrics": {
+            "mae_kw": 291.19242342641,
+            "rmse_kw": 373.71175680640357,
+            "nrmse": 0.24914117120426904,
+            "bias_kw": -3.61837230465823
+          }
+        }
+      },
+      "alpha_sensitivity_one_step": [
+        {
+          "alpha": 0.2,
+          "mae_kw": 208.7609070426474,
+          "rmse_kw": 257.8305846391683,
+          "nrmse": 0.1718870564261122,
+          "bias_kw": 0.274107527785776
+        },
+        {
+          "alpha": 0.35,
+          "mae_kw": 183.98331218024535,
+          "rmse_kw": 237.17349897601926,
+          "nrmse": 0.15811566598401283,
+          "bias_kw": 0.8635199193435151
+        },
+        {
+          "alpha": 0.5,
+          "mae_kw": 169.80448724138796,
+          "rmse_kw": 226.60163275298456,
+          "nrmse": 0.15106775516865636,
+          "bias_kw": 0.9587457414711124
+        },
+        {
+          "alpha": 0.65,
+          "mae_kw": 161.0004780167405,
+          "rmse_kw": 221.63149646734584,
+          "nrmse": 0.14775433097823057,
+          "bias_kw": 0.8815631963179039
+        },
+        {
+          "alpha": 0.8,
+          "mae_kw": 156.4354408360517,
+          "rmse_kw": 220.5643481540692,
+          "nrmse": 0.14704289876937945,
+          "bias_kw": 0.765111932838711
+        }
+      ],
+      "persistence_reference_one_step": {
+        "mae_kw": 155.8914243215535,
+        "rmse_kw": 224.37549387512993,
+        "nrmse": 0.14958366258341996,
+        "bias_kw": 0.6306265530385652
+      }
+    },
+    "extreme_cutout": {
+      "method": "ewma_one_step_level_forecast",
+      "alpha": 0.65,
+      "definitions": {
+        "forecast": "level[t] = alpha * P_available[t] + (1-alpha) * level[t-1]; prediction for t+h equals level[t]",
+        "nrmse": "RMSE divided by total installed renewable capacity"
+      },
+      "horizon_metrics": {
+        "1_step": {
+          "horizon_hours": 0.08333333333333333,
+          "metrics": {
+            "mae_kw": 110.08868793714113,
+            "rmse_kw": 264.54096933314617,
+            "nrmse": 0.17636064622209743,
+            "bias_kw": -1.9270742530174973e-08
+          }
+        },
+        "3_step": {
+          "horizon_hours": 0.25,
+          "metrics": {
+            "mae_kw": 146.43028768764012,
+            "rmse_kw": 312.696123936687,
+            "nrmse": 0.208464082624458,
+            "bias_kw": -1.5841614895818343e-07
+          }
+        },
+        "6_step": {
+          "horizon_hours": 0.5,
+          "metrics": {
+            "mae_kw": 152.24137527211326,
+            "rmse_kw": 314.22539345103576,
+            "nrmse": 0.20948359563402383,
+            "bias_kw": -3.734144026198687e-06
+          }
+        }
+      },
+      "alpha_sensitivity_one_step": [
+        {
+          "alpha": 0.2,
+          "mae_kw": 135.44613939976531,
+          "rmse_kw": 251.91919187569218,
+          "nrmse": 0.16794612791712812,
+          "bias_kw": -0.0592413246570275
+        },
+        {
+          "alpha": 0.35,
+          "mae_kw": 125.58659101415336,
+          "rmse_kw": 254.30430369650622,
+          "nrmse": 0.16953620246433748,
+          "bias_kw": -0.001332225041297567
+        },
+        {
+          "alpha": 0.5,
+          "mae_kw": 117.38491021231832,
+          "rmse_kw": 258.6171268885991,
+          "nrmse": 0.17241141792573272,
+          "bias_kw": -1.1834169869042717e-05
+        },
+        {
+          "alpha": 0.65,
+          "mae_kw": 110.08868793714113,
+          "rmse_kw": 264.54096933314617,
+          "nrmse": 0.17636064622209743,
+          "bias_kw": -1.9270742530174973e-08
+        },
+        {
+          "alpha": 0.8,
+          "mae_kw": 103.40495228169198,
+          "rmse_kw": 272.3627756508405,
+          "nrmse": 0.181575183767227,
+          "bias_kw": -8.116527194828963e-13
+        }
+      ],
+      "persistence_reference_one_step": {
+        "mae_kw": 96.18361359162215,
+        "rmse_kw": 286.8204987453647,
+        "nrmse": 0.19121366583024316,
+        "bias_kw": 1.1883641573688088e-15
+      }
+    },
+    "annual_8760": {
+      "method": "ewma_one_step_level_forecast",
+      "alpha": 0.65,
+      "definitions": {
+        "forecast": "level[t] = alpha * P_available[t] + (1-alpha) * level[t-1]; prediction for t+h equals level[t]",
+        "nrmse": "RMSE divided by total installed renewable capacity"
+      },
+      "horizon_metrics": {
+        "1_step": {
+          "horizon_hours": 1.0,
+          "metrics": {
+            "mae_kw": 108.6786742400019,
+            "rmse_kw": 141.12647674345575,
+            "nrmse": 0.0940843178289705,
+            "bias_kw": -0.03761964557425996
+          }
+        },
+        "3_step": {
+          "horizon_hours": 3.0,
+          "metrics": {
+            "mae_kw": 196.32043720926148,
+            "rmse_kw": 246.36838679479467,
+            "nrmse": 0.1642455911965298,
+            "bias_kw": -0.04589229732234291
+          }
+        },
+        "6_step": {
+          "horizon_hours": 6.0,
+          "metrics": {
+            "mae_kw": 291.5853494554342,
+            "rmse_kw": 354.8394213229181,
+            "nrmse": 0.23655961421527874,
+            "bias_kw": 0.022824153398617722
+          }
+        }
+      },
+      "alpha_sensitivity_one_step": [
+        {
+          "alpha": 0.2,
+          "mae_kw": 175.98992577716368,
+          "rmse_kw": 215.13966644044956,
+          "nrmse": 0.14342644429363305,
+          "bias_kw": -0.09453549220372261
+        },
+        {
+          "alpha": 0.35,
+          "mae_kw": 143.22603324622239,
+          "rmse_kw": 179.2773994415756,
+          "nrmse": 0.11951826629438374,
+          "bias_kw": -0.05285056755579806
+        },
+        {
+          "alpha": 0.5,
+          "mae_kw": 121.71892480732969,
+          "rmse_kw": 155.53401780702336,
+          "nrmse": 0.10368934520468225,
+          "bias_kw": -0.04252756916808503
+        },
+        {
+          "alpha": 0.65,
+          "mae_kw": 108.6786742400019,
+          "rmse_kw": 141.12647674345575,
+          "nrmse": 0.0940843178289705,
+          "bias_kw": -0.03761964557425996
+        },
+        {
+          "alpha": 0.8,
+          "mae_kw": 100.93783532641324,
+          "rmse_kw": 132.77624694025627,
+          "nrmse": 0.08851749796017085,
+          "bias_kw": -0.033552212293154825
+        }
+      ],
+      "persistence_reference_one_step": {
+        "mae_kw": 95.91545021886917,
+        "rmse_kw": 128.08337096704932,
+        "nrmse": 0.08538891397803287,
+        "bias_kw": -0.02810798693340348
+      }
+    }
+  },
+  "error_sensitivity": [
+    {
+      "scenario": "summer_clear",
+      "forecast_nrmse": 0.0,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.10706955291951456,
+      "renewable_utilization": 0.7168439183005246,
+      "tank_min_m3": 614.0347791407479,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "summer_clear",
+      "forecast_nrmse": 0.05,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.10706955291951456,
+      "renewable_utilization": 0.7168439183005246,
+      "tank_min_m3": 614.0347791407479,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "summer_clear",
+      "forecast_nrmse": 0.1,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.10706955291951456,
+      "renewable_utilization": 0.7168439183005246,
+      "tank_min_m3": 614.0347791407479,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "summer_clear",
+      "forecast_nrmse": 0.2,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.10706955291951456,
+      "renewable_utilization": 0.7168439183005246,
+      "tank_min_m3": 614.0347791407479,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "summer_cloudy",
+      "forecast_nrmse": 0.0,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.02263813133837622,
+      "renewable_utilization": 0.5780678542932856,
+      "tank_min_m3": 564.8839239236318,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "summer_cloudy",
+      "forecast_nrmse": 0.05,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.02263813133837622,
+      "renewable_utilization": 0.5780678542932856,
+      "tank_min_m3": 564.8839239236318,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "summer_cloudy",
+      "forecast_nrmse": 0.1,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.02263813133837622,
+      "renewable_utilization": 0.5780678542932856,
+      "tank_min_m3": 564.8839239236318,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "summer_cloudy",
+      "forecast_nrmse": 0.2,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.02263813133837622,
+      "renewable_utilization": 0.5780678542932856,
+      "tank_min_m3": 564.8839239236318,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "winter_gusty",
+      "forecast_nrmse": 0.0,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.0,
+      "renewable_utilization": 0.474187148230496,
+      "tank_min_m3": 434.00000000000017,
+      "soc_min": 0.5678625319310185,
+      "failed_checks": []
+    },
+    {
+      "scenario": "winter_gusty",
+      "forecast_nrmse": 0.05,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.0,
+      "renewable_utilization": 0.474187148230496,
+      "tank_min_m3": 434.00000000000017,
+      "soc_min": 0.5678625319310185,
+      "failed_checks": []
+    },
+    {
+      "scenario": "winter_gusty",
+      "forecast_nrmse": 0.1,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.0,
+      "renewable_utilization": 0.474187148230496,
+      "tank_min_m3": 434.00000000000017,
+      "soc_min": 0.5678625319310185,
+      "failed_checks": []
+    },
+    {
+      "scenario": "winter_gusty",
+      "forecast_nrmse": 0.2,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.0,
+      "renewable_utilization": 0.474187148230496,
+      "tank_min_m3": 434.00000000000017,
+      "soc_min": 0.5678625319310185,
+      "failed_checks": []
+    },
+    {
+      "scenario": "transition_variable",
+      "forecast_nrmse": 0.0,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.021988407210099675,
+      "renewable_utilization": 0.6769895280013498,
+      "tank_min_m3": 434.00000000000017,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "transition_variable",
+      "forecast_nrmse": 0.05,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.021988407210099675,
+      "renewable_utilization": 0.6769895280013498,
+      "tank_min_m3": 434.00000000000017,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "transition_variable",
+      "forecast_nrmse": 0.1,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.021988407210099675,
+      "renewable_utilization": 0.6769895280013498,
+      "tank_min_m3": 434.00000000000017,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "transition_variable",
+      "forecast_nrmse": 0.2,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.021988407210099675,
+      "renewable_utilization": 0.6769895280013498,
+      "tank_min_m3": 434.00000000000017,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "extreme_cutout",
+      "forecast_nrmse": 0.0,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.6167302135480314,
+      "renewable_utilization": 0.8989248952580092,
+      "tank_min_m3": 479.06331444128466,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "extreme_cutout",
+      "forecast_nrmse": 0.05,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.6167302135480314,
+      "renewable_utilization": 0.8989248952580092,
+      "tank_min_m3": 479.06331444128466,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "extreme_cutout",
+      "forecast_nrmse": 0.1,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.6167302135480314,
+      "renewable_utilization": 0.8989248952580092,
+      "tank_min_m3": 479.06331444128466,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "extreme_cutout",
+      "forecast_nrmse": 0.2,
+      "status": "PASS",
+      "cv_suppression": 1.0,
+      "ramp_suppression": 1.0,
+      "grid_energy_share": 0.6167302135480314,
+      "renewable_utilization": 0.8989248952580092,
+      "tank_min_m3": 479.06331444128466,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "annual_8760",
+      "forecast_nrmse": 0.0,
+      "status": "PASS",
+      "cv_suppression": 0.9753011126977343,
+      "ramp_suppression": 0.9927100432322674,
+      "grid_energy_share": 0.10025258536554386,
+      "renewable_utilization": 0.6446696896567313,
+      "tank_min_m3": 100.49585369029998,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "annual_8760",
+      "forecast_nrmse": 0.05,
+      "status": "PASS",
+      "cv_suppression": 0.9753011126977343,
+      "ramp_suppression": 0.9927100432322674,
+      "grid_energy_share": 0.10025258536554386,
+      "renewable_utilization": 0.6446696896567313,
+      "tank_min_m3": 100.49585369029998,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "annual_8760",
+      "forecast_nrmse": 0.1,
+      "status": "PASS",
+      "cv_suppression": 0.9753011126977343,
+      "ramp_suppression": 0.9927100432322674,
+      "grid_energy_share": 0.10025258536554386,
+      "renewable_utilization": 0.6446696896567313,
+      "tank_min_m3": 100.49585369029998,
+      "soc_min": 0.15,
+      "failed_checks": []
+    },
+    {
+      "scenario": "annual_8760",
+      "forecast_nrmse": 0.2,
+      "status": "PASS",
+      "cv_suppression": 0.9753011126977343,
+      "ramp_suppression": 0.9927100432322674,
+      "grid_energy_share": 0.10025258536554386,
+      "renewable_utilization": 0.6446696896567313,
+      "tank_min_m3": 100.49585369029998,
+      "soc_min": 0.15,
+      "failed_checks": []
+    }
+  ]
+}

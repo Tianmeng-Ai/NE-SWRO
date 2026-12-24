@@ -1,0 +1,37 @@
+{
+  "夏季晴天": {
+    "re_avg_kw": 1145.8024068995658,
+    "re_max_kw": 5384.218035072047,
+    "fluctuation_suppression": 0.33892123106974364,
+    "re_utilization": 0.9193014001040729,
+    "stability_score": 0.6439555516764541
+  },
+  "夏季多云": {
+    "re_avg_kw": 2724.28566800111,
+    "re_max_kw": 5479.391344330988,
+    "fluctuation_suppression": 0.7478882867564627,
+    "re_utilization": 0.6138551685822353,
+    "stability_score": 0.8795088386640454
+  },
+  "冬季晴天": {
+    "re_avg_kw": 3694.606171422931,
+    "re_max_kw": 5479.199078157844,
+    "fluctuation_suppression": 0.9713375086897934,
+    "re_utilization": 0.487007408776048,
+    "stability_score": 0.9886525320220484
+  },
+  "过渡季节": {
+    "re_avg_kw": 1838.3527315041679,
+    "re_max_kw": 5525.627891507961,
+    "fluctuation_suppression": 0.5120477147951878,
+    "re_utilization": 0.7571914745517082,
+    "stability_score": 0.7488895300777311
+  },
+  "极端大风": {
+    "re_avg_kw": 4873.268144607502,
+    "re_max_kw": 5425.045798035979,
+    "fluctuation_suppression": 1.0,
+    "re_utilization": 0.3696469874907683,
+    "stability_score": 1.0
+  }
+}
