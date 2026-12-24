@@ -1,0 +1,1728 @@
+\documentclass[11pt,a4paper,openany]{ctexrep}
+\usepackage[a4paper,top=2.35cm,bottom=2.35cm,left=2.55cm,right=2.35cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,xcolor,amsmath,amssymb,fancyhdr,enumitem,hyperref,setspace,float,caption,subcaption,multirow}
+\usepackage{tikz}
+\usepackage{xurl}
+\urlstyle{tt}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+
+\definecolor{navy}{HTML}{17365D}
+\definecolor{teal}{HTML}{148A8A}
+\definecolor{softblue}{HTML}{EAF1F8}
+\definecolor{softgreen}{HTML}{E8F5F0}
+\definecolor{softamber}{HTML}{FFF5DB}
+\definecolor{softgray}{HTML}{F3F5F7}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=teal,
+  citecolor=teal,
+  pdfauthor={新能源耦合海水处理仿真工程},
+  pdftitle={可再生能源耦合的海水处理及智能控制技术研究报告}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 海水节能高效处理及数智化综合利用关键技术研究}
+\fancyhead[R]{\small 可再生能源耦合海水处理及智能控制}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setstretch{1.45}
+\setlist{nosep,leftmargin=2.2em}
+\captionsetup{font=small,labelfont=bf}
+% 统一标题间距：收紧章标题上方留白，并使章、节、小节三级间距保持一致
+\ctexset{
+  chapter={beforeskip=-12pt, afterskip=18pt},
+  section={beforeskip=1.0ex plus .2ex minus .1ex, afterskip=0.7ex plus .1ex},
+  subsection={beforeskip=0.9ex plus .15ex minus .1ex, afterskip=0.5ex plus .1ex}
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\pass}{\textcolor{teal}{\textbf{PASS}}}
+\newcommand{\conditional}{\textcolor{orange!80!black}{\textbf{CONDITIONAL}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\noteBox}[1]{\begin{center}\fcolorbox{orange!70!black}{softamber}{\parbox{0.9\textwidth}{#1}}\end{center}}
+\newcommand{\resultBox}[1]{\begin{center}\fcolorbox{teal}{softgreen}{\parbox{0.9\textwidth}{#1}}\end{center}}
+
+\begin{document}
+\zihao{-4}
+
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\Large\bfseries 海水节能高效处理及数智化综合利用关键技术研究\par}
+\vspace{1.0cm}
+{\color{navy}\rule{0.9\textwidth}{1.4pt}\par}
+\vspace{0.75cm}
+{\Huge\bfseries 可再生能源耦合的海水处理及智能控制技术研究报告\par}
+\vspace{0.55cm}
+{\LARGE 电气部分仿真完善版\par}
+\vspace{0.75cm}
+{\color{navy}\rule{0.9\textwidth}{1.4pt}\par}
+\vspace{1.6cm}
+\begin{tabular}{rl}
+工程版本：& simulation-3.0.0\\
+报告版本：& V3.2（创新凝练与关键曲线可视化版）\\
+基准日期：& 2026年12月23日\\
+软件平台：& Python 3.13 / MATLAB R2024b / Simulink\\
+软件仿真状态：& \pass\\
+证据等级：& \conditional\\
+\end{tabular}
+\vfill
+\noteBox{\centering\small
+本报告用于软件模型、调度策略和仿真证据的技术评审。参数化基准数据上的软件仿真已通过，但结果不替代现场实测数据验证。最终工程应用前，应按本报告提出的数据接入、参数辨识和复验流程完成项目化确认。}
+\vspace{0.8cm}
+\end{titlepage}
+
+\chapter*{报告修订与交付说明}
+\addcontentsline{toc}{chapter}{报告修订与交付说明}
+
+\begin{table}[H]
+\centering
+\caption*{修订记录}
+\begin{tabularx}{\textwidth}{p{1.5cm}p{2.3cm}Yp{2.2cm}}
+\toprule
+版本 & 日期 & 主要修订内容 & 状态\\
+\midrule
+V1.0 & 2026-09-01 & 建立仿真口径，完成五类场景、8760小时工况、Simulink重建和跨平台验证 & 已归档\\
+V2.0 & 2026-09-01 & 增补研究背景、技术现状、理论模型、算法说明、工程化设计、敏感性分析及证据附录，扩展为正式技术报告 & 已归档\\
+V2.1 & 2026-09-01 & 增补五类工况完整时序、年度连续运行图、跨平台叠加曲线，以及控制分层、证据链和运行模式流程图 & 已归档\\
+V3.0 & 2026-12-23 & 升级至simulation-3.0.0：补充并网出力上限、逆变器效率与空气密度修正、储能损耗与衰减、准稳态电气筛查、预测评价与鲁棒性分析；新增MATLAB独立复核与仿真验算章及4幅MATLAB图件，并同步更新公式、参数表、指标与结论 & 已归档\\
+V3.1 & 2026-12-23 & 新增新能源容量配比与总容量对照年度敏感性仿真（6组配比 + 2组容量对照，共8工况）；Python与独立构建的Simulink模型对25个信号逐点复算，新增第15章配比分析小节及4幅图、3张表，并同步更新摘要、结论、附录与复现步骤 & 已归档\\
+V3.2 & 2026-12-23 & 新增“主要创新点与证据对应”小节，凝练四项关键创新；统一收紧章、节、小节标题间距；新增附录F“各测试案例关键输出数据曲线”，按22个案例分组各给出1幅含10个关键信号的曲线图（22幅图、220个面板），全量30个信号的逐点数据保留于时序CSV，并同步摘要、结论、第10/11/15章交叉引用与复现步骤 & 本版\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+本报告的结论范围严格限定为：在统一参数、统一输入和统一算法条件下，对新能源、储能、RO海水淡化、产水储罐和备用电网构成的系统级模型进行软件仿真。报告中的“通过”是对本次定义的软件质量门禁而言，不代表设备采购仿真、现场性能保证、电气保护定值确认或饮用水卫生许可。
+
+原工程已独立压缩存档，完善工作在新路径内开展。报告中引用的配置、输入、模型、结果和图表均保留机器可读文件；关键证据通过SHA-256进行固化，以便评审人员复核版本一致性。
+
+\resultBox{\textbf{报告主结论：}五类典型/极端工况和8760小时年度工况均满足本次仿真口径；Python、Simulink与MATLAB独立重算结果一致。由于气象及负荷为参数化基准数据，证据等级保持为\conditional。}
+
+\clearpage
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+
+海水淡化能够为沿海工业、海岛和水资源紧张区域提供相对稳定的淡水来源，但反渗透海水淡化系统的高压泵、增压泵及预处理设备构成持续性电力负荷。随着光伏和风电接入比例提高，电源侧的随机性、间歇性与RO工艺对压力、流量、水质和膜寿命的稳定性要求形成显著矛盾。单纯采用“新能源出多少、RO用多少”的直接跟随方式，会带来频繁启停、功率爬坡、产水波动和膜组件运行点漂移；单纯追求恒定RO功率，则可能增加储能配置、备用电网依赖和弃电。因此，需要在电源、储能、工艺负荷和产水储罐之间建立统一的协调控制框架。
+
+本研究依据项目任务书中专题二“可再生能源耦合的海水处理及智能控制技术研究”，完成新能源出力与海水处理负荷特性分析，构建“新能源+储能+海水处理”一体化协同调度模型，并在MATLAB/Simulink中开展典型及极端自然条件下的软件仿真验证。系统配置包括600~kW光伏、900~kW风电、1200~kWh/400~kW储能、180--420~kW可调RO负荷、1000~m$^3$产水储罐、最大420~kW备用电网、1000~kW并网出力上限和弃电支路。
+
+控制策略采用带硬约束的离散候选滚动优化。每个采样点综合考虑备用电网功率、RO负荷稳定性、弃电、储能吞吐与损耗、SOC偏离、膜系统启停/爬坡、储罐偏离和单位产水能耗；候选解必须满足母线功率平衡（含储能PCS辅助功耗与并网上限）、SOC、储能功率与SOH、新能源出力上限与无逆流、RO运行范围、RO爬坡、产水TDS、储罐安全储量和无供水缺口等约束。报告同时建立直接跟随基准，并采用变异系数抑制率和爬坡RMS抑制率两种口径，从严验证任务书规定的“负荷功率波动抑制率不低于20\%”。其特色在于把并网上限与无逆流、储能老化与损耗、RO电耗分项和PCC准稳态电气筛查统一纳入15项硬约束，以Python、Simulink、MATLAB三平台互证与哈希证据链保证结果可复算、可审计，并以并网占比约束为门控给出新能源容量配比与规模的年度决策规律。
+
+五类24小时场景的软件仿真均通过，两种波动抑制率均为100\%。8760小时年度工况中，负荷变异系数由0.41427降至0.01023，抑制率97.53\%；爬坡RMS由73.285~kW降至0.534~kW，抑制率99.27\%。年度备用电网能量占RO耗电10.03\%，新能源利用率64.47\%，最大母线功率平衡残差为$7.461\times10^{-14}$~kW，期末储能SOH为0.99665，SOC、储能功率、RO运行区间、产水水质和储罐安全储量均满足设定约束。Python与Simulink对25个连续信号逐点比较，五类场景最大绝对差异为$5.002\times10^{-11}$，年度工况为$6.403\times10^{-10}$，均优于$10^{-6}$容差。MATLAB R2024b对42项参数、6项派生量、模型公式、状态递推、28项指标和15项自动检查进行独立重算，结果与Python基准一致。
+
+储能配置敏感性分析表明，在同一年度输入下，储能从600~kWh/200~kW增加到1800~kWh/500~kW时，备用电网占比由12.22\%降至8.37\%，新能源利用率由62.73\%提高至65.78\%；边际收益逐步减小。该结果说明储能选型不能只追求波动抑制，还应综合电网容量、电价、弃电价值、循环寿命、储罐容量和连续供水要求。鲁棒性扩展分析进一步表明，在低辐照、小风、设备N-1和储能SOH=80\%条件下正常场景均可通过，但离网24小时工况暴露14.5小时供水缺口，是后续工程配置必须优先消化的风险。新能源容量配比敏感性分析表明，总装机1500~kW固定时，光伏占比由0\%提高至100\%，年备用电网占比由6.42\%单调升至58.37\%，新能源利用率由46.95\%升至86.43\%后回落至83.45\%（峰值位于75\%），年总弃电由3832.0~MWh降至304.3~MWh；只有0\%--40\%配比满足15\%电网占比约束，其中40:60基线利用率最高，60\%及以上超限。总装机由1200~kW增至1800~kW时，备用电网占比由14.65\%降至7.36\%，但年弃电由952.7~MWh增至2721.2~MWh，扩机边际收益递减。8个配比/容量工况均由Python与独立构建的Simulink模型逐点复算，25信号最大绝对差不超过$6.40\times10^{-10}$，硬约束全部通过。
+
+\noindent\textbf{关键词：}海水淡化；反渗透；可再生能源；储能；协同调度；Simulink；功率波动抑制；数字化仿真
+
+\clearpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Seawater reverse osmosis (SWRO) provides a dependable freshwater source for coastal industries and water-stressed regions, while its high-pressure pumping system represents a significant and process-sensitive electrical load. Variable photovoltaic and wind generation introduces intermittency that conflicts with the requirements for stable membrane pressure, permeate flow, water quality, and equipment life. A coordinated control framework is therefore required across renewable generation, battery storage, the SWRO train, the product-water tank, and the backup grid.
+
+This report addresses the electrical and control scope of the project task concerning renewable-energy-coupled seawater treatment. A unified system-level model was developed in Python and MATLAB/Simulink. The reference configuration comprises 600~kW of photovoltaic generation, 900~kW of wind generation, a 1200~kWh/400~kW battery, a flexible 180--420~kW SWRO load, a 1000~m$^3$ water tank, a 420~kW backup-grid interface, a 1000~kW point-of-common-coupling export limit, and a curtailment branch.
+
+The controller applies constrained discrete rolling optimization. Grid import, SWRO ramping, renewable curtailment, battery throughput and losses, state-of-charge deviation, membrane starts, tank deviation, and specific energy consumption are considered in the objective. Power balance, battery limits and state of health, renewable export limit and no-reverse-flow, SWRO operating range and ramp rate, permeate quality, tank reserve, and supply continuity are enforced as hard constraints. The distinguishing features of this work are the integration of export-limit/no-reverse-flow, battery ageing and losses, SWRO energy components and quasi-steady PCC electrical screening into 15 hard constraints; a gated capacity-mix and sizing study over eight annual cases; and a three-platform verification chain (Python, Simulink, MATLAB) with hash-fixed evidence that makes every result reproducible and auditable.
+
+All five parameterized 24-hour scenarios passed the defined software simulation gates. In the 8760-hour benchmark, the load coefficient of variation was reduced from 0.41427 to 0.01023, corresponding to 97.53\% suppression. Ramp RMS was reduced from 73.285~kW to 0.534~kW, corresponding to 99.27\% suppression. The maximum pointwise difference between Python and Simulink over 25 continuous signals was $5.002\times10^{-11}$ for the 24-hour scenarios and $6.403\times10^{-10}$ for the annual case, both below the $10^{-6}$ tolerance. An independent MATLAB~R2024b re-computation verified 42 parameters, six derived quantities, the model equations, battery states, 28 metrics and 15 automatic checks, with results consistent with the Python baseline.
+
+A capacity-mix sensitivity study at a fixed 1500~kW total showed that raising the PV share from 0\% to 100\% increases the annual backup-grid share from 6.42\% to 58.37\%, shifts renewable utilization from 46.95\% to 86.43\% at 75\% PV (83.45\% at 100\% PV), and reduces annual curtailment from 3832.0~MWh to 304.3~MWh. Only the 0\%--40\% PV splits satisfy the 15\% grid-share limit, with the 40:60 baseline achieving the highest utilization among them. Scaling total capacity from 1200~kW to 1800~kW at the 40:60 split lowers the grid share from 14.65\% to 7.36\% but raises curtailment from 952.7~MWh to 2721.2~MWh, showing diminishing returns. All eight mix/scale cases were recomputed in an independently built Simulink model; the maximum absolute difference over 25 signals was below $6.40\times10^{-10}$, with all hard constraints satisfied.
+
+The software simulation status is PASS. The evidence level remains CONDITIONAL because the current meteorological and demand inputs are deterministic, parameterized benchmarks rather than measured project data. Site-specific data replacement and revalidation are required before engineering deployment.
+
+\noindent\textbf{Keywords:} seawater reverse osmosis; renewable energy; battery storage; coordinated dispatch; Simulink; load fluctuation suppression; software simulation
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{插图目录}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{表格目录}
+\clearpage
+
+\chapter{研究背景与意义}
+
+\section{水资源、能源与沿海工程的耦合问题}
+
+淡水供给与能源供给并不是相互独立的基础设施问题。取水、输水、预处理、膜分离、浓盐水排放和供水均消耗能源；与此同时，电力系统的能源结构、并网能力和价格机制又决定海水淡化的运行成本与碳排放水平。对于远海平台、海岛、沿海油气田和大型工业园区，淡水与电力往往同时受到空间、物流和可靠性约束，因此“水-能耦合”比单一工艺节能更能反映工程实际。
+
+国际能源署指出，海水反渗透的综合电耗通常处于约2.5--6~kWh/m$^3$范围，具体取决于原水盐度、回收率、能量回收、预处理和排放方式。美国能源部针对海水淡化的能耗带宽研究给出的代表性RO单元水平约为3.3~kWh/m$^3$，同时强调泵效率、膜过程和能量回收仍存在优化空间。本项目系统级模型得到的年度平均SEC为4.184~kWh/m$^3$，处于上述工程量级内，但由于未显式分解预处理和浓盐水排放能耗，不能与具体工厂的全厂指标直接等同。
+
+传统海水淡化电气设计多将RO作为近似恒定的工艺负荷，由稳定电网供电。新能源接入后，问题从“满足最大需量”转变为“在随机电源与刚性工艺之间分配灵活性”。光伏具有明确的昼夜周期和云团造成的分钟级波动；风电受切入、额定和切出特性影响，既可能在较长时间提供高出力，也可能在极端风速下突然降为零。RO系统虽然可通过变频泵实现一定范围调节，但频繁启停、快速变压和低负荷运行可能增加膜污染、机械冲击、冲洗频次和产品水波动风险。
+
+\section{可再生能源耦合海水淡化的工程价值}
+
+可再生能源与RO组合的主要价值不只是降低购电量。通过合理调度，可将淡水储罐视为跨时间尺度的工艺缓冲：在新能源充足时增加产水或给储能充电，在新能源不足时由储能、储罐和备用电网共同维持供水。与单纯配置更大电池相比，水侧储能通常成本更低、寿命更长，但受水质、储罐容积、卫生和供水连续性约束。
+
+IRENA关于可再生能源海水淡化的技术报告指出，PV-RO、风电-RO等组合在海岛和偏远地区具有应用潜力；IEA关于中东海水淡化的分析进一步提出，RO的电力驱动特性可提供一定需求响应能力，产水储罐能够承担类似能量缓冲的作用。上述认识与本项目的技术路线一致：不把RO仅视作不可控负荷，而是把其允许的功率范围、爬坡速率与储罐状态纳入统一调度。
+
+\section{本研究需要解决的关键矛盾}
+
+本专题的核心矛盾可概括为四组相互制约的目标：
+
+\begin{enumerate}
+  \item \textbf{新能源利用与负荷稳定：}提高RO跟随能力有利于消纳新能源，但会增加负荷波动和膜系统扰动；保持恒功率有利于工艺稳定，但可能增加弃电或备用电网用量。
+  \item \textbf{储能调节与寿命损耗：}大功率、高频次充放电可快速平滑波动，但会增加等效循环、热管理和寿命成本。
+  \item \textbf{产水稳定与库存安全：}产水储罐可以吸收短时供需差，但储罐过小会触及安全储量，过大则增加投资、占地和水龄管理压力。
+  \item \textbf{软件最优与工程可实施：}连续优化可能得到数学上更优的解，但控制器实际需要满足功率步进、启停逻辑、通信周期、故障降级和可解释性要求。
+\end{enumerate}
+
+因此，本研究以“硬约束先于目标优化”为原则。首先确保功率平衡、SOC、水质、储罐和连续供水安全，再在可行解集合内比较稳定性、能耗和新能源利用。这一原则贯穿模型、算法、仿真和结论边界。
+
+\section{主要创新点与证据对应}\label{sec:innovation}
+
+与已有“新能源+海水淡化+储能”协调调度研究相比，本研究的增量不在于提出新的全局优化算法，而在于面向工程仿真完成了四项可复算、可追溯的创新性工作，每项均有对应的模型、结果和证据文件支撑。
+
+\begin{enumerate}
+  \item \textbf{并网受限下“电—水—储—电气安全”多约束耦合的精细化调度模型。}针对并网上限1000~kW且不允许反送电的边界，将逆变器轻载效率、空气密度与切变修正、储能SOH折算容量及自放电/损耗/吞吐衰减、RO电耗分项与爬坡、储罐安全水位，以及PCC电压、变压器负载、功率因数和无功裕度准稳态筛查统一纳入调度与评价，形成15项硬约束自动判定，并将弃电细分为母线弃电与并网上限弃电。相比以功率平衡为主、设备模型理想化的常规模型，可同时回答“消纳多少、弃在哪里、电网依赖多少、设备老化多少、并网点是否越限”五个问题（第5--9章）。
+  \item \textbf{以并网约束为门控的新能源容量配比与规模决策规律。}在总装机1500~kW下对光伏占比0\%--100\%开展六组年度仿真，并辅以1200/1500/1800~kW容量对照，定量识别出40:60基线是满足“备用电网占比$\le$15\%”约束时利用率最高（64.47\%）的折中方案；光伏占比60\%即越限（15.08\%），100\%时升至58.37\%；扩机至1800~kW虽将电网占比降至7.36\%，但年弃电由1801.3~MWh增至2721.2~MWh，边际收益递减。该结果把“夏季为何更依赖电网”的定性判断推进为可复算的季节—配比定量关系（第\ref{sec:capacity-mix}节）。
+  \item \textbf{三平台互证与哈希固化证据链的可信验证方法。}以单一配置源驱动Python主链路、Simulink 43模块自动重建模型和MATLAB独立重算（42项参数、6项哈希、28项指标、15项约束、25路信号），24小时场景与年度工况的跨平台逐点最大差分别为$5.0\times10^{-11}$和$6.4\times10^{-10}$，8个配比工况不超过$6.4\times10^{-10}$；全部关键文件以SHA-256固化并可由脚本复算。相比单平台、事后选图的验证方式，该体系使评审方能够独立复现并追溯模型与结果版本（第\ref{chap:cross-platform}、\ref{chap:matlab-verify}章）。
+  \item \textbf{多重不确定性下的边界风险识别。}在基线之外完成8个极端/N-1工况、30样本蒙特卡洛、预测误差注入和权重敏感性分析，识别出离网24小时工况14.5小时、1496.8~m$^3$的供水缺口是当前配置的首要工程风险；低辐照、小风、储能SOH=80\%及设备N-1工况的15项硬约束仍全部满足，从而把“是否可用”细化为“可用到什么程度、在何处失效”（第\ref{sec:robustness}节）。
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\small
+\caption{主要创新点、关键证据与报告位置对应关系}
+\label{tab:innovation-evidence}
+\begin{tabularx}{\textwidth}{p{0.65cm}p{4.4cm}Yp{2.35cm}}
+\toprule
+序号 & 创新点 & 关键量化证据 & 报告位置\\
+\midrule
+1 & 多约束耦合精细化调度模型 & 15项硬约束；并网上限1000~kW且无逆流；25路信号误差$<10^{-9}$；准稳态电气筛查4项 & 第5--9、12章\\
+2 & 容量配比与规模决策规律 & 8组年度工况；40:60满足$\le$15\%且利用率最高64.47\%；容量1200/1500/1800~kW对应电网占比14.65/10.03/7.36\% & 第\ref{sec:capacity-mix}节\\
+3 & 三平台互证与哈希证据链 & Python/Simulink/MATLAB；42参数、6哈希、28指标、15检查；误差$10^{-11}$--$10^{-10}$ & 第\ref{chap:cross-platform}、\ref{chap:matlab-verify}章\\
+4 & 多重不确定性风险识别 & 8扩展工况、30样本蒙特卡洛、预测误差注入、权重敏感性；离网缺口14.5~h、1496.8~m$^3$ & 第\ref{sec:robustness}节\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+需要说明的是，上述创新属于工程应用与方法学层面：调度内核仍是可解释、可复算的离散候选滚动优化，预测采用EWMA，电气侧为准稳态筛查；本研究不以提出新的全局最优算法为目标，也不将以参数化基准数据得到的结论表述为现场性能保证。
+
+\chapter{国内外技术发展与研究定位}
+
+\section{海水反渗透节能发展}
+
+海水反渗透的主要能耗来自克服渗透压和水力阻力的高压供水。现代工程通常通过高效率高压泵、变频驱动、等压式能量回收、低阻膜元件和优化回收率降低能耗。能量回收设备显著降低了浓盐水压力能损失，但系统仍需持续电力驱动，因此电源波动会直接影响高压泵运行点和膜组件跨膜压差。
+
+从控制角度看，RO的灵活性不是无限的。功率降低通常会同时改变压力、流量和回收率；若只控制电功率而忽略水力工况，可能导致膜通量分配不均、浓差极化加剧或产品水水质恶化。工程控制应把功率上下限、爬坡速率、最低连续运行时间、冲洗和启停顺序作为约束，而不是在仿真后再人工检查。
+
+\section{新能源直接耦合与电气耦合路径}
+
+可再生能源驱动海水淡化可分为直接机械/液压耦合和电气母线耦合。直接耦合路径减少电能变换环节，但设备匹配和动态控制复杂；电气耦合可利用成熟的PV逆变器、风电变流器、储能变流器和变频驱动，具有模块化、扩展性和控制灵活性。本研究采用电气母线耦合，模型关注有功功率和能量平衡，不展开变流器开关、电压频率和谐波细节。
+
+对于并网型系统，电网可以承担长期能量缺口，储能主要负责削峰、平滑和短时移能；对于离网型系统，储能还需承担电压频率支撑、黑启动和备用容量。两种应用不能共用同一仿真口径。本次模型配置了最大420~kW备用电网，属于有备用电源的并网或微网运行，不据此宣称完全离网能力。
+
+\section{协调调度方法比较}
+
+\begin{table}[H]
+\centering
+\caption{常见调度方法的适用性比较}
+\begin{tabularx}{\textwidth}{p{2.6cm}Y Y Y}
+\toprule
+方法 & 优点 & 局限 & 本项目定位\\
+\midrule
+规则控制 & 逻辑直观、计算量小、易部署 & 多目标权衡依赖经验，边界工况容易出现冲突 & 作为故障降级和基准策略\\
+线性/混合整数优化 & 可显式表示约束和启停，结果可解释 & 需线性化，长时域计算量增加 & 可作为后续日前计划层\\
+模型预测控制 & 能使用预测并滚动修正 & 依赖模型质量和求解器实时性 & 与本研究滚动框架一致\\
+动态规划 & 适合时序状态决策 & 状态维数增加后计算量迅速上升 & 适合小规模离线基准\\
+智能算法/强化学习 & 可处理非线性和复杂策略 & 可解释性、约束保证和训练数据要求高 & 暂不作为仿真主算法\\
+离散候选滚动优化 & 硬约束明确、结果可复现、跨平台实现简单 & 候选步长影响最优性，预测时域较短 & 本次仿真实现\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+本项目选择离散候选滚动优化，是在工程可解释性、跨平台一致性和模型复杂度之间的折中。它不是对所有算法的优劣排序，而是针对当前“无需实物平台、以软件仿真验证策略”的阶段，优先保证每个调度结果能够被复算、被解释和被硬约束检查。
+
+\section{数据监测与标准化方向}
+
+现场数据质量决定模型能否从条件性软件证据升级为工程证据。光伏监测可参考IEC 61724-1:2021规定的术语、监测设备和性能分析方法；风机功率曲线与不确定度评价可参考IEC 61400-12-1:2022；电化学储能的术语、规划和安全可参考IEC 62933系列。上述标准并不直接给出本项目的调度算法，但能够规范实测数据、设备性能曲线和安全边界的来源。
+
+本研究的数据治理原则包括：原始数据只读、清洗规则有版本、缺测与异常有标记、所有派生结果保留配置哈希、时间戳统一、单位明确、训练/标定数据与仿真数据分离。当前参数化数据满足软件可复现性，但不满足现场代表性，因此报告证据等级保持为“条件性”。
+
+\chapter{任务书要求与仿真需求分解}
+
+\section{任务书对应关系}
+
+项目任务书明确了专题二的三项研究内容：一是系统梳理沿海地区风光出力特性并分析RO负荷需求；二是构建“新能源+储能+海水处理”一体化协同调度模型；三是在MATLAB/Simulink中导入典型和极端场景数据，验证调度策略稳定性、可靠性与实用性。技术经济考核指标为“典型新能源波动工况下海水处理系统负荷功率波动抑制率不低于20\%”。
+
+\begin{table}[H]
+\centering
+\caption{任务书要求-工作包-证据对应矩阵}
+\begin{tabularx}{\textwidth}{p{2.7cm}p{2.7cm}Yp{3cm}}
+\toprule
+任务书要求 & 工作包 & 主要证据 & 状态\\
+\midrule
+新能源出力特性分析 & WP1数据与源模型 & 五类300秒场景、8760小时数据、PV/风机模型与特性曲线 & \pass\\
+海水处理负荷分析 & WP2 RO模型 & 功率、产水、压力、回收率、SEC和TDS关系 & \pass\\
+协同调度模型 & WP3控制器 & 候选滚动优化、SOC/储罐/电网/弃电联动 & \pass\\
+Simulink软件验证 & WP4平台实现 & 43模块模型、五类场景与年度CSV/MAT输出 & \pass\\
+波动抑制率$\geq20\%$ & WP5自动仿真 & CV与爬坡RMS双口径、场景和年度结果 & \pass\\
+现场适用性 & WP6项目化复验 & 实测气象、设备和负荷数据尚未导入 & {\small\conditional}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{功能需求}
+
+模型应能够接收辐照度、环境温度、参考高度风速、原水温度、原水TDS和用水需求等时序输入；计算PV和风电出力；在每个采样点确定RO功率、储能功率、备用电网功率和弃电功率；更新SOC和产水储罐状态；输出产水流量、SEC、产水TDS、压力、回收率、目标函数和功率平衡残差。
+
+控制器应能够处理以下典型状态：新能源过剩时优先供给RO并给储能充电，剩余功率进入弃电支路；新能源不足时优先由储能放电，仍有缺口时调用备用电网；SOC到达上下限时禁止进一步放电或充电；储罐接近安全储量时提高连续产水优先级；极端风机切出时保持功率平衡和供水安全。
+
+\section{性能与质量需求}
+
+\begin{longtable}{p{4.2cm}p{4.3cm}p{5.3cm}}
+\caption{软件仿真性能与质量要求}\\
+\toprule
+检查项 & 判定阈值 & 判定说明\\
+\midrule
+\endfirsthead
+\toprule
+检查项 & 判定阈值 & 判定说明\\
+\midrule
+\endhead
+CV波动抑制率 & 五类场景均$\geq20\%$ & 完整序列计算，不删除停机点\\
+爬坡RMS抑制率 & 五类场景均$\geq20\%$ & 对相邻采样点功率差计算RMS\\
+母线功率平衡 & 最大残差$\leq10^{-6}$~kW & 每个采样点均检查\\
+SOC边界 & 0.15--0.90 & 含数值容差$10^{-9}$，可用容量按SOH折算\\
+储能功率 & $|P_{\mathrm{bess}}|\leq400$~kW & 正值充电、负值放电\\
+储能SOH & 全序列$\geq0.80$ & 按累计吞吐等效循环线性衰减\\
+新能源出力上限 & $P_{re}\leq1000$~kW & 并网可用出力上限，容差$10^{-6}$~kW\\
+无逆流 & $P_g\geq0$ & 备用电网不向母线反送电\\
+RO运行范围 & 0或180--420~kW & 停机点与运行点分开判定\\
+RO爬坡 & $\leq240$~kW/h & 按采样周期折算\\
+产水TDS & $\leq500$~mg/L & 每个运行点检查\\
+储罐安全储量 & $\geq100$~m$^3$ & 不允许低于安全线\\
+供水缺口 & 0 & 储罐安全线以下定义为缺口\\
+正常场景电网占比 & $\leq15\%$ & 极端风机切出场景按配置豁免、仅记录\\
+跨平台差异 & 最大绝对差异$\leq10^{-6}$ & 25个连续信号逐点比较（含年度）\\
+\bottomrule
+\end{longtable}
+
+\section{证据等级}
+
+自动检查全部通过且关键文件可追溯时，软件状态记为PASS；当输入仍为参数化数据时，证据等级记为CONDITIONAL；任一核心指标、硬约束或平台一致性检查失败时，状态记为FAIL。状态和证据等级采用两个字段，是为了避免“算法在合成数据通过”被误解为“现场性能已被证明”。
+
+simulation-3.0.0将极端场景电网占比豁免、PCC出力上限、储能SOH阈值与各项检查容差全部写入\code{config/system_config.json}与\code{SIMULATION_REQUIREMENTS.md}，不再采用代码内硬编码；暂定参数（并网准稳态参数、PCS部分负载曲线等）单独标注待确认编号，且不参与基线门控判定。
+
+\chapter{系统总体方案与电气边界}
+
+\section{总体架构}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm and 10mm,
+  box/.style={draw=navy,fill=softblue,rounded corners,minimum width=2.4cm,minimum height=1cm,align=center},
+  store/.style={draw=teal,fill=softgreen,rounded corners,minimum width=2.4cm,minimum height=1cm,align=center},
+  arrow/.style={-{Stealth[length=2.5mm]},thick,draw=navy}
+]
+\node[box] (pv) {光伏\\600 kW};
+\node[box,below=of pv] (wind) {风电\\900 kW};
+\node[box,right=18mm of pv,yshift=-8mm] (bus) {交流/直流\\等效功率母线};
+\node[store,right=of bus,yshift=13mm] (bess) {储能\\1200 kWh/400 kW};
+\node[box,right=of bus,yshift=-13mm] (ro) {RO负荷\\180--420 kW};
+\node[store,right=of ro] (tank) {产水储罐\\1000 m$^3$};
+\node[box,below=of bus] (grid) {备用电网\\最大420 kW};
+\node[box,above=of bus] (curt) {弃电支路};
+\node[box,below=15mm of ro] (ctrl) {协调控制器\\预测+候选优化};
+\draw[arrow] (pv) -- (bus);
+\draw[arrow] (wind) -- (bus);
+\draw[arrow,<->] (bus) -- (bess);
+\draw[arrow] (bus) -- (ro);
+\draw[arrow] (ro) -- (tank);
+\draw[arrow] (grid) -- (bus);
+\draw[arrow] (bus) -- (curt);
+\draw[arrow,dashed] (ctrl) -- (bess);
+\draw[arrow,dashed] (ctrl) -- (ro);
+\draw[arrow,dashed] (tank) |- (ctrl);
+\draw[arrow,dashed] (bus) |- (ctrl);
+\end{tikzpicture}
+\caption{新能源-储能-海水淡化一体化系统架构}
+\end{figure}
+
+系统采用功率母线等效建模。PV、风电和备用电网为供给侧；RO、储能充电和弃电为消纳侧；储能放电时以负功率出现在负荷侧，从而保持统一符号。母线不建模无功功率、电压频率、短路电流和谐波，因此本报告不能替代一次系统潮流、短路、保护配合和电能质量专题。
+
+\section{主要设备参数}
+
+\begin{table}[H]
+\centering
+\caption{统一配置参数}
+\begin{tabularx}{\textwidth}{p{3.5cm}Yp{3.5cm}Y}
+\toprule
+参数 & 数值 & 参数 & 数值\\
+\midrule
+采样周期 & 300 s & 光伏容量 & 600 kW\\
+风电容量 & 900 kW & 储能容量/功率 & 1200 kWh / 400 kW\\
+SOC范围/初值 & 0.15--0.90 / 0.55 & 充放电效率 & 0.95 / 0.95\\
+RO设计功率 & 360 kW & RO运行范围 & 180--420 kW\\
+RO功率候选步长 & 10 kW & RO爬坡限制 & 240 kW/h\\
+设计产水量 & 90 m$^3$/h & 设计压力 & 65 bar\\
+设计回收率 & 0.45 & 产水TDS上限 & 500 mg/L\\
+储罐容量/初值 & 1000 / 650 m$^3$ & 目标/安全储量 & 600 / 100 m$^3$\\
+备用电网 & 启用 & 最大并网功率 & 420 kW\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{simulation-3.0.0补充参数（暂定项已标注）}
+\begin{tabularx}{\textwidth}{p{4.1cm}Yp{4.1cm}Y}
+\toprule
+参数 & 数值 & 参数 & 数值\\
+\midrule
+光伏直流系统效率 & 0.958 & 逆变器额定效率 / 最低效率 & 0.98 / 0.90\\
+逆变器轻载损失系数 & 0.06 & MPPT效率 & 0.995\\
+光伏/风电可用率 & 1.0 / 1.0 & 光伏无功能力功率因数 & 0.95\\
+风电标准空气密度 & 1.225 kg/m$^3$ & 大气压 / 干空气气体常数 & 101325 Pa / 287.05\\
+参考环境温度 & 15 °C & 逆变器额定/光伏容量 & 600 kW / 600 kW\\
+储能自放电率 & $10^{-4}$/h & PCS辅助功耗 & 2 kW\\
+循环衰减系数 & $2\times10^{-5}$/EFC & 储能SOH下限 & 0.80\\
+PCC上网出力限值 & 1000 kW & 反送电 & 不允许\\
+并网电压 / 变压器容量 & 10 kV / 1000 kVA$^{*}$ & 短路容量 / X/R & 20 MVA / 10$^{*}$\\
+PCC电压范围 / PF下限 & 0.95--1.05 pu / 0.95$^{*}$ & 准稳态筛查门控 & 关闭（仅诊断）$^{*}$\\
+RO电耗分项：泵/增压/预处理/辅助 & 0.73 / 0.10 / 0.05 / 0.12 & RO站用PF / 电流THD & 0.92 / 4\%$^{\dagger}$\\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+{\footnotesize $^{*}$待确认Q6的暂定并网参数，仅用于准稳态筛查；$^{\dagger}$待确认Q4/Q6的典型电气参数，仅用于分项统计与筛查。}
+\end{table}
+
+\section{时间尺度与控制层级}
+
+本次仿真控制周期为300秒，适合研究分钟级新能源波动、储能能量迁移和RO负荷调度。工程实施时建议形成三层控制：日前/日内计划层负责结合气象和用水预测确定能量与产水计划；滚动优化层以1--5分钟周期修正RO功率和SOC目标；设备控制层以毫秒至秒级完成变流器、电机、泵阀和保护动作。
+
+不同时间尺度之间应设置清晰的命令接口。滚动优化层只给出允许范围内的功率或产水设定值，不直接绕过设备联锁；当现场通信中断、预测失效或求解超时，设备层应切换到保守规则控制。报告第\ref{chap:engineering}章给出工程化接口和降级建议。
+
+\begin{figure}[H]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm,
+  layer/.style={draw=navy,fill=softblue,rounded corners,minimum width=11.8cm,minimum height=1.05cm,align=center},
+  plant/.style={draw=teal,fill=softgreen,rounded corners,minimum width=2.45cm,minimum height=1cm,align=center},
+  arrow/.style={-{Stealth[length=2.5mm]},thick,draw=navy}
+]
+\node[layer] (data) {数据与预测层：辐照度、风速、温度、盐度、用水需求、设备可用性与电价/并网约束};
+\node[layer,below=of data] (plan) {日前/日内计划层：形成能源预算、产水计划、储罐目标和SOC目标轨迹};
+\node[layer,below=of plan] (rolling) {滚动协调层（1--5 min）：候选功率搜索、约束筛选、RO/储能/电网/弃电协同分配};
+\node[layer,below=of rolling] (device) {设备控制与保护层（ms--s）：变流器有功控制、泵频率/阀门控制、联锁、限幅和降级};
+\node[plant,below=11mm of device,xshift=-4.2cm] (re) {光伏与风电};
+\node[plant,right=4mm of re] (bess) {储能系统};
+\node[plant,right=4mm of bess] (ro) {RO与能量回收};
+\node[plant,right=4mm of ro] (tank) {储罐与供水};
+\draw[arrow] (data) -- (plan);
+\draw[arrow] (plan) -- (rolling);
+\draw[arrow] (rolling) -- (device);
+\draw[arrow] (device) -- (re);
+\draw[arrow] (device) -- (bess);
+\draw[arrow] (device) -- (ro);
+\draw[arrow] (device) -- (tank);
+\draw[arrow,dashed] (tank.east) -- ++(8mm,0) |- node[pos=0.25,right,align=left]{状态、告警、\\水质和约束裕度} (data.east);
+\end{tikzpicture}}
+\caption{系统分层控制与信息反馈框架示意图（非仿真结果）}
+\end{figure}
+
+\chapter{新能源、储能与RO数学模型}
+
+\section{光伏出力模型}
+
+光伏电池温度采用环境温度、辐照度和风速的简化修正：
+\[
+T_c=T_a+\frac{NOCT-20}{800}G\cdot\max(1-0.1v,0.5).
+\]
+直流侧功率计及组件温度降额、直流系统效率和可用率：
+\[
+P_{dc}=P_{pv,r}\frac{G}{G_{STC}}
+\left[1+\gamma_T(T_c-T_{STC})\right]\eta_{dc}\eta_{av}.
+\]
+逆变器效率随负载率下降而降低，采用离散二次修正并设下限：
+\[
+\eta_{inv}=\max\left[\eta_{inv,min},\;
+\eta_{inv,r}-k_{ll}\left(1-\min\left(\frac{P_{dc}}{P_{inv,r}},1\right)\right)^2\right],
+\]
+光伏交流出力再经MPPT效率和额定容量限幅：
+\[
+P_{pv}=\min\left[P_{inv,r},\;\max\left(0,\;P_{dc}\,\eta_{inv}\,\eta_{mppt}\right)\right].
+\]
+参数为额定容量600~kW、$G_{STC}=1000$~W/m$^2$、$T_{STC}=25$~°C、$NOCT=45$~°C、温度系数$-0.0035$/°C、直流系统效率$\eta_{dc}=0.958$、可用率$\eta_{av}=1.0$、逆变器额定容量600~kW、额定效率$\eta_{inv,r}=0.98$、轻载损失系数$k_{ll}=0.06$、最低效率$\eta_{inv,min}=0.90$、MPPT效率$\eta_{mppt}=0.995$。该模型能够反映辐照度主导、高温降额、逆变器轻载效率下降和600~kW交流限幅，但仍不含组串失配、积灰、遮挡、逆变器无功动态与故障穿越。
+
+\section{风电出力模型}
+
+参考高度风速通过幂律换算至轮毂高度：
+\[
+v_h=v_{ref}\left(\frac{H_h}{H_{ref}}\right)^\alpha.
+\]
+风机原始功率采用切入、立方段、额定段和切出四段函数：
+\[
+P_{w,raw}=
+\begin{cases}
+0, & v_h<v_{in}\ \text{或}\ v_h>v_{out},\\
+P_{w,r}\dfrac{v_h^3-v_{in}^3}{v_r^3-v_{in}^3}, & v_{in}\leq v_h<v_r,\\
+P_{w,r}, & v_r\leq v_h\leq v_{out}.
+\end{cases}
+\]
+空气密度按环境温度和当地大气压修正：
+\[
+\rho=\frac{p_{atm}}{R_d(T_a+273.15)},\qquad
+P_w=\min\left[P_{w,r},\;\max\left(0,\;P_{w,raw}\frac{\rho}{\rho_0}\eta_{av}\right)\right].
+\]
+参数为额定容量900~kW、切入3~m/s、额定12~m/s、切出25~m/s、轮毂高度80~m、参考高度10~m、风切变指数0.14；标准空气密度$\rho_0=1.225$~kg/m$^3$、大气压$p_{atm}=101325$~Pa、干空气气体常数$R_d=287.05$~J/(kg·K)。低温高湿条件通过提高空气密度小幅提高风电出力，切出风速以上则直接归零；模型不含湍流尾流、桨距控制动态和限功率运行。极端场景通过参考风速越过切出阈值，验证风电从额定或部分出力突降为零时的控制响应。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/source_characteristics.png}
+\caption{光伏与风电模型静态特性（含逆变器效率修正与空气密度修正）}
+\end{figure}
+
+\section{储能模型}
+
+储能功率规定$P_b>0$为充电、$P_b<0$为放电。设可用容量按当前健康状态折算为$E_{b,k}=E_r\cdot SOH_k$，充放电后先计算荷电状态原始值：
+\[
+SOC_{raw}=
+\begin{cases}
+SOC_k+\dfrac{P_b\eta_c\Delta t}{E_r\cdot SOH_k}, & P_b\geq0,\\[6pt]
+SOC_k+\dfrac{P_b\Delta t}{\eta_d E_r\cdot SOH_k}, & P_b<0.
+\end{cases}
+\]
+再计及自放电并限幅：
+\[
+SOC_{k+1}=\max\left(SOC_{raw}-\sigma_{sd}\Delta t,\;SOC_{min}\right).
+\]
+PCS辅助功耗$P_{aux}=2$~kW在每个采样周期作为母线负荷扣除；充电转换损耗为$P_b(1-\eta_c)$，放电转换损耗为$|P_b|(1/\eta_d-1)$，自放电损耗为$(SOC_{raw}-SOC_{k+1})E_r SOH_k/\Delta t$，三者共同构成储能损耗$P_{loss,k}$。累计吞吐与健康状态按等效全循环（EFC）线性衰减：
+\[
+E_{thr,k+1}=E_{thr,k}+|P_b|\Delta t,\qquad
+SOH_{k+1}=\max\left[SOH_{min},\;1-k_{deg}\frac{E_{thr,k+1}}{2E_r}\right].
+\]
+参数为$E_r=1200$~kWh、最大功率400~kW、SOC范围0.15--0.90、初值0.55、充放电效率均0.95、自放电率$\sigma_{sd}=10^{-4}$/h、辅助功耗2~kW、衰减系数$k_{deg}=2\times10^{-5}$/EFC、$SOH_{min}=0.80$。模型在分配功率前计算充电余量和可放电能量，避免先越界再裁剪造成能量不守恒。当前模型未考虑温度、开路电压、倍率效率变化、PCS部分负载效率曲线与热模型，相关参数仍待厂家数据确认（Q7）；目标函数中的储能项同时惩罚吞吐、SOC偏离与损耗。
+
+\section{母线功率平衡}
+
+新能源可用出力、并网可用出力与并网上限弃电定义为
+\[
+P_{re,avail}=P_{pv}+P_w,\qquad
+P_{re}=\min\left(P_{re,avail},\,P_{lim}\right),\qquad
+P_{re,curt}=P_{re,avail}-P_{re},
+\]
+其中$P_{lim}=1000$~kW为PCC允许上网/消纳上限（配置项\code{restrict_export=true}）。每个采样点满足
+\[
+P_{re}+P_g+P_{unmet}=P_{ro}+P_{aux}+P_b+P_{curt},
+\]
+其中$P_{unmet}$为未满足功率（基线工况为零），$P_{curt}$为母线盈余弃电；总弃电为$E_{curt}=E_{curt,bus}+E_{curt,exp}$。当新能源大于RO与辅助功耗之和时，剩余功率先给储能充电，超过充电功率或SOC上限的部分计为母线弃电；当新能源不足时，储能先放电，剩余缺口由备用电网补足，并限制$P_g$非负以防止反送电。功率平衡残差
+\[
+r_P=P_{re}+P_g+P_{unmet}-P_{ro}-P_{aux}-P_b-P_{curt}
+\]
+既作为输出信号，也作为自动仿真项。年度最大残差为$7.461\times10^{-14}$~kW，说明分配逻辑在双精度数值范围内闭合。
+
+\section{RO系统级模型}
+
+RO负荷比为$\lambda=P_{ro}/P_{design}$。考虑温度对水通量的影响，采用有界温度因子
+\[
+f_T=\mathrm{clip}\left[\exp\left(0.018(T_f-25)\right),0.90,1.18\right].
+\]
+产水量表示为
+\[
+Q_p=Q_{design}\lambda(0.85+0.15\lambda)f_T.
+\]
+渗透压按原水TDS和绝对温度估算，运行压力由渗透压与设计压力插值得到；回收率按负荷比平方根修正并限制在0.20--0.50；盐截留率随低负荷和高温略有下降并限制在0.995--0.999。单位产水能耗为
+\[
+SEC=\frac{P_{ro}}{Q_p}.
+\]
+按典型电气分项，RO耗电可由高压泵、增压泵、预处理和辅助系统按0.73、0.10、0.05、0.12的比例分摊；站用功率因数取0.92、电流THD取4\%（典型暂定值，待Q4/Q6确认），用于电耗分项和准稳态筛查，不改变有功调度结果。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/ro_operating_map.png}
+\caption{RO功率、温度和盐度对应的系统级运行图谱}
+\end{figure}
+
+该模型适合系统调度，不等价于膜元件设计软件。现场复验应使用供应商膜性能曲线、泵效率曲线、能量回收效率、预处理压降、膜污染系数和冲洗逻辑进行参数辨识。特别是产水TDS模型当前具有较大安全裕度，不能据此替代水质实验或在线仪表校验。
+
+\section{产水储罐模型}
+
+储罐状态按物料平衡更新：
+\[
+V_{k+1}=\mathrm{clip}\left[V_k+(Q_p-Q_d)\Delta t,\;0,\;V_{max}\right].
+\]
+当未裁剪的储罐水量低于100~m$^3$时，定义供水缺口并判定候选调度不可行；超过1000~m$^3$的部分计为溢流并进入目标函数惩罚。储罐目标值600~m$^3$用于维持调度余量，不是硬约束。
+
+\section{电气准稳态筛查模型（暂定）}
+
+在有功调度之上，按并网点准稳态关系补充电压、变压器负载、无功裕度和功率因数筛查。设RO站用功率因数$PF_{ro}$，逆变器可用无功功率按额定容量与功率因数$PF_{inv}$估算：
+\[
+Q_{load}=P_{ro}\tan(\arccos PF_{ro}),\quad
+Q_{cap}=(P_{pv,r}+P_{w,r})\tan(\arccos PF_{inv}),
+\]
+\[
+Q_{sup}=\min(Q_{load},Q_{cap}),\quad Q_{grid}=Q_{load}-Q_{sup},\quad
+S_{grid}=\sqrt{P_g^2+Q_{grid}^2}.
+\]
+变压器负载率与PCC电压偏差近似为
+\[
+L_{tr}=\frac{S_{grid}}{S_{tr}},\qquad
+v_{pu}\approx 1-\frac{P_g R+Q_{grid}X}{V_{LL}^2},
+\]
+其中$R$、$X$由短路容量$S_{sc}$和$X/R$比折算。参数取10~kV、1000~kVA、20~MVA、$X/R=10$、电压0.95--1.05~pu、功率因数下限0.95，均为待确认Q6的暂定值；配置项\code{enforce_checks=false}，即该筛查只输出$v_{pu}$范围、最大负载率、最低功率因数与无功裕度，不作为门控或并网合规结论。频率动态、谐波、保护配合、低电压穿越和孤岛控制不在本模型范围。
+
+\chapter{协同调度策略设计}
+
+\section{基准策略}
+
+基准策略采用并网可用新能源直接跟随：以$P_{re}=\min(P_{re,avail},1000\ \text{kW})$为准，当$P_{re}<P_{ro,min}$时RO停机；当$P_{re}$处于RO运行范围内时，RO功率等于$P_{re}$；当$P_{re}$高于RO上限时，RO限幅至420~kW。基准策略不使用储能平滑，也不通过删除停机点美化波动指标。
+
+选择直接跟随而不是恒功率作为基准，是因为任务书关注“典型新能源波动工况下的负荷功率波动抑制”。直接跟随能够代表缺少协同控制时新能源波动向工艺负荷的直接传递。若把恒功率电网供电作为基准，其负荷波动本身接近零，将无法合理评价调度策略的抑制效果。
+
+\section{预测与SOC目标}
+
+控制器采用一阶指数预测：
+\[
+\hat P_{k+1}=\alpha P_{re,k}+(1-\alpha)\hat P_k,
+\]
+其中$\alpha=0.65$。根据预测功率相对RO设计功率的偏差，动态调整SOC目标：
+\[
+SOC^*=\mathrm{clip}\left[SOC_n+
+0.16\frac{P_{design}-\hat P_{k+1}}{P_{design}},0.36,0.76\right].
+\]
+当预测新能源不足时，提高SOC目标以保留放电余量；当预测新能源充足时，降低SOC目标以预留充电空间。该方法不依赖外部天气预报，属于短时平滑预测；其一步/三步/六步误差与$\alpha$敏感性在扩展分析中量化评价（第15章），年度一步nRMSE为9.41\%。工程应用可替换为数值天气预报、功率预测或分位数预测，但需保留预测误差监测。
+
+\section{候选功率集合与启停逻辑}
+
+RO候选集合为
+\[
+\mathcal P=\{0,180,190,\ldots,420\}\ \mathrm{kW}.
+\]
+相邻运行点的功率变化不得超过$240\Delta t$~kW/h；从停机到启动时先进入180~kW最低运行点；从高于最低功率的运行点停机时必须通过允许的爬坡过程。候选步长10~kW对应设备设定值分辨率和计算量之间的折中。
+
+\section{硬约束筛选}
+
+候选解依次经过以下筛选：RO启停与爬坡可行；母线能量可分配且无未满足功率；SOC（0.15--0.90）和储能功率（$|P_b|\leq400$~kW）在边界内；产水TDS不超过500~mg/L；更新后的储罐不低于100~m$^3$；供水缺口为零。只有通过全部筛选的候选解才进入目标函数比较。逐点仿真完成后，另行自动判定15项硬约束：CV/爬坡抑制率、母线功率平衡、SOC上下限、储能功率、储能SOH下限、新能源并网出力上限、无逆流、RO运行范围、RO爬坡、产水水质、储罐安全储量、供水缺口与正常场景电网占比。
+
+其中，并网可用新能源不超过1000~kW（容差$10^{-6}$~kW）且$P_g\geq0$；储能SOH低于0.80即判失败；极端风机切出场景按配置项\code{grid_share_exempt_scenarios}豁免电网占比检查，其余正常场景电网能量占RO耗电不超过15\%。该豁免显式写入配置与仿真口径，避免散落在代码中的隐式例外。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm,
+  proc/.style={draw=navy,fill=softblue,rounded corners,minimum width=8.6cm,minimum height=0.85cm,align=center},
+  decide/.style={diamond,draw=teal,fill=softgreen,aspect=4,align=center,inner sep=1.5pt},
+  arrow/.style={-{Stealth[length=2.3mm]},thick}
+]
+\node[proc] (input) {读取新能源、原水、需水、SOC、储罐与上一时刻状态};
+\node[proc,below=of input] (forecast) {更新新能源预测与SOC目标};
+\node[proc,below=of forecast] (cand) {生成0及180--420 kW离散候选集合};
+\node[decide,below=of cand] (hard) {启停、爬坡、功率、SOC、水质和储罐约束是否满足};
+\node[proc,below=of hard] (obj) {计算电网、稳定、弃电、储能、膜、储罐和SEC目标项};
+\node[proc,below=of obj] (best) {选择目标函数最小的可行候选并更新状态};
+\draw[arrow] (input)--(forecast);
+\draw[arrow] (forecast)--(cand);
+\draw[arrow] (cand)--(hard);
+\draw[arrow] (hard)--node[right]{是}(obj);
+\draw[arrow] (obj)--(best);
+\draw[arrow] (hard.east) -- ++(1.2,0) |- node[right,pos=0.2]{否，剔除} (cand.east);
+\end{tikzpicture}
+\caption{单步滚动优化控制流程}
+\end{figure}
+
+\section{目标函数}
+
+可行候选的综合目标函数为
+\[
+J=w_gJ_g+w_sJ_s+w_cJ_c+w_bJ_b+w_mJ_m+w_tJ_t+w_eJ_e.
+\]
+其中，$J_g$为备用电网功率归一化项；$J_s$为RO功率变化项；$J_c$为弃电项；$J_b$由储能功率、SOC目标偏差和储能损耗组成；$J_m$由启停事件和爬坡组成；$J_t$由储罐目标偏差、安全线惩罚和溢流组成；$J_e$为SEC项。权重分别为3.0、1.8、0.4、0.35、0.5、2.5和0.1，保持simulation-2.0.0原值未变。
+
+权重体现当前仿真偏好：优先减少备用电网、保证储罐和稳定RO，其次减少弃电和储能吞吐。权重不是设备固有参数，现场应用应根据电价、并网容量、膜更换成本、储能寿命和淡水价值进行标定。极端风机切出场景电网占比较高，正是当前权重和连续供水约束共同作用的结果。
+
+\section{可行性与最优性边界}
+
+离散候选算法保证在候选集合内选择目标函数最小的可行解，但不保证相对于连续非线性系统的全局最优。由于每次只使用当前状态和一阶预测，算法属于短视滚动决策；水箱目标和SOC目标用于引导长期行为，不能完全替代多时域优化。年度仿真用于检验这种局部策略是否产生长期边界漂移。权重敏感性、鲁棒性扩展与容量配比分析（第15章）均不改变基线权重与仿真口径，只用于解释目标权衡和边界风险。
+
+\chapter{场景数据设计与数据治理}
+
+\section{场景覆盖原则}
+
+场景设计遵循“典型性、边界性、可复现性和可判定性”。典型性要求覆盖晴天、多云、阵风和季节变化；边界性要求至少包含风机切出和新能源长时缺口；可复现性要求固定随机种子和版本化参数；可判定性要求每个场景均能映射到明确的仿真阈值。
+
+\begin{table}[H]
+\centering
+\caption{五类24小时场景设计}
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}p{2cm}p{2cm}Y}
+\toprule
+场景 & 辐照峰值 & 基准风速 & 扰动特征 & 验证目的\\
+\midrule
+夏季晴天 & 980 W/m$^2$ & 6.0 m/s & 低云扰动 & 昼夜转换、白天富余和储能充电\\
+夏季多云 & 850 W/m$^2$ & 7.0 m/s & 云团遮挡、风速波动 & 分钟级功率波动抑制\\
+冬季阵风 & 560 W/m$^2$ & 9.0 m/s & 高阵风、低温 & 风电主导及低温产水\\
+过渡季波动 & 760 W/m$^2$ & 6.5 m/s & 光伏凹陷和风速波动 & 多源同时波动\\
+极端风机切出 & 420 W/m$^2$ & 24.0 m/s & 多次越过25 m/s & 风电突降、备用电网和SOC下限\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/scenario_inputs.png}
+\caption{五类参数化场景的辐照度与风速输入}
+\end{figure}
+
+\section{年度数据}
+
+年度数据含8760个小时点，使用固定随机种子构造季节性日照时长、季节太阳能系数、云量相关噪声、日内与季节温度、风速季节项和相关扰动。原水TDS在35.5~g/L附近作季节变化，用水需求在90~m$^3$/h附近作日内变化。
+
+年度数据的作用不是代表某个具体沿海场址，而是发现短时场景不易暴露的问题，包括SOC长期停留在边界、储罐逐月漂移、季节性电网依赖、弃电积累和长期平均SEC。因为年度数据仍是参数化数据，其结论用于软件策略筛查，不用于设备年发电量承诺。
+
+按simulation-3.0.0口径统计，年度可用新能源出力均值为578.7~kW、最大值为1330.5~kW、容量因子为38.58\%，小时级爬坡RMS为128.08~kW/h（95\%分位绝对值265.83~kW/h）；全年有1085小时（12.4\%）可用新能源低于RO最低运行功率180~kW，仅5小时为零。月度平均可用出力以2月最高（828.9~kW）、7月最低（336.1~kW）。这些统计既解释了“风强光弱”季节的高弃电和“光弱风低”月份的备用电网依赖，也说明仅靠单一RO负荷难以全年完全消纳1500~kW风光容量。
+
+\section{数据清洗、单位与时间对齐}
+
+所有24小时场景使用300秒采样，年度场景使用1小时采样。输入文件统一包含以下字段：
+\begin{quote}\small
+time\_s、irradiance\_w\_m2、ambient\_temp\_c、wind\_speed\_m\_s、\\
+feed\_temp\_c、feed\_tds\_mg\_l、water\_demand\_m3\_h。
+\end{quote}
+Python与Simulink读取同一CSV，避免分别生成数据导致的隐性差异。
+
+时间步由相邻time\_s的中位差计算并转换为小时。自动测试专门覆盖分钟与小时换算，防止将300秒误认为300小时或5分钟误写为5小时。输入文件哈希保存在manifest.json中；任何行、列或数值改变都会导致哈希变化。
+
+\section{现场数据替换要求}
+
+现场复验至少需要连续一年的辐照度、组件温度或环境温度、风速、PV/风机有功功率、RO有功功率、变频器频率、高压泵压力/流量、原水温度/TDS、产水流量/TDS、储罐水位、SOC、储能功率和用水需求。推荐同时采集设备状态、告警、启停、冲洗和维护记录，以识别不可用时段。
+
+数据接入时应保留原始时区和时间戳，统一到一个项目时区；对缺测点不应直接线性插值后冒充实测，应同时保留质量标记；对风速、辐照度和功率异常应结合设备状态判断是传感器问题、限功率还是故障停机。simulation-3.0.0已提供输入校验与特性统计适配器（\code{swro_sim/characteristics.py}），可对替换后的实测文件执行字段、时间单调性、步长一致性与有限值检查；由于实测站点数据尚未获得（待确认Q4），证据等级仍保持CONDITIONAL。
+
+\chapter{Simulink模型实现}
+
+\section{模型组成}
+
+仿真模型\code{NE_SWRO_Sim.slx}包含43个顶层模块。输入采用From Workspace方式，分别接收辐照度、环境温度、风速、原水温度、原水TDS和用水需求；环境温度同时送入光伏与风电模型用于温度降额和空气密度修正。PV模型、风电模型和协调控制器采用MATLAB Function模块实现，其中控制器输出扩展为25个信号；SOC、储罐、上一时刻RO功率、预测值和累计吞吐采用5个离散状态反馈；另设并网上限限幅与并网上限弃电计算支路。
+
+\begin{table}[H]
+\centering
+\caption{Simulink功能模块与职责}
+\begin{tabularx}{\textwidth}{p{3.8cm}p{4.2cm}Y}
+\toprule
+模块 & 主要输入/状态 & 主要输出\\
+\midrule
+PV Model & 辐照度、环境温度、风速 & 光伏交流功率（含逆变器效率曲线与限幅）\\
+Wind Model & 参考高度风速、环境温度 & 风电功率（含风切变与空气密度修正）\\
+Renewable Sum & PV、风电 & 可用新能源功率\\
+Renewable Limit & 可用新能源、PCC出力上限 & 并网可用新能源功率\\
+Export Curtail & 可用新能源、并网可用新能源 & 并网上限弃电功率\\
+Controller RO & 并网可用新能源、原水、需水、SOC、储罐、历史RO、预测、累计吞吐、$\Delta t$ & RO、储能、母线弃电、电网、产水、水质、损耗、SOH、目标函数等25路\\
+SOC/Tank/RO State & 上一时刻SOC、储罐、RO功率 & 当前状态反馈\\
+Forecast/Throughput State & 上一时刻预测值、累计吞吐 & 预测与SOH状态反馈\\
+DtH & 配置文件 & 采样步长（小时）\\
+Output blocks & 25个连续信号 & 仿真结果结构\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{初始化与批量运行}
+
+初始化与批量运行由四个脚本分工完成：
+\begin{itemize}
+  \item \code{render_sim_scripts.m}读取统一JSON配置，从\code{templates/}渲染生成\code{pv_sim.m}、\code{wind_sim.m}和\code{controller_ro_sim.m}，保证MATLAB脚本与配置参数同源；
+  \item \code{init_sim.m}读取统一JSON配置和场景CSV，校验字段、时间步长与有限值，并构造Simulink输入时序；
+  \item \code{build_sim_model.m}每次删除旧模型并按脚本重建\code{NE_SWRO_Sim.slx}，避免图形模型与脚本分叉；
+  \item \code{run_sim_scenarios.m}先渲染、再重建，然后依次运行五类24小时场景和年度8760小时场景，保存逐点CSV与MAT结果。
+\end{itemize}
+
+脚本化构建与配置驱动渲染的价值在于模型结构、参数和控制逻辑可以复现。若SLX文件损坏或需要在新版本MATLAB中迁移，可通过构建脚本重建；若只手工编辑图形模型而不更新模板与配置，模型与源代码会产生分叉。因此，后续修改应同时更新配置、模板、构建脚本、版本号和证据清单。
+
+\section{求解器与离散状态}
+
+模型使用FixedStepDiscrete求解器，24小时场景步长为300~s，年度场景步长为3600~s，停止时间由场景最后时间点确定。控制器每个采样点执行一次候选搜索，状态在下一个采样点反馈。该设置与Python逐行仿真一致，是实现逐点交叉验证的基础。
+
+当前模型不模拟高频电力电子动态。因此，求解器设置的目标是复现调度状态，而不是评估PWM、谐波或暂态稳定。若后续增加变流器和电机模型，应将“调度模型”和“电磁暂态模型”分层，避免为高频动态采用极小步长后导致年度仿真不可运行。
+
+\section{模型检查与代码分析}
+
+最终源文件通过MATLAB R2024b Code Analyzer检查，提示数为0。模型执行编译更新命令
+\begin{center}\small\ttfamily
+SimulationCommand = update
+\end{center}
+检查，顶层模块数为43；五类24小时场景和年度8760小时场景均在MATLAB R2024b中完成运行，结果保存于\code{results/simulation/simulink/}。Simulink输出与Python结果对25个信号逐点比较，而不是仅比较均值或总能量；年度Simulink轨迹也纳入比较，具体误差见第12章与第13章。由MATLAB独立脚本统计的最终模型SHA-256为\code{5dc70132...bfd105f6d}（完整值见第12.3节）。
+
+\chapter{仿真方法与评价指标}
+
+\section{同源对比原则}
+
+基准策略与优化策略必须使用相同输入、相同时间范围、相同采样点和相同缺测处理。Python与Simulink必须读取同一CSV、同一JSON参数和等价算法逻辑。任何对比若改变输入、删除停机点或使用不同统计窗口，均不得进入正式仿真。
+
+\section{波动抑制指标}
+
+完整负荷序列的变异系数为
+\[
+CV(P)=\frac{\sigma(P)}{|\bar P|}.
+\]
+变异系数抑制率为
+\[
+\eta_{CV}=\frac{CV_{base}-CV_{opt}}{CV_{base}}.
+\]
+相邻采样点功率变化的均方根为
+\[
+R_{\Delta P}=\sqrt{\frac{1}{N-1}\sum_{k=1}^{N-1}(P_{k+1}-P_k)^2},
+\]
+爬坡抑制率为
+\[
+\eta_{ramp}=\frac{R_{\Delta P,base}-R_{\Delta P,opt}}{R_{\Delta P,base}}.
+\]
+
+CV反映相对于平均负荷的整体离散程度，爬坡RMS反映相邻时间步变化。两种指标同时通过可以降低单一指标失真的风险。例如，负荷整体水平变化但相邻点较平滑时，CV和爬坡RMS会给出不同信息。
+
+\section{能源与产水指标}
+
+新能源可用、并网可用与总弃电分别记为$E_{re,avail}$、$E_{re,usable}$和$E_{curt}=E_{curt,bus}+E_{curt,exp}$，新能源利用率定义为
+\[
+\eta_{RE}=1-\frac{E_{curt}}{E_{re,avail}},
+\]
+备用电网能量占比定义为$E_g/E_{ro}$，平均单位产水能耗定义为$E_{ro}/V_p$。报告同时记录累计产水量、最低储罐水量、最高产水TDS、SOC范围、期末SOH、储能损耗与辅助耗电、等效循环次数及并网上限弃电量。将并网上限弃电纳入总弃电，是为了避免将“弃电”仅理解为母线盈余而高估新能源利用率。
+
+新能源利用率不应脱离系统容量比解读。本项目风光总额定容量1500~kW，而RO设计功率360~kW，PCC允许出力上限1000~kW；即使配置储能，年度仍可能出现较多弃电。该容量组合用于制造充足的波动和富余场景，不代表已经完成经济最优选型。
+
+\section{扩展评价指标}\label{sec:extended-metrics}
+
+为对应simulation-3.0.0新增的储能损耗、并网约束、预测和电气筛查功能，补充以下指标：
+\begin{itemize}
+  \item \textbf{储能指标：}损耗电量$E_{loss}=\sum P_{loss,k}\Delta t$（含充放电转换损耗与自放电）、PCS辅助耗电$E_{aux}=\sum P_{aux}\Delta t$、等效循环$EFC=E_{thr}/(2E_r)$、期末健康状态$SOH_{end}=1-k_{deg}EFC$（下限0.80）；
+  \item \textbf{预测指标：}对新能源预测$\hat P_k$与并网可用新能源$P_{re,k}$，定义平均绝对误差$MAE=\frac{1}{N}\sum|\hat P_k-P_{re,k}|$、均方根误差$RMSE=\sqrt{\frac{1}{N}\sum(\hat P_k-P_{re,k})^2}$与归一化误差$nRMSE=RMSE/(P_{pv,r}+P_{w,r})$，并分别统计一步、三步和六步预测；
+  \item \textbf{准稳态电气指标：}PCC电压$v_{pu}$最小值/最大值、变压器最大负载率$L_{tr}$、并网点最低功率因数与逆变器无功裕度，按第5.7节公式计算；参数为暂定值，仅作诊断，不参与门控；
+  \item \textbf{弃电分项：}仿真输出中的母线弃电$E_{curt,bus}$与并网上限弃电$E_{curt,exp}$分别统计，二者之和进入总弃电与利用率分母。
+\end{itemize}
+
+上述指标均由\code{swro_sim/metrics.py}计算，并在第13章由MATLAB从保存的逐点时序独立重算复核。
+
+\section{自动判定与人工复核}
+
+自动脚本负责计算15项硬约束阈值、生成PASS/FAIL和保存机器可读JSON；MATLAB独立脚本进一步从原始输入与时序重算公式、状态、指标和检查布尔值；人工复核负责确认指标定义、场景代表性、模型边界和工程解释。三者缺一不可。只依靠图形观察容易遗漏短时越界，只依靠自动PASS又可能忽略数据不具备现场代表性。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/simulation_heatmap.png}
+\caption{五类场景及年度工况的硬约束仿真矩阵}
+\end{figure}
+
+\chapter{典型与极端工况结果分析}
+
+\noteBox{\textbf{仿真数据来源声明：}本章“完整仿真响应”曲线均直接读取\code{results/simulation/python/*_timeseries.csv}中保存的288点、300秒采样结果（年度为8760点）；跨平台章节使用Simulink同名CSV叠加复核；第13章使用MATLAB对同一批时序独立重算关键公式、指标与基线对比曲线。曲线未使用平滑、重采样或人工修饰。系统框架图和流程图均在图题中明确标注为示意图。}
+
+本章各小节给出各场景的机理分析与代表性响应图；每个场景的关键输出曲线（10个关键信号：风光出力、并网利用与弃电、备用电网、RO负荷、储能与SOC、储罐水量与供水缺口）按案例集中列于附录\ref{app:case-curves}的\ref{app:case-curves-scenario}节，见图~\ref{fig:case-summer_clear}--\ref{fig:case-extreme_cutout}。全量30个输出信号的逐点数据保存在对应时序CSV中。
+
+\section{总体结果}
+
+\begin{table}[H]
+\centering
+\small
+\caption{五类场景仿真结果}
+\begin{tabular}{lrrrrrr}
+\toprule
+场景 & $\eta_{CV}$ & $\eta_{ramp}$ & 电网占比 & 新能源利用率 & 最低SOC & 最低储罐\\
+ & (\%) & (\%) & (\%) & (\%) & -- & (m$^3$)\\
+\midrule
+夏季晴天 & 100.00 & 100.00 & 10.71 & 71.68 & 0.150 & 614.03\\
+夏季多云 & 100.00 & 100.00 & 2.26 & 57.81 & 0.150 & 564.88\\
+冬季阵风 & 100.00 & 100.00 & 0.00 & 47.42 & 0.568 & 434.00\\
+过渡季波动 & 100.00 & 100.00 & 2.20 & 67.70 & 0.150 & 434.00\\
+极端风机切出 & 100.00 & 100.00 & 61.67 & 89.89 & 0.150 & 479.06\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+五类24小时场景中，优化策略均将RO保持在360~kW，因此优化负荷CV和爬坡RMS为0。这个结果表明在当前储能、储罐和备用电网配置下，短时新能源波动可以与RO工艺负荷解耦；它不意味着所有场址、所有容量组合都能实现完全恒功率。正常四场景的备用电网占比均不高于15\%（0--10.71\%），极端风机切出场景为61.67\%，按配置豁免并仅作为安全边界记录。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_metrics_summary.png}
+\caption{五类场景波动抑制、新能源利用与备用电网占比}
+\end{figure}
+
+\section{夏季晴天}
+
+夏季晴天场景白天光伏出力高、风速中等，新能源可用10349.0~kWh（其中并网可用10259.8~kWh、并网上限弃电89.2~kWh），RO耗电8640~kWh。系统在中午时段优先给储能充电，SOC达到上限后产生2930.4~kWh总弃电（其中母线弃电2841.2~kWh）；夜间和低风时段使用储能及925.1~kWh备用电网，备用电网占比10.71\%。最低储罐水量614.03~m$^3$，说明该场景供水侧裕度充足。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/summer_clear_full_response.png}
+\caption{夏季晴天工况完整仿真响应（保存的Python时序结果直接绘制）}
+\end{figure}
+
+夏季晴天关键输出曲线见图~\ref{fig:case-summer_clear}（\ref{app:case-summer_clear}节）。
+
+\section{夏季多云}
+
+多云场景存在辐照度凹陷和较强风速扰动，直接跟随基准的CV为0.4070、爬坡RMS为98.57~kW。优化负荷保持360~kW，储能在新能源富余和缺口之间频繁切换；新能源可用15512.2~kWh，总弃电6545.1~kWh（其中并网上限弃电707.1~kWh），新能源利用率57.81\%，备用电网能量占比2.26\%。SOC多次触及上限和下限，说明400~kW功率可以完成短时平滑，但1200~kWh容量仍承担明显的日内迁移。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_scenario_detail.png}
+\caption{夏季多云场景的功率分配、SOC与储罐状态}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/summer_cloudy_full_response.png}
+\caption{夏季多云工况完整仿真响应（保存的Python时序结果直接绘制）}
+\end{figure}
+
+夏季多云关键输出曲线见图~\ref{fig:case-summer_cloudy}（\ref{app:case-summer_cloudy}节）。
+
+\section{冬季阵风}
+
+冬季阵风场景光伏较弱但风电充足，新能源可用19334.4~kWh，总弃电10166.3~kWh（其中并网上限弃电726.0~kWh），备用电网用量为0，新能源利用率47.42\%，最低SOC为0.568。新能源利用率偏低的主要原因是风电容量显著高于RO负荷且储能达到SOC上限后无法继续吸收。该场景说明减少电网依赖与提高新能源利用率不是同一问题；若希望降低弃电，应增加可调负荷、储能容量、制氢等其他消纳路径，或优化风光容量比。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/winter_gusty_full_response.png}
+\caption{冬季阵风工况完整仿真响应（保存的Python时序结果直接绘制）}
+\end{figure}
+
+冬季阵风关键输出曲线见图~\ref{fig:case-winter_gusty}（\ref{app:case-winter_gusty}节）。
+
+\section{过渡季高波动}
+
+过渡季场景同时包含光伏凹陷和阵风，基准爬坡RMS为121.12~kW，是五类正常场景中最高值。优化策略将其降为0，备用电网占比2.20\%，最低储罐434~m$^3$；新能源可用12207.4~kWh，总弃电3943.1~kWh（其中并网上限弃电569.8~kWh），新能源利用率67.70\%。该场景主要验证多源波动叠加时控制器不会因预测偏差产生不可行调度。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/transition_variable_full_response.png}
+\caption{过渡季高波动工况完整仿真响应（保存的Python时序结果直接绘制）}
+\end{figure}
+
+过渡季高波动关键输出曲线见图~\ref{fig:case-transition_variable}（\ref{app:case-transition_variable}节）。
+
+\section{极端风机切出}
+
+极端场景中参考风速多次越过25~m/s切出阈值，风电出力发生突降；光伏峰值也仅约420~W/m$^2$。系统依靠储能和备用电网维持RO 360~kW运行，备用电网能量占比达到61.67\%（该场景按配置豁免15\%占比检查），SOC最低0.15。新能源可用仅3324.6~kWh、并网上限弃电12.2~kWh，所有硬约束通过，但该场景清楚揭示了并网依赖。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/extreme_cutout_detail.png}
+\caption{极端风机切出场景的安全边界响应}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/extreme_cutout_full_response.png}
+\caption{极端风机切出工况完整仿真响应（保存的Python时序结果直接绘制）}
+\end{figure}
+
+若工程要求在风机切出且电网不可用时持续供水，应增加失网持续时间场景，并在储能容量、储罐容量、RO降载/停机和关键供水负荷切除之间重新优化。当前结果只能证明有备用电网条件下的连续供水。极端风机切出关键输出曲线见图~\ref{fig:case-extreme_cutout}（\ref{app:case-extreme_cutout}节）。
+
+\chapter{8760小时年度运行与敏感性分析}
+
+\section{年度关键指标}
+
+\begin{table}[H]
+\centering
+\caption{8760小时年度工况关键指标}
+\begin{tabularx}{0.92\textwidth}{Yrr}
+\toprule
+指标 & 基准/边界值 & 优化结果\\
+\midrule
+负荷变异系数 & 0.41427 & 0.01023\\
+CV抑制率 & $\geq20\%$ & 97.53\%\\
+爬坡RMS & 73.285 kW & 0.534 kW\\
+爬坡抑制率 & $\geq20\%$ & 99.27\%\\
+备用电网能量占比 & $\leq15\%$ & 10.03\%\\
+新能源利用率 & 记录项 & 64.47\%\\
+最大功率平衡残差 & $\leq10^{-6}$ kW & $7.461\times10^{-14}$ kW\\
+SOC范围 & 0.15--0.90 & 0.15--0.90\\
+期末储能SOH & $\geq0.80$ & 0.99665\\
+储能损耗电量 & 记录项 & 21.43 MWh\\
+储能辅助耗电 & 记录项 & 17.52 MWh\\
+储能等效循环 & 记录项 & 167.34 EFC\\
+最低储罐水量 & $\geq100$ m$^3$ & 100.50 m$^3$\\
+最高产水TDS & $\leq500$ mg/L & 94.76 mg/L\\
+供水缺口 & 0 & 0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+年度结果避免了单日场景中“完全恒功率”的局部表象。由于长期储罐状态变化，RO负荷仍出现少量调节：全年约8698小时运行于410~kW、62小时运行于360~kW，因此优化后CV为0.01023、爬坡RMS为0.534~kW，但抑制率仍远高于20\%。期末储能SOH由初始1.0降至0.99665、累计等效循环167.34次；年度最低储罐水量为100.50~m$^3$，仅高于安全线0.50~m$^3$，是本次结果中最需要现场复验的边界。年度工况关键输出曲线见图~\ref{fig:case-annual_8760}（\ref{app:case-annual_8760}节）。
+
+\section{年度能量流}
+
+按统一口径，年度新能源可用电量5069.4~MWh，其中受PCC 1000~kW出力上限约束形成并网上限弃电79.5~MWh，并网可用4989.9~MWh，母线盈余弃电1721.8~MWh，总弃电1801.3~MWh，有效利用3268.1~MWh；RO耗电3588.5~MWh，备用电网提供359.8~MWh；储能绝对功率吞吐累计401.6~MWh，充放电转换损耗与自放电合计21.43~MWh，PCS辅助耗电17.52~MWh；总产水857.7千m$^3$，平均SEC 4.184~kWh/m$^3$。新能源有效利用与RO能量并不直接相等，因为储能在不同时刻充放电且存在效率损失；图~\ref{fig:annual-energy-flow}同时给出可用、并网可用、有效利用与总弃电口径。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/annual_energy_flow.png}
+\caption{年度累计能量流与产水量（并网上限弃电纳入总弃电）}
+\label{fig:annual-energy-flow}
+\end{figure}
+
+图~\ref{fig:annual-cumulative-real}进一步保留8760个小时的累计轨迹，而不是只给出年末合计值。曲线斜率能够显示不同季节的供能结构变化：年中新能源累计增长趋缓时，备用电网累计曲线明显加快；产水与用水需求累计曲线的间距对应储罐净充放水变化。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/annual_cumulative_energy_water.png}
+\caption{8760小时累计能量与水量曲线（保存的年度Python时序结果直接计算）}
+\label{fig:annual-cumulative-real}
+\end{figure}
+
+\section{月度变化}
+
+月度结果显示，1--3月及11--12月新能源量较高，月总弃电271.5--302.3~MWh、备用电网为0；6--9月新能源不足，备用电网用量明显升高。7月备用电网约85.77~MWh、占当月RO耗电28.12\%，为年度最高月；6月和8月占比分别为23.67\%和27.47\%。月产水量在63.3--81.3千m$^3$之间，7月最高。该季节分布由参数化年度数据决定，不能直接用于项目购电预算，但可用于验证控制器能在持续数月的能源偏差下保持SOC和储罐边界。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/annual_monthly_energy.png}
+\caption{年度月度能量与产水统计}
+\end{figure}
+
+为避免月度汇总掩盖周内连续状态，选取1月15日、4月15日、7月15日和10月15日起的四个168小时窗口。代表周结果显示，冬季新能源富余时储罐长期处于高位，夏季则频繁调用备用电网且SOC在上下限之间循环；这些边界停留均来自年度连续状态传递，不是四个独立初始化的短场景。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/annual_seasonal_windows.png}
+\caption{年度仿真中四季代表周的连续响应（保存的8760小时时序截取）}
+\end{figure}
+
+逐日统计把小时功率积分为日能量，同时保留日最低/最高SOC和日最低储罐。年度结果中的单日备用电网能量峰值为4.77~MWh，单日弃电峰值为12.28~MWh；日产水量范围为1944.0--2661.6~m$^3$。最低储罐出现在1月3日，随后储罐到达容量上限，说明当前参数化需水曲线和恒功率优先策略会造成较长时间的水储能饱和。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/annual_daily_statistics.png}
+\caption{年度逐日能量、产水、SOC与储罐边界统计（由8760小时结果聚合）}
+\end{figure}
+
+\section{状态持续曲线}
+
+持续曲线将8760个点按数值排序，能够观察状态在边界附近停留的比例。RO负荷绝大多数时间接近设计功率；SOC在上下限附近存在停留，反映储能容量被充分使用；储罐持续曲线最低端接近100~m$^3$，说明水侧裕度比电侧波动指标更紧。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/annual_state_duration.png}
+\caption{年度功率、SOC、储罐和储能功率分布}
+\end{figure}
+
+运行点散点与密度图揭示了汇总指标无法表达的控制结构。年度RO功率几乎全部位于410~kW水平带（8698小时），仅62小时位于360~kW；高辐照季通过410~kW提高消纳，储罐接近上限时则回落至360~kW。储能功率在新能源缺额可由储能承担时近似沿$P_b=P_{RE}-P_{RO}$变化，在SOC边界或功率上限处转为电网补偿或弃电。温度、产水TDS和SEC运行点形成闭合季节轨迹，反映模型中温度修正和盐度季节项的共同作用。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/annual_operating_points.png}
+\caption{年度真实仿真运行点分布（8760个保存时序点）}
+\end{figure}
+
+\section{储能配置敏感性}
+
+\begin{table}[H]
+\centering
+\caption{储能容量/功率组合敏感性}
+\begin{tabular}{rrrrrr}
+\toprule
+容量 & 功率 & 电网占比 & 新能源利用率 & CV抑制率 & 最低储罐\\
+(kWh) & (kW) & (\%) & (\%) & (\%) & (m$^3$)\\
+\midrule
+600 & 200 & 12.22 & 62.73 & 97.53 & 100.50\\
+900 & 300 & 11.05 & 63.65 & 97.53 & 100.50\\
+1200 & 400 & 10.03 & 64.47 & 97.53 & 100.50\\
+1500 & 400 & 9.13 & 65.18 & 97.53 & 100.50\\
+1800 & 500 & 8.37 & 65.78 & 97.53 & 100.50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/battery_sensitivity.png}
+\caption{同一年度输入下的储能配置敏感性}
+\end{figure}
+
+储能增容能够持续降低备用电网占比并提高新能源利用率，但提升幅度逐渐减小：容量由600~kWh/200~kW增至1800~kWh/500~kW时，备用电网占比由12.22\%降至8.37\%，利用率由62.73\%升至65.78\%，五种配置均通过仿真。由于当前控制器优先保持RO稳定，五种配置的CV与爬坡抑制率相同、最低储罐也相同，说明储能容量主要影响能源来源而非RO稳定性；若要比较经济最优，需要加入储能投资、更换成本、电价、弃电价值和需量电费。储能容量之外，风光容量配比与总装机规模对年度指标的影响见第15章第\ref{sec:capacity-mix}节。
+
+\chapter{跨平台验证、质量保证与可追溯性}\label{chap:cross-platform}
+
+\section{跨平台验证方法}
+
+Python作为可读性较高的基准实现，Simulink作为任务书指定的仿真平台，MATLAB独立脚本作为第三方复算与验证层（第\ref{chap:matlab-verify}章）。Python与Simulink使用同一CSV、同一JSON参数、同一候选集合、同一目标权重和同一状态更新，且Simulink控制脚本由配置文件经模板渲染生成。比较信号扩展为25个：光伏、风电、可用新能源、并网可用新能源、并网上限弃电、RO基准/优化功率、储能功率、母线弃电、备用电网、SOC、储罐、产水流量、SEC、产水TDS、预测、功率平衡残差、压力、回收率、目标函数、供水缺口、储能损耗、储能辅助功耗、SOH和累计吞吐。比较范围覆盖五类24小时场景及年度8760小时场景，逐点绝对差均不超过$10^{-6}$。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\textwidth,height=0.46\textheight,keepaspectratio]{../figures/extended_report/cross_platform_error.png}
+\caption{Python与Simulink逐信号误差热图（25个信号，含年度8760小时）}
+\end{figure}
+
+五类24小时场景的25信号最大绝对差异均为$5.0023\times10^{-11}$，年度工况为$6.4028\times10^{-10}$，均远小于$10^{-6}$仿真容差。差异主要来自CSV十位小数输出和浮点运算顺序；RO功率、压力（部分工况）、回收率和供水缺口等信号在多处达到逐点完全一致。年度误差量级随累积状态步数略有增加，但仍保持在同一容差数量级以下。
+
+误差热图给出25个信号在六种工况下的最大差异，叠加曲线则直接展示两套平台在动态过程中的重合程度。图中选取夏季多云和极端风机切出场景，将储能功率、SOC和储罐水量的Python连续线与Simulink抽样点叠加；所选信号最大绝对差异仍为$5.0023\times10^{-11}$。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/simulation_evidence/cross_platform_overlay.png}
+\caption{Python与Simulink真实时序叠加对比（两平台保存结果直接绘制）}
+\end{figure}
+
+\section{自动测试}
+
+自动测试共9项并全部通过（9/9）：五类场景仿真与指标完整性；母线功率平衡达到机器精度；并网上限与无逆流；光伏逆变器限幅与风电空气密度/切出；储能损耗、辅助耗电与SOH记账；采样时间秒/小时换算；异常输入数据帧校验；预测指标与$\alpha$敏感性输出；离网鲁棒性工况在允许缺口下不崩溃且仍保持功率平衡。最终结果为9/9通过。
+
+自动测试数量不等于覆盖充分程度。后续建议增加参数边界测试、空数据测试、时间戳重复/乱序测试、配置缺字段测试、备用电网关闭测试和故障注入测试，并在每次修改后自动运行。
+
+\section{配置、数据与证据哈希}
+
+统一参数的规范化配置哈希为
+\begin{center}\small\ttfamily
+f3045e24dbc9645dd6f1ee00a1e2a4e749a9ace64ff30d0d673925b739024129
+\end{center}
+配置文件原始字节SHA-256为\code{d790f4a3aaf2389399144a227d6f6ec4}\newline\code{65747af63072a803826bd94ccd3c7809}；Simulink模型\code{NE_SWRO_Sim.slx}的SHA-256为
+\begin{center}\small\ttfamily
+5dc70132c49a594b1bf597948bfe9b79e3bdb800a8ecfa6bf2f5bd1babfd105f
+\end{center}
+MATLAB独立复核脚本重新计算了\code{data/simulation/manifest.json}中6个输入CSV的SHA-256并与清单逐项比对，6/6一致；关键输入、结果和控制器哈希保存在\code{results/}\allowbreak\code{swro_sim/}\allowbreak\code{simulation_evidence_manifest.json}。哈希用于发现版本变化，不证明模型本身正确；模型正确性仍需需求审查、代码检查、交叉验证和现场数据复验共同支持。
+
+\begin{figure}[H]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=5mm and 6mm,
+  ev/.style={draw=navy,fill=softblue,rounded corners,minimum width=2.4cm,minimum height=1.2cm,align=center},
+  check/.style={draw=teal,fill=softgreen,rounded corners,minimum width=2.5cm,minimum height=1.2cm,align=center},
+  arrow/.style={-{Stealth[length=2.4mm]},thick,draw=navy}
+]
+\node[ev] (req) {任务书与\\仿真口径};
+\node[ev,right=of req] (cfg) {统一JSON参数\\场景CSV输入};
+\node[ev,right=of cfg] (py) {Python基准\\逐点时序};
+\node[ev,below=of py] (sl) {Simulink模型\\逐点时序};
+\node[check,right=of py,yshift=-7mm] (cmp) {25信号\\跨平台比较};
+\node[check,right=of cmp] (gate) {硬约束检查\\指标与边界};
+\node[ev,right=of gate] (artifact) {JSON/CSV/MAT\\图表与报告};
+\node[ev,right=of artifact] (hash) {SHA-256清单\\交付压缩包};
+\draw[arrow] (req) -- (cfg);
+\draw[arrow] (cfg) -- (py);
+\draw[arrow] (cfg) |- (sl);
+\draw[arrow] (py) -- (cmp);
+\draw[arrow] (sl) -- (cmp);
+\draw[arrow] (cmp) -- (gate);
+\draw[arrow] (gate) -- (artifact);
+\draw[arrow] (artifact) -- (hash);
+\end{tikzpicture}}
+\caption{从任务要求到可追溯交付物的仿真证据链示意图（非仿真结果）}
+\end{figure}
+
+\section{原工程与完善版隔离}
+
+原工程保持不变并已压缩存档，原始版压缩包SHA-256为
+\begin{center}\small\ttfamily
+d95553867a5cd1eef611d3ceaef80423ed9090a6f898f7b33471226773fa1ac3
+\end{center}
+完善工作在独立路径中进行。旧版模型、图表和报告保留用于历史追溯，正式仿真入口以README、统一配置、仿真脚本和\code{NE_SWRO_Sim.slx}为准。
+
+\chapter{MATLAB独立复核与仿真验算}\label{chap:matlab-verify}
+
+\noteBox{\textbf{复核定位：}本章不改变原模型目标、参数与算法主线，使用MATLAB R2024b对既有模型、配置和保存结果进行独立重算与仿真复跑。复核脚本为\code{matlab_verification/run_matlab_verification.m}，机器可读结果保存在\code{results/simulation/matlab/matlab_verification_summary.json}，图件保存在\code{figures/matlab_verification/}。复核不替代Python仿真主链路，而是从另一工具链检查公式实现、参数配置、状态记账和结果一致性。}
+
+\section{复核范围与方法}
+
+复核分五个层次开展。第一，读取\code{config/system_config.json}，将42项关键参数与设计值/原口径逐项比对，并复算6项派生量（RO设计SEC、储能能量功率比、风光/RO容量比、PCC限值与风光容量比、年设计需水量、给定等效循环下的SOH）；同时用SHA-256校验6个输入CSV与数据清单的一致性。第二，从原始输入CSV在MATLAB中独立实现第5章公式，重算逐点光伏功率、风电功率、并网可用功率与并网上限弃电、RO产水/压力/回收率/TDS/SEC、EWMA预测、电池SOC/SOH/损耗/吞吐，并与Python保存的逐点时序比较。第三，从保存的逐点时序独立重算第9章全部28项指标及5项准稳态电气筛查量，并重新判定15项硬约束，与Python摘要中的指标、检查布尔值和PASS/FAIL逐项比对。第四，在MATLAB中生成基线—优化对比曲线、月度能量/水量曲线和误差图。第五，重新运行Simulink模型生成六种工况时序，并在MATLAB中直接读取Python与Simulink结果计算25个信号的最大绝对差。
+
+\begin{table}[H]
+\centering
+\small
+\caption{MATLAB参数与数据一致性审计摘要}
+\begin{tabularx}{\textwidth}{p{2.8cm}p{6.2cm}Y}
+\toprule
+审计对象 & 复核内容 & 结果\\
+\midrule
+配置参数 & 42项：光伏/风电/储能/RO/储罐/电网/权重/仿真阈值与配置逐项比对 & 42/42一致，最大偏差0\\
+派生量 & RO设计SEC 4.00 kWh/m$^3$；储能持续3.0 h；风光/RO容量比4.167；PCC限值比0.667；年设计需水788400 m$^3$；167.34 EFC对应SOH 0.99665 & 6/6一致\\
+输入数据 & 6个CSV的SHA-256与\code{manifest.json}比对 & 6/6一致\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{公式、状态与指标重算结果}
+
+MATLAB重算采用与第5章一致的公式和十位小数CSV输入。六种工况下，模型信号重算值与Python时序的最大绝对误差为$1.00\times10^{-10}$--$1.36\times10^{-10}$（24小时场景）和$3.90\times10^{-9}$（年度8760小时场景，出现在累计吞吐信号）；光伏、风电、并网可用功率、SOC、SOH与预测信号误差均不超过$1.0\times10^{-10}$，压力、回收率等信号的差异仅为CSV舍入量级。按输出序列重新检查物理功率守恒（含并网上限弃电）的最大残差不超过$1.10\times10^{-10}$~kW，与十位小数输出精度一致。
+
+指标层面，MATLAB从时序重算的28项指标与Python摘要的最大归一化偏差为$5.46\times10^{-11}$--$7.46\times10^{-8}$（归一化下限取$10^{-6}$，避免零值附近放大）；15项硬约束的重新判定结果与Python逐项一致（每工况15/15），六种工况的PASS/FAIL状态一致。准稳态电气筛查量（PCC电压、变压器负载率、功率因数、无功裕度）的最大绝对偏差不超过$4.93\times10^{-14}$。
+
+\begin{table}[H]
+\centering
+\small
+\caption{MATLAB独立重算与Python结果一致性}
+\begin{tabular}{lrrrrl}
+\toprule
+工况 & 点数 & 信号最大绝对误差 & 指标最大归一化误差 & 电气筛查误差 & 15项检查/状态\\
+\midrule
+夏季晴天 & 288 & $1.00\times10^{-10}$ & $2.84\times10^{-8}$ & $0$ & 15/15，PASS\\
+夏季多云 & 288 & $1.16\times10^{-10}$ & $2.84\times10^{-8}$ & $4.93\times10^{-14}$ & 15/15，PASS\\
+冬季阵风 & 288 & $1.00\times10^{-10}$ & $5.46\times10^{-11}$ & $0$ & 15/15，PASS\\
+过渡季波动 & 288 & $1.00\times10^{-10}$ & $1.42\times10^{-8}$ & $4.64\times10^{-14}$ & 15/15，PASS\\
+极端风机切出 & 288 & $1.36\times10^{-10}$ & $1.42\times10^{-8}$ & $0$ & 15/15，PASS\\
+年度8760小时 & 8760 & $3.90\times10^{-9}$ & $7.46\times10^{-8}$ & $0$ & 15/15，PASS\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/matlab_verification/fig_matlab_verification_consistency.png}
+\caption{MATLAB重算与Python结果一致性（左）及跨平台25信号最大绝对差（右）}
+\label{fig:matlab-consistency}
+\end{figure}
+
+上述误差表明：MATLAB与Python的公式实现、离散状态递推和指标统计在CSV输出精度范围内等价；误差来源是可解释的数值舍入与浮点运算顺序，而非模型逻辑差异。由于两套实现共享同一配置、同一输入和同一算法定义，这一复核证明的是实现一致性与可复算性，不构成对合成数据代表性和准稳态假设的外部有效性证明。
+
+\section{Simulink仿真复跑与调度效果验算}
+
+复核阶段由\code{run_sim_scenarios.m}重新渲染MATLAB Function脚本、重建\code{NE_SWRO_Sim.slx}并运行五类24小时场景与年度8760小时场景，全部正常结束并更新\code{results/simulation/simulink/}下的CSV/MAT文件。模型顶层模块43个，SHA-256为\code{5dc70132...bfd105f6d}，与第12.3节记录一致。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/matlab_verification/fig_matlab_dispatch_comparison.png}
+\caption{MATLAB重算的基准直接跟随与优化调度RO功率对比（上：夏季多云；下：过渡季高波动）}
+\label{fig:matlab-dispatch}
+\end{figure}
+
+图~\ref{fig:matlab-dispatch}由MATLAB读取保存时序重绘：在夏季多云场景，直接跟随基准的RO功率随新能源在0与420~kW之间频繁跳变，CV为0.4070、爬坡RMS为98.57~kW；优化调度保持360~kW恒定出力，CV和爬坡RMS均为0，抑制率100\%。过渡季高波动场景基准爬坡RMS达121.12~kW，优化后降为0。两幅曲线直观说明优化策略的波动抑制并非来自删点或平滑，而是来自储能、储罐与备用电网对新能源波动的解耦。年度尺度上，MATLAB重算的优化RO并非完全恒定：99.3\%小时运行于410~kW、0.7\%小时运行于360~kW，CV由0.41427降至0.01023（抑制率97.53\%），爬坡RMS由73.285~kW降至0.534~kW（抑制率99.27\%），与Python摘要一致。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/matlab_verification/fig_matlab_annual_monthly.png}
+\caption{MATLAB由8760小时时序重算的月度能量平衡、产水量与备用电网占比}
+\label{fig:matlab-annual-monthly}
+\end{figure}
+
+图~\ref{fig:matlab-annual-monthly}的月度聚合显示：1--3月及11--12月备用电网为0，月总弃电271.5--302.3~MWh；6--9月备用电网占比升至19.81\%--28.12\%，其中7月备用电网85.77~MWh、占当月RO耗电28.12\%，为全年最高；月产水量63.3--81.3千m$^3$，7月最高。年度累计产水857.7千m$^3$、平均SEC 4.184~kWh/m$^3$，期末SOH 0.99665，最低储罐100.50~m$^3$。上述月度值由MATLAB从保存时序独立聚合并与Python月度统计一致。
+
+\section{跨平台误差复核与结论}
+
+MATLAB直接读取Python和Simulink两套保存结果，对25个信号逐点计算最大绝对差。五类24小时场景均为$5.0022\times10^{-11}$，年度8760小时场景为$6.4028\times10^{-10}$，与Python脚本\code{compare_platforms.py}输出完全一致（差值0），全部低于$10^{-6}$容差。
+
+\begin{table}[H]
+\centering
+\small
+\caption{MATLAB重算的Python与Simulink逐点最大绝对差}
+\begin{tabular}{lrrcl}
+\toprule
+工况 & 点数 & 25信号最大绝对差 & 容差 & 判定\\
+\midrule
+夏季晴天 & 288 & $5.0022\times10^{-11}$ & $10^{-6}$ & \pass\\
+夏季多云 & 288 & $5.0022\times10^{-11}$ & $10^{-6}$ & \pass\\
+冬季阵风 & 288 & $5.0022\times10^{-11}$ & $10^{-6}$ & \pass\\
+过渡季波动 & 288 & $5.0022\times10^{-11}$ & $10^{-6}$ & \pass\\
+极端风机切出 & 288 & $5.0022\times10^{-11}$ & $10^{-6}$ & \pass\\
+年度8760小时 & 8760 & $6.4028\times10^{-10}$ & $10^{-6}$ & \pass\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/matlab_verification/fig_matlab_cross_platform_error.png}
+\caption{MATLAB重算的Python与Simulink逐信号最大绝对差（左）及各工况最大误差（右）}
+\label{fig:matlab-cross-error}
+\end{figure}
+
+综合本章复核：参数审计42/42、派生量6/6、输入哈希6/6一致；六种工况的公式/状态重算误差不超过$3.90\times10^{-9}$，28项指标归一化偏差不超过$7.46\times10^{-8}$，15项硬约束判定完全一致，准稳态电气筛查量偏差不超过$4.93\times10^{-14}$，25信号跨平台最大差不超过$6.40\times10^{-10}$，总体复核状态为PASS。需要说明的是，鲁棒性扩展样本、30样本蒙特卡洛、预测误差注入与权重敏感性分析目前仅在Python侧执行，MATLAB复核覆盖的是基线五场景与年度工况；新增的新能源配比与容量对照工况（第\ref{sec:capacity-mix}节）已在Python与Simulink双平台逐点核对，但同样未纳入MATLAB独立复核脚本，这些属于后续可补充的复核范围；同时，全部结论仍受参数化输入数据与调度层准稳态假设约束（CONDITIONAL）。
+
+\chapter{工程化实施方案}\label{chap:engineering}
+
+\section{现场数据与测点建议}
+
+\begin{longtable}{p{3cm}p{4.5cm}p{3cm}p{3cm}}
+\caption{现场复验建议测点}\\
+\toprule
+系统 & 测点 & 建议周期 & 质量要求\\
+\midrule
+\endfirsthead
+\toprule
+系统 & 测点 & 建议周期 & 质量要求\\
+\midrule
+\endhead
+光伏 & 辐照度、组件/环境温度、直流功率、交流功率、限功率状态 & 1 min & 传感器校准、状态同步\\
+风电 & 参考/轮毂风速、有功功率、桨距、转速、切出/故障状态 & 1 min & 区分限功率与风资源不足\\
+储能 & SOC、直流电压/电流、交流功率、温度、可用功率、告警 & 1 min & SOC来源和可用容量明确\\
+RO电气 & 高压泵/增压泵功率、频率、电流、启停、联锁 & 1--5 s & 与工艺时间戳一致\\
+RO工艺 & 压力、流量、回收率、原水/产水TDS、温度、压差 & 1 min & 仪表量程和校准可追溯\\
+储罐/供水 & 水位、进出流量、溢流、供水需求 & 1 min & 水位换算容积曲线有效\\
+并网点 & 有功/无功、电压、频率、功率因数、电能量 & 1 s/15 min & 计量与控制数据分开保存\\
+\bottomrule
+\end{longtable}
+
+\section{控制接口}
+
+调度系统建议输出RO功率设定、储能有功设定、最大允许电网功率和弃电/限发指令；设备层返回实际功率、可用范围、状态、告警和联锁。控制命令应包含时间戳、有效期、质量位和来源标识，避免旧指令在通信恢复后被误执行。
+
+RO功率设定不应直接等于高压泵电机功率命令。设备控制层应根据压力、流量和膜系统状态，将系统级功率目标转换为泵频率和阀门设定，并执行最小运行时间、冲洗、压力建立和停机泄压顺序。
+
+\section{运行模式}
+
+\begin{table}[H]
+\centering
+\caption{建议运行模式及触发条件}
+\begin{tabularx}{\textwidth}{p{2.7cm}p{4cm}Y}
+\toprule
+模式 & 触发条件 & 控制原则\\
+\midrule
+正常优化 & 数据、预测、通信和设备均正常 & 执行滚动优化，记录全部约束裕度\\
+保守规则 & 求解超时、预测失效或部分数据降级 & RO保持当前安全功率，储能按SOC带控制\\
+电网限额 & 并网功率受限或电价事件 & 限制$P_g$，允许RO降载并利用储罐\\
+储能不可用 & 储能故障、检修或温度越限 & 禁止充放电，提高电网/储罐调节优先级\\
+失网运行 & 并网点断开且具备微网条件 & 由成网电源维持电压频率，必要时切除RO\\
+工艺保护 & 水质、压力、压差或泵阀故障 & 设备联锁优先，调度命令失效\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.88\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 13mm,
+  decision/.style={diamond,draw=navy,fill=softamber,aspect=2.2,align=center,inner sep=1.5pt},
+  mode/.style={draw=teal,fill=softgreen,rounded corners,minimum width=3.1cm,minimum height=0.95cm,align=center},
+  monitor/.style={draw=navy,fill=softblue,rounded corners,minimum width=3.4cm,minimum height=0.95cm,align=center},
+  arrow/.style={-{Stealth[length=2.4mm]},thick,draw=navy}
+]
+\node[monitor] (mon) {状态监测与质量位检查};
+\node[decision,below=of mon] (safety) {工艺/电气安全\\联锁触发？};
+\node[mode,right=24mm of safety] (protect) {工艺保护模式\\设备联锁优先};
+\node[decision,below=of safety] (grid) {并网点可用？};
+\node[mode,right=24mm of grid] (island) {失网运行模式\\必要时切除RO};
+\node[decision,below=of grid] (battery) {储能可用？};
+\node[mode,right=24mm of battery] (nobess) {储能不可用模式\\电网/储罐优先};
+\node[decision,below=of battery] (solver) {数据、预测与\\求解器正常？};
+\node[mode,right=24mm of solver] (fallback) {保守规则模式\\保持安全设定};
+\node[mode,below=of solver] (normal) {正常滚动优化模式};
+\draw[arrow] (mon) -- (safety);
+\draw[arrow] (safety) -- node[above]{是} (protect);
+\draw[arrow] (safety) -- node[left]{否} (grid);
+\draw[arrow] (grid) -- node[above]{否} (island);
+\draw[arrow] (grid) -- node[left]{是} (battery);
+\draw[arrow] (battery) -- node[above]{否} (nobess);
+\draw[arrow] (battery) -- node[left]{是} (solver);
+\draw[arrow] (solver) -- node[above]{否} (fallback);
+\draw[arrow] (solver) -- node[left]{是} (normal);
+\draw[arrow,dashed] (protect.east) -- ++(12mm,0) |- (mon.east);
+\draw[arrow,dashed] (island.east) -- ++(8mm,0) |- (mon.east);
+\draw[arrow,dashed] (nobess.east) -- ++(4mm,0) |- (mon.east);
+\draw[arrow,dashed] (fallback.east) -- ++(2mm,0) |- (mon.east);
+\draw[arrow,dashed] (normal.west) -- ++(-14mm,0) |- (mon.west);
+\end{tikzpicture}}
+\caption{运行模式判定与降级切换流程示意图（非仿真结果）}
+\end{figure}
+
+\section{电气设计补充工作}
+
+本报告的有功调度结果可用于估算功率与能量，但正式电气设计还需完成：一次接线和母线电压等级；变压器、变流器和电缆容量；短路电流和保护配合；电动机启动与变频器谐波；无功与功率因数；接地、防雷和等电位；储能消防、热失控和应急隔离；并网规范与电网调度接口；失电、黑启动和应急供水策略。
+
+储能安全应参考适用的国家标准、项目所在地法规及IEC 62933系列要求，开展危险识别、风险评估和缓解。仿真中的SOC和功率限值仅是控制边界，不构成电池热安全证明。
+
+\section{参数整定与试运行}
+
+现场部署建议分四步：首先在离线数据上辨识PV、风机、RO、储能和储罐参数；其次进行影子运行，只计算指令但不下发，比较预测、约束和实际操作；第三在限定功率和限定时段内闭环试运行；第四逐步扩大可调范围，并保留一键切回原控制策略。
+
+参数整定应优先校核硬约束和量纲，再调整目标权重。若通过增大稳定性权重得到更平滑负荷，却显著增加电网占比或使储罐逼近安全线，则不能只依据波动抑制率选择参数。
+
+\chapter{风险、限制与后续研究}
+
+\section{模型限制}
+
+PV、风电、储能和RO均为系统级动态/准稳态模型。未覆盖变流器开关、电压频率暂态、电机暂态、泵阀水锤、膜污染增长、化学清洗、能量回收装置动态、设备故障率和维护窗口。年度数据未包含设备不可用率和计划检修，因此结果可能高估系统可用性。储能的SOC与功率边界仅反映控制层约束，不构成电池热安全、热失控或消防设计证明；PCS部分负载效率曲线与电芯衰减/热参数仍待厂家确认（Q7）。
+
+RO产水和水质模型以功率、温度和TDS为主要输入，未显式建模膜面积、膜龄、跨膜压差、浓差极化、硼去除和多段排列。工程应用必须使用项目工艺模型或供应商软件进行校核。并网部分仅含准稳态电压、变压器负载、无功裕度与功率因数筛查，不含短路电流、保护配合、低电压穿越、谐波谐振、频率稳定和孤岛切换，不能作为并网合规结论（Q6）。
+
+\section{结果解释风险}
+
+五类24小时场景的100\%抑制是当前容量、储能和备用电网条件下RO保持360~kW的结果，不应扩展为“任何波动均可完全消除”。极端风机切出场景备用电网占比61.67\%（豁免占比门控），说明稳定负荷可能以高电网依赖为代价。年度新能源利用率64.47\%也表明风光容量与单一RO负荷存在明显不匹配，若需提高消纳，应综合增加储能/可调负荷或优化容量比。
+
+年度最低储罐100.50~m$^3$仅高于100~m$^3$安全线0.50~m$^3$，储罐安全边界比电侧波动指标更紧。参数化需水曲线比真实工业用水平滑，现场更高峰值、检修或水质停产都可能造成缺口，因此应在项目化阶段增加储罐容量、备用供水和运行裕度分析。
+
+\section{鲁棒性、不确定性与扩展分析}\label{sec:robustness}
+
+基线五场景与年度工况之外，simulation-3.0.0新增8个扩展工况、30样本蒙特卡洛、预测精度评价、预测误差注入与权重敏感性分析，本版进一步新增新能源容量配比与总容量对照敏感性分析。这些分析不改变基线仿真结论，相关结果文件与复现步骤见附录。
+
+\paragraph{扩展工况。}表~\ref{tab:robustness}汇总8个扩展工况。低辐照、小风、储能SOH=80\%年度运行及三项N-1降额工况均通过硬约束，但在低辐照/小风场景备用电网占比分别升至57.53\%和66.79\%，说明风光资源不足时仍高度依赖备用电网；光伏减半、风电减容1/3和储能减半时电网占比分别为12.56\%、0和11.51\%。离网（备用电网失联）工况不参与基线PASS判定并显式允许供水缺口，24小时暴露14.5小时、1496.8~m$^3$供水缺口，离网叠加低辐照时缺口扩大至16.5小时、1708.8~m$^3$，最低储罐降至0。该结果明确表明当前配置不具备离网连续供水能力，若任务书要求失网运行，必须增配储能/储罐或设置关键负荷切除与应急供水策略。
+
+\begin{table}[H]
+\centering
+\small
+\caption{扩展鲁棒性工况结果（非基线门控）}
+\label{tab:robustness}
+\begin{tabularx}{\textwidth}{p{4.2cm}p{1.4cm}rrrr}
+\toprule
+工况 & 判定 & 电网占比 & 新能源利用率 & 缺口时长 & 供水缺口\\
+ & & (\%) & (\%) & (h) & (m$^3$)\\
+\midrule
+阴天低辐照（5\%辐照） & PASS & 57.53 & 100.00 & 0 & 0\\
+无风/小风（5\%风速） & PASS & 66.79 & 100.00 & 0 & 0\\
+离网（备用电网失联） & 风险暴露 & 0.00 & 17.48 & 14.5 & 1496.8\\
+离网叠加低辐照 & 风险暴露 & 0.00 & 31.23 & 16.5 & 1708.8\\
+储能SOH=80\%年度运行 & PASS & 10.83 & 63.83 & 0 & 0\\
+光伏容量减半（N-1） & PASS & 12.56 & 88.94 & 0 & 0\\
+风电容量减至2/3（N-1） & PASS & 0.00 & 68.14 & 0 & 0\\
+储能容量/功率减半（N-1） & PASS & 11.51 & 61.96 & 0 & 0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{蒙特卡洛与权重敏感性。}以风速$N(1,0.10)$、辐照度$N(1,0.08)$、需水量$N(1,0.05)$的相对扰动开展30样本蒙特卡洛（固定随机种子），硬约束通过率与无供水缺口概率均为100\%，平均电网占比4.25\%、95\%分位16.20\%，平均新能源利用率68.27\%，最低储罐234.1~m$^3$，平均CV/爬坡抑制率100\%。权重敏感性设置基线、放松平滑并提高能耗/弃电权重的“能量利用导向”、以及加倍稳定/膜权重的“平滑优先”三组：能量利用导向方案电网占比6.65\%、利用率63.11\%、CV抑制率75.29\%、爬坡抑制率60.82\%、最低储罐100.01~m$^3$，仍通过仿真；平滑优先方案与基线轨迹完全相同。说明当前权重下稳定性与储罐目标占主导，改变平滑权重对结果影响有限；调整能量利用导向权重会以波动抑制率下降为代价降低电网依赖，工程取值应结合电价、并网容量与膜寿命权衡。
+
+\paragraph{预测精度与误差敏感性。}年度一步预测nRMSE为9.41\%、MAE 108.7~kW、RMSE 141.1~kW；三步和六步nRMSE分别为16.42\%和23.66\%。五类24小时场景一步nRMSE在8.78\%--17.64\%之间，其中极端风机切出最高（17.64\%）。年度$\alpha$在0.20--0.80变化时一步nRMSE为14.34\%--8.85\%，0.80优于当前0.65（9.41\%），但为保持原参数设定未改动。向预测叠加5\%/10\%/20\% nRMSE误差后，六种基线工况的调度轨迹、指标与硬约束结果完全不变；原因是当前权重下预测仅通过SOC目标项（权重0.35）间接影响目标函数，未改变RO/储能/储罐的占优决策。该结果说明当前配置对预测误差不敏感，但也意味着预测改进的调度收益有限，若后续提高储能/电网权重或引入电价优化，应重新评估（Q8）。
+
+\paragraph{暂定经济测算。}按暂定电价与考核系数（购电0.65元/kWh、弃电考核0.10元/kWh、储能衰减0.10元/kWh吞吐，均待Q1确认），年度购电成本23.38万元、弃电考核18.01万元、储能衰减成本4.02万元，合计45.41万元，折合吨水能源相关成本0.529元/m$^3$。该测算仅覆盖电气侧分项，不含投资折旧、膜更换、人工与药剂，不进入目标函数或仿真门控。8个扩展工况的关键输出曲线按案例见图~\ref{fig:case-overcast_low_irradiance}--\ref{fig:case-bess_derated_50pct}（\ref{app:case-curves-robust}节）。
+
+\section{新能源容量配比敏感性分析}\label{sec:capacity-mix}
+
+新能源容量配比是规划阶段的关键设计变量。基线配置为光伏600~kW、风电900~kW（总装机1500~kW，光伏占比40\%）；为检验年度指标对配比的敏感程度并解释夏冬季节备用电网差异，本节开展非门控的容量配比与总容量对照仿真。
+
+\paragraph{仿真设置。}保持总装机1500~kW、PCC并网上限1000~kW、备用电网420~kW、储能1200~kWh/400~kW、RO 180--420~kW以及调度权重与硬约束口径不变，仅改变光伏占风光总容量的比例：0\%、25\%、40\%、60\%、75\%、100\%，对应光伏/风电容量分别为0/1500、375/1125、600/900（基线）、900/600、1125/375、1500/0~kW；光伏逆变器额定功率随光伏容量按1:1调整（与基线600~kW光伏配600~kW逆变器一致）。另在基线40:60配比下将总装机分别缩放为1200~kW（480/720）和1800~kW（720/1080），构成容量对照。全部工况采用同一年度8760~h输入、同一调度控制器，由Python主链路运行，并在独立构建的Simulink模型中逐点复算；结果文件为\code{results/simulation/capacity_mix/}\allowbreak\code{capacity_mix_summary.json}和\allowbreak\code{capacity_mix_simulink_}\allowbreak\code{comparison.json}，图件位于\code{figures/capacity_mix/}。本节结果属于扩展敏感性证据，不改变基线仿真门控。
+
+\paragraph{配比扫描结果。}表~\ref{tab:capacity-mix}和图~\ref{fig:capacity-mix-metrics}给出六组配比的年度指标。随光伏占比由0\%提高至100\%，年备用电网占比由6.42\%单调升至58.37\%，新能源利用率由46.95\%升至86.43\%后回落至83.45\%（峰值位于75\%），年总弃电由3832.0~MWh降至304.3~MWh。全风电（0\%）年电网占比最低（6.42\%），但年弃电高达3832.0~MWh（其中并网上限弃电1142.5~MWh），利用率仅46.95\%，原因是冬季大风时段可用功率远超RO负荷与储能吸收能力，并触及1000~kW并网上限；纯光伏（100\%）年弃电最低（304.3~MWh），但年电网占比升至58.37\%，原因是夜间无光伏出力且冬季辐照弱，1200~kWh/400~kW储能只能转移数小时电量，难以覆盖夜间与冬季基荷。六组配比除电网占比判据外的硬约束全部通过（CV与爬坡抑制率分别不低于96.68\%和99.25\%），产水量均为857.7千m$^3$、平均SEC均为4.184~kWh/m$^3$，最低储罐均为100.50~m$^3$，说明配比变化未破坏供电、产水和水质约束；随光伏占比提高，储能吞吐与衰减增大（等效循环由114.39次升至最高265.32次），期末SOH最低为0.99469，仍远高于0.80下限。
+
+值得注意的是，满足15\%正常场景电网占比约束的配比仅0\%、25\%和40\%（电网占比分别为6.42\%、8.09\%和10.03\%），60\%时升至15.08\%而越限。40:60基线是满足该约束的配比中利用率最高、弃电最少的方案，说明基线配置处于该约束下较为有利的折中位置；若继续提高光伏占比，则需增加储能/储罐、放宽备用电网容量或并网上限，才能在提高利用率的同时控制电网依赖。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{风光容量配比敏感性（总装机1500~kW，年度8760~h，非门控）}
+\label{tab:capacity-mix}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrc}
+\toprule
+光伏占比 & 年电网 & 新能源 & 年总弃电 & 其中上限 & CV抑制 & 爬坡抑制 & 期末 & 15\%\\
+(PV/Wind/kW) & 占比(\%) & 利用率(\%) & (MWh) & 弃电(MWh) & (\%) & (\%) & SOH & 判据\\
+\midrule
+0\%\ (0/1500) & 6.42 & 46.95 & 3832.0 & 1142.5 & 96.68 & 99.25 & 0.99771 & 满足\\
+25\%\ (375/1125) & 8.09 & 56.73 & 2542.9 & 348.6 & 97.15 & 99.25 & 0.99721 & 满足\\
+40\%\ (600/900，基线) & 10.03 & 64.47 & 1801.3 & 79.5 & 97.53 & 99.27 & 0.99665 & 满足\\
+60\%\ (900/600) & 15.08 & 77.49 & 898.9 & 11.6 & 98.08 & 99.34 & 0.99549 & 超限\\
+75\%\ (1125/375) & 24.69 & 86.43 & 432.1 & 4.6 & 98.54 & 99.39 & 0.99469 & 超限\\
+100\%\ (1500/0) & 58.37 & 83.45 & 304.3 & 9.9 & 99.23 & 99.39 & 0.99622 & 超限\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/capacity_mix/fig_capacity_mix_metrics.png}
+\caption{新能源容量配比敏感性：年备用电网占比、新能源利用率与年总弃电（总装机1500~kW）}
+\label{fig:capacity-mix-metrics}
+\end{figure}
+
+\paragraph{季节互补性。}图~\ref{fig:capacity-mix-seasonal}给出分月与季节电网占比。配比扫描中光伏占比提高是“增光伏、等量减风电”的替代过程：夏季备用电网占比由全风电的20.9\%升至纯光伏的45.3\%，冬季由0.0\%升至72.8\%；纯光伏工况12月与1月备用电网占比分别达76.3\%和75.7\%，成为全年电网依赖最高的时段。相反，全风电工况7月备用电网占比为26.1\%，冬季三个月为0\%。可见，在固定总装机下，风电虽然造成冬季弃风，但其夜间与冬季出力可承担基荷，削减风电、增加光伏会同时抬高夏季夜间与冬季电网需求。“夏季需要更多备用”的根源是夏季风资源显著弱于冬季、而光伏无法在夜间供电，储能又只能日调节；单纯提高光伏占比不能降低年电网占比，风光互补与储能/储罐扩容才是降低备用电网依赖的关键。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/capacity_mix/fig_capacity_mix_seasonal.png}
+\caption{配比变化下的分月与夏冬季节备用电网占比}
+\label{fig:capacity-mix-seasonal}
+\end{figure}
+
+\paragraph{总容量对照。}表~\ref{tab:capacity-scale}和图~\ref{fig:capacity-scale}给出总装机1200、1500（基线）、1800~kW的对照结果。总装机增加时，年电网占比由14.65\%降至10.03\%再降至7.36\%，新能源利用率由76.51\%降至64.47\%再降至55.27\%，年总弃电由952.7~MWh增至1801.3~MWh再增至2721.2~MWh（并网上限弃电由0.3~MWh增至79.5~MWh再增至407.8~MWh）。1200~kW时电网占比已接近15\%上限（14.65\%），裕度仅0.35个百分点；由1200~kW增加到1500~kW使电网占比下降4.62个百分点，进一步增加到1800~kW仅再下降2.67个百分点，边际改善递减，同时每增加300~kW装机弃电约增加900~MWh。因此，在给定储能、储罐与并网上限条件下，1500~kW是兼顾15\%电网约束、利用率与弃电的折中选择；继续扩机需与储能扩容、可调负荷或并网上限提升协同评估。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{新能源总装机容量对照（PV:Wind=40:60，年度8760~h，非门控）}
+\label{tab:capacity-scale}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrc}
+\toprule
+总装机 & 年电网 & 新能源 & 年总弃电 & 其中上限 & 期末 & CV/爬坡抑制率 & 判定\\
+(kW) & 占比(\%) & 利用率(\%) & (MWh) & 弃电(MWh) & SOH & (\%) & \\
+\midrule
+1200（480/720） & 14.65 & 76.51 & 952.7 & 0.3 & 0.99654 & 97.91 / 99.30 & 通过\\
+1500（600/900，基线） & 10.03 & 64.47 & 1801.3 & 79.5 & 0.99665 & 97.53 / 99.27 & 通过\\
+1800（720/1080） & 7.36 & 55.27 & 2721.2 & 407.8 & 0.99694 & 97.17 / 99.25 & 通过\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/capacity_mix/fig_capacity_scale.png}
+\caption{新能源总装机容量对照：年度指标与年弃电构成（PV:Wind=40:60）}
+\label{fig:capacity-scale}
+\end{figure}
+
+\paragraph{跨平台复算。}为检验配比工况的实现一致性，在不改动基线模型的前提下，由同一配置模板为每个工况渲染独立参数脚本，并构建与基线同拓扑的独立Simulink模型\code{NE_SWRO_}\allowbreak\code{CapacityMix}（43个顶层模块、25路输出），对8个工况的年度8760~h时序逐点复算。每个工况比较25个信号，最大绝对差为$5.24\times10^{-10}$--$6.40\times10^{-10}$（表~\ref{tab:capacity-mix-cross}、图~\ref{fig:capacity-mix-cross}），最大归一化指标差为$4.44\times10^{-16}$，硬约束判定一致，全部低于$10^{-6}$容差；其中基线工况（40:60）的渲染脚本与基线完全一致，Simulink时序与第\ref{chap:cross-platform}章基线年度结果逐点差为0。该结果表明配比和容量调整未引入平台实现偏差，配比分析结论可由双平台结果共同支撑。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{配比/容量对照工况的Python--Simulink最大绝对差（25信号，年度8760~h）}
+\label{tab:capacity-mix-cross}
+\begin{tabular}{llr}
+\toprule
+工况 & PV/Wind（kW） & 最大绝对差\\
+\midrule
+0\% & 0/1500 & $5.24\times10^{-10}$\\
+25\% & 375/1125 & $5.24\times10^{-10}$\\
+40\%（基线） & 600/900 & $5.82\times10^{-10}$\\
+60\% & 900/600 & $6.40\times10^{-10}$\\
+75\% & 1125/375 & $5.24\times10^{-10}$\\
+100\% & 1500/0 & $5.24\times10^{-10}$\\
+1200~kW & 480/720 & $5.24\times10^{-10}$\\
+1800~kW & 720/1080 & $6.40\times10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/capacity_mix/fig_capacity_mix_cross_platform.png}
+\caption{配比/容量对照工况的Python--Simulink逐点最大绝对差（对数坐标）}
+\label{fig:capacity-mix-cross}
+\end{figure}
+
+\paragraph{工程含义。}综合配比与容量对照：当前40:60配比是“电网占比$\le$15\%”约束下利用率最高的方案，但年利用率64.47\%仍偏低，瓶颈在于储能时长、储罐库容与RO可调范围，而非单纯装机不足或配比不当；若项目更重视新能源消纳且可放宽备用电网容量，可适度提高光伏占比并增配储能；若项目更重视备用容量与自给率，则应保留较高风电占比并考虑储能/储罐扩容或增加风电消纳途径。上述结论均基于本报告参数化年度输入，现场应用需以实测风光资源、负荷与电价数据重新寻优。8个配比/容量工况的关键输出曲线按案例见图~\ref{fig:case-mix_pv000}--\ref{fig:case-scale_1800}（\ref{app:case-curves-mix}节）。
+
+\section{后续研究路线}
+
+\begin{enumerate}
+  \item 导入项目实测数据，完成数据质量审计和参数辨识，将证据等级由CONDITIONAL升级；
+  \item 将日前优化与实时滚动控制分层，加入电价、需量电费与出力预测（技术秘密交底）；
+  \item 建立RO多列车启停、膜污染和清洗维护模型；
+  \item 将储能寿命、膜寿命和水箱水龄纳入全寿命经济目标，并接入PCS部分负载效率与热模型；
+  \item 增加电气潮流、无功、电能质量、保护配合与电磁暂态专题；
+  \item 针对离网工况优化储罐/储能配置与关键负荷切除策略，形成失网应急运行方案；
+  \item 将MATLAB独立复核扩展到鲁棒性、配比敏感性、蒙特卡洛与预测样本，并在影子运行和硬件在环环境中验证通信延迟、故障和降级。
+\end{enumerate}
+
+\chapter{结论}
+
+本研究围绕任务书专题二完成了新能源出力与RO负荷特性分析、“新能源+储能+海水处理”一体化协调控制建模以及MATLAB/Simulink软件仿真验证。模型将母线功率平衡、并网出力上限与无逆流、SOC、储能功率与SOH、RO运行范围和爬坡、产水TDS、储罐安全储量及供水连续性作为硬约束，并采用直接跟随基准和两种波动指标进行从严判定。
+
+五类典型/极端场景的CV和爬坡RMS抑制率均为100\%，满足不低于20\%的任务书指标。8760小时年度工况的CV抑制率为97.53\%，爬坡抑制率为99.27\%，备用电网能量占比10.03\%，新能源利用率64.47\%，最大功率平衡残差为$7.461\times10^{-14}$~kW，期末储能SOH为0.99665，全部硬约束通过。年度新能源可用5069.4~MWh，总弃电1801.3~MWh（其中并网上限弃电79.5~MWh），产水857.7千m$^3$，平均SEC 4.184~kWh/m$^3$。
+
+Python与Simulink对25个信号逐点比较，五类场景最大绝对差异$5.002\times10^{-11}$，年度工况$6.403\times10^{-10}$，均低于$10^{-6}$容差。MATLAB R2024b独立复核完成42项参数与6项派生量审计、6个输入文件哈希校验、六种工况公式/状态/28项指标/15项硬约束重算以及25信号跨平台误差重算；最大信号误差$3.90\times10^{-9}$、指标最大归一化误差$7.46\times10^{-8}$，与Python/Simulink结果一致，总体复核状态\pass。MATLAB代码分析0条提示，Simulink模型编译更新通过（43个顶层模块），自动测试9/9通过，关键证据已固化哈希。因此，在本报告定义的软件仿真边界内，状态为\pass。
+
+储能敏感性分析表明，容量由600~kWh/200~kW增至1800~kWh/500~kW时，备用电网占比由12.22\%降至8.37\%、新能源利用率由62.73\%升至65.78\%，但边际收益递减。设备选型应结合投资、电价、弃电价值、储能寿命、储罐容量和供水可靠性，而不能只以波动抑制率决策。鲁棒性扩展分析表明，低辐照、小风、储能SOH=80\%和设备N-1工况仍可通过，但离网24小时存在14.5小时、1496.8~m$^3$供水缺口，是当前配置最突出的工程风险。
+
+新能源容量配比与总容量对照敏感性分析进一步表明：在总装机1500~kW下，光伏占比由0\%提高至100\%时，年备用电网占比由6.42\%升至58.37\%，年总弃电由3832.0~MWh降至304.3~MWh，新能源利用率在75\%光伏占比时达到峰值86.43\%；40:60基线是满足15\%电网占比约束的配比中利用率最高者，60\%及以上越限。总装机由1200~kW增至1800~kW使备用电网占比由14.65\%降至7.36\%，但年弃电由952.7~MWh增至2721.2~MWh，扩机边际收益递减。8个配比/容量工况在独立Simulink模型中逐点复算，25信号最大绝对差不超过$6.40\times10^{-10}$，硬约束判定一致。工程配置应统筹风光配比、储能时长、储罐库容与备用电网容量，而非单一追求新能源装机或利用率。
+
+从方法学角度，本研究的创新性可归纳为：建立并网受限下“电—水—储—电气安全”多约束耦合的精细化日滚动/年度调度模型；以并网占比约束为门控给出风光容量配比与总装机规模的量化决策规律；以单一配置源和Python、Simulink、MATLAB三平台互证及哈希证据链实现可复算、可审计的仿真；并以8个扩展工况、蒙特卡洛与预测/权重扰动识别出离网供水缺口这一首要边界风险。上述创新属于工程应用与方法学层面，不改变调度内核为离散候选滚动优化、电气侧为准稳态筛查的定位。
+
+\resultBox{\textbf{最终结论：}完善版满足任务书“典型新能源波动工况下海水处理系统负荷功率波动抑制率不低于20\%”的软件仿真要求，并通过MATLAB独立复核。由于当前输入为参数化基准数据，证据等级为\conditional；在项目实测数据替换、参数辨识和现场复验通过前，不得将结果表述为现场性能保证。}
+
+\appendix
+\chapter{完整参数表}
+
+\begin{longtable}{p{2.4cm}p{5.8cm}p{2.8cm}p{2.0cm}}
+\caption{系统配置字段与取值（simulation-3.0.0）}\\
+\toprule
+分组 & 参数 & 数值 & 单位\\
+\midrule
+\endfirsthead
+\toprule
+分组 & 参数 & 数值 & 单位\\
+\midrule
+\endhead
+PV & capacity\_kw / inverter\_rated\_kw & 600 / 600 & kW\\
+PV & g\_stc\_w\_m2 / t\_stc\_c / noct\_c & 1000 / 25 / 45 & W/m$^2$ / °C / °C\\
+PV & temp\_coeff\_per\_c & -0.0035 & 1/°C\\
+PV & dc\_system\_efficiency & 0.958 & --\\
+PV & inverter\_efficiency\_rated & 0.98 & --\\
+PV & inverter\_light\_load\_loss\_coeff & 0.06 & --\\
+PV & inverter\_min\_efficiency & 0.90 & --\\
+PV & mppt\_efficiency / availability & 0.995 / 1.0 & --\\
+PV & reactive\_power\_capability\_pf & 0.95 & --\\
+Wind & capacity\_kw & 900 & kW\\
+Wind & cut\_in / rated / cut\_out & 3 / 12 / 25 & m/s\\
+Wind & hub / reference height & 80 / 10 & m\\
+Wind & shear\_exponent & 0.14 & --\\
+Wind & standard\_air\_density\_kg\_m3 & 1.225 & kg/m$^3$\\
+Wind & air\_pressure\_pa / gas\_constant & 101325 / 287.05 & Pa / J/(kg·K)\\
+Wind & reference\_temperature\_c / availability & 15 / 1.0 & °C / --\\
+Battery & capacity\_kwh / max\_power\_kw & 1200 / 400 & kWh / kW\\
+Battery & soc\_min / max / initial & 0.15 / 0.90 / 0.55 & --\\
+Battery & charge / discharge efficiency & 0.95 / 0.95 & --\\
+Battery & soc\_nominal\_target & 0.55 & --\\
+Battery & self\_discharge\_rate\_per\_h & $10^{-4}$ & 1/h\\
+Battery & pcs\_auxiliary\_kw & 2.0 & kW\\
+Battery & degradation\_per\_efc / floor\_soh & $2\times10^{-5}$ / 0.80 & 1/EFC / --\\
+RO & design / min / max power & 360 / 180 / 420 & kW\\
+RO & ramp\_limit\_kw\_per\_h / candidate\_step\_kw & 240 / 10 & kW/h / kW\\
+RO & design\_permeate / design\_pressure & 90 / 65 & m$^3$/h / bar\\
+RO & design\_recovery / design\_feed\_tds & 0.45 / 35000 & -- / mg/L\\
+RO & permeate\_tds\_limit\_mg\_l & 500 & mg/L\\
+RO & pump / booster / pretreatment / auxiliary fraction & 0.73 / 0.10 / 0.05 / 0.12 & --\\
+RO & station\_power\_factor / current\_thd & 0.92 / 0.04 & --\\
+Tank & capacity / initial & 1000 / 650 & m$^3$\\
+Tank & target / reserve & 600 / 100 & m$^3$\\
+Grid backup & enabled / max power & true / 420 & -- / kW\\
+Grid connection & restrict\_export / pcc\_export\_limit\_kw & true / 1000 & -- / kW\\
+Grid connection & allow\_reverse\_flow & false & --\\
+Grid connection & voltage / transformer rating & 10 / 1000 & kV / kVA$^{*}$\\
+Grid connection & short\_circuit / x\_r\_ratio & 20 / 10 & MVA / --$^{*}$\\
+Grid connection & voltage min/max, PF min & 0.95--1.05 / 0.95 & pu / --$^{*}$\\
+Grid connection & enforce\_checks & false & --\\
+Controller & forecast\_alpha / forecast\_method & 0.65 / ewma\_one\_step & --\\
+Weights & grid / stability / curtailment & 3.0 / 1.8 / 0.4 & --\\
+Weights & battery / membrane / tank / sec & 0.35 / 0.5 / 2.5 / 0.1 & --\\
+Simulation & minimum CV/ramp suppression & 0.20 / 0.20 & --\\
+Simulation & power/cross-platform tolerance & $10^{-6}$ / $10^{-6}$ & kW / --\\
+Simulation & normal grid share max / exempt & 0.15 / extreme\_cutout & --\\
+Simulation & minimum\_soh / export limit tol. & 0.80 / $10^{-6}$ & -- / kW\\
+Economics$^{\dagger}$ & grid tariff / curtailment / degradation & 0.65 / 0.10 / 0.10 & 元/kWh\\
+\bottomrule
+\multicolumn{4}{p{13cm}}{\footnotesize $^{*}$待确认Q6暂定值；$^{\dagger}$待确认Q1暂定值，仅作分项测算。}
+\end{longtable}
+
+\chapter{输入输出信号字典}
+
+\begin{longtable}{p{5.6cm}p{2.0cm}p{5.8cm}}
+\caption{仿真模型主要信号（25个跨平台比较信号以$^{\triangle}$标注）}\\
+\toprule
+信号 & 单位 & 含义\\
+\midrule
+\endfirsthead
+\toprule
+信号 & 单位 & 含义\\
+\midrule
+\endhead
+time\_s & s & 场景起点后的时间\\
+irradiance\_w\_m2 & W/m$^2$ & 水平面参数化辐照度\\
+ambient\_temp\_c & °C & 环境温度\\
+wind\_speed\_m\_s & m/s & 参考高度风速\\
+feed\_temp\_c & °C & RO原水温度\\
+feed\_tds\_mg\_l & mg/L & RO原水TDS\\
+water\_demand\_m3\_h & m$^3$/h & 下游用水需求\\
+p\_pv\_kw$^{\triangle}$ & kW & 光伏交流功率（含逆变器效率与限幅）\\
+p\_wind\_kw$^{\triangle}$ & kW & 风电功率（含空气密度修正）\\
+p\_re\_available\_kw$^{\triangle}$ & kW & 新能源可用功率\\
+p\_re\_kw$^{\triangle}$ & kW & 并网可用新能源功率（受1000~kW上限约束）\\
+p\_export\_curtail\_kw$^{\triangle}$ & kW & 并网上限弃电功率\\
+p\_ro\_baseline\_kw$^{\triangle}$ & kW & 直接跟随基准RO功率\\
+p\_ro\_kw$^{\triangle}$ & kW & 优化RO功率\\
+p\_bess\_kw$^{\triangle}$ & kW & 储能功率，正充负放\\
+p\_curtail\_kw$^{\triangle}$ & kW & 母线盈余弃电功率\\
+p\_grid\_kw$^{\triangle}$ & kW & 备用电网功率\\
+soc\_next$^{\triangle}$ & -- & 下一时刻SOC（含自放电修正）\\
+tank\_next\_m3$^{\triangle}$ & m$^3$ & 下一时刻储罐水量\\
+permeate\_m3\_h$^{\triangle}$ & m$^3$/h & 产水流量\\
+sec\_kwh\_m3$^{\triangle}$ & kWh/m$^3$ & RO单位产水能耗\\
+permeate\_tds\_mg\_l$^{\triangle}$ & mg/L & 产水TDS\\
+forecast\_kw$^{\triangle}$ & kW & 新能源一阶EWMA预测\\
+power\_balance\_residual\_kw$^{\triangle}$ & kW & 母线功率平衡残差\\
+pressure\_bar$^{\triangle}$ & bar & RO等效运行压力\\
+recovery$^{\triangle}$ & -- & RO回收率\\
+objective$^{\triangle}$ & -- & 候选综合目标函数\\
+water\_shortage\_m3$^{\triangle}$ & m$^3$ & 相对安全储量的供水缺口\\
+p\_bess\_loss\_kw$^{\triangle}$ & kW & 储能转换损耗与自放电损耗功率\\
+p\_bess\_aux\_kw$^{\triangle}$ & kW & PCS辅助功耗（2~kW）\\
+soh\_next$^{\triangle}$ & -- & 下一时刻储能健康状态\\
+throughput\_next\_kwh$^{\triangle}$ & kWh & 累计储能吞吐电量\\
+unmet\_power\_kw & kW & 未满足功率（基线为0）\\
+water\_spill\_m3 & m$^3$ & 储罐溢流量\\
+\bottomrule
+\end{longtable}
+
+\chapter{自动仿真检查表}
+
+\begin{longtable}{p{3.6cm}p{4.6cm}p{5.2cm}}
+\caption{检查项、公式和失败处置}\\
+\toprule
+检查项 & 自动计算 & 失败处置\\
+\midrule
+\endfirsthead
+\toprule
+检查项 & 自动计算 & 失败处置\\
+\midrule
+\endhead
+CV抑制率 & 基准与优化完整序列CV & 核对基准定义、停机点和控制权重\\
+爬坡抑制率 & 相邻功率差RMS & 核对采样周期、爬坡约束和启停逻辑\\
+功率平衡 & 残差绝对值最大值（含PCS辅助功耗与缺供） & 检查储能符号、弃电和电网分配\\
+SOC下限/上限 & 全序列最小/最大SOC & 检查可放电能量、自放电和充电余量\\
+储能功率 & 全序列绝对值最大值 & 检查功率限幅和参数读取\\
+储能SOH下限 & 全序列最小SOH & 检查吞吐累计、衰减系数和初始SOH\\
+新能源出力上限 & 并网可用功率最大值 & 检查PCC限值、限幅与弃电分解\\
+无逆流 & 备用电网功率最小值 & 检查备用电网控制与反送电逻辑\\
+RO范围 & 0或运行区间布尔判定 & 检查候选集合和停机逻辑\\
+RO爬坡 & 相邻点最大绝对变化 & 检查秒/小时换算\\
+产水水质 & 全序列最大产水TDS & 检查原水数据和盐截留模型\\
+储罐安全 & 全序列最低水量 & 检查用水需求、产水和时间步\\
+供水缺口 & 全序列最大缺口 & 重新配置储罐、负荷或备用电源\\
+电网占比 & 电网能量/RO能量 & 核对正常与极端场景分类及豁免配置\\
+跨平台一致性 & 25信号逐点最大差异（含年度） & 检查输入精度、运算顺序和状态更新\\
+\bottomrule
+\end{longtable}
+
+\chapter{复现步骤与目录说明}
+
+\section{推荐复现顺序}
+
+\begin{enumerate}
+  \item 在工程根目录运行\code{python3 run_python_simulation.py}；
+  \item 在MATLAB中运行\code{simulink_model/build_sim_model.m}；
+  \item 运行\code{simulink_model/run_sim_scenarios.m}；
+  \item 运行\code{python3 compare_platforms.py}；
+  \item 运行\code{python3 run_capacity_mix_analysis.py}，生成配比/容量对照年度仿真结果与各工况配置；
+  \item 在MATLAB中运行\code{simulink_model/run_capacity_mix_simulink.m}（按工况渲染独立参数脚本并重建独立模型，不修改基线SLX）；
+  \item \raggedright 运行\code{python3 compare_capacity_mix_simulink.py}与\\{\small\code{python3 generate_capacity_mix_figures.py}}，完成配比工况跨平台比对与图件生成；
+  \item 在MATLAB中运行\code{matlab_verification/run_matlab_verification.m}（需先完成第2--3步的Simulink运行），生成MATLAB独立复核JSON与4幅图件；
+  \item 运行\code{python3 -m unittest discover -s tests -v}（9项）；
+  \item 运行\code{python3 generate_extended_report_figures.py}与\\\code{python3 generate_simulation_figures.py}；
+  \item \raggedright 运行以下脚本：\\{\small\code{python3 generate_simulation_evidence_figures.py}}；从已保存的Python/Simulink时序结果生成证据图；
+  \item 运行\code{python3 generate_case_signal_figures.py}，生成22个测试案例的关键输出曲线（每案例1幅、10个关键信号，附录F）及\code{report/case_curve_appendix.tex}；如需全部30个信号的完整分组曲线，可加参数\code{--all}重新生成（将同时替换附录F与索引，默认不启用）；
+  \item 在report目录使用XeLaTeX编译本报告（V3.2，含附录F与交叉引用，建议连续编译三遍以更新目录、图表索引与引用）；
+  \item 运行\code{python3 finalize_simulation.py}，将最终PDF、附录F关键曲线图件与索引、鲁棒性时序、MATLAB复核摘要、配比敏感性分析与图表分析结果写入证据清单。
+\end{enumerate}
+
+\section{主要目录}
+
+\begin{table}[H]
+\centering
+\caption{工程目录职责}
+\begin{tabularx}{\textwidth}{p{4.7cm}Y}
+\toprule
+目录/文件 & 职责\\
+\midrule
+仿真口径文档 & 仿真口径、指标和证据等级\\
+config/ & 唯一参数源\\
+data/simulation & 参数化场景、年度输入和数据哈希\\
+simulation & Python基准模型、场景和指标模块\\
+simulink\_model & Simulink模型、构建脚本、模板渲染、控制器、批量运行脚本及配比工况独立复算脚本\\
+matlab\_verification & MATLAB独立复核脚本、指标重算与绘图\\
+results/simulation/matlab & MATLAB复核JSON与误差统计\\
+figures/matlab\_verification & MATLAB复核图件\\
+Python结果目录 & Python场景/年度结果与摘要\\
+Simulink结果目录 & Simulink场景CSV和MAT结果\\
+仿真结果目录 & 跨平台摘要、补充分析和证据清单\\
+配比分析结果目录 & 配比/容量工况配置、Python与Simulink时序、对比JSON及运行元信息\\
+扩展图表目录 & 扩充报告图表\\
+配比图件目录 & 新能源容量配比与总容量对照图件（4幅）\\
+关键曲线图件目录 & 22个测试案例各10个关键信号的曲线（22幅）\\
+鲁棒性时序目录 & 鲁棒性与N-1工况逐点时序CSV\\
+case\_curve\_appendix.tex & 由脚本自动生成的附录F关键曲线源码\\
+case\_curve\_manifest.json & 关键信号清单、案例与图件元信息（\code{--all}时为全量）\\
+tests & 自动仿真测试\\
+report & 报告源文件、PDF和摘要\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{交付校验}
+
+原始版和完善版分别提供ZIP与SHA-256文件。接收方应先执行校验，再解压和运行。若哈希不一致，应停止使用并重新获取交付包，避免在同步盘传输或二次压缩过程中引入不完整文件。
+
+\chapter{参考文献与技术资料}
+
+\begin{thebibliography}{99}
+\bibitem{taskbook} 《公司科研项目计划任务书修订版（2025版）-海水节能高效处理及数智化综合利用关键技术研究》，专题二及技术经济考核指标，2025。
+\bibitem{iea2026} International Energy Agency. Wired for water: How electrification is transforming desalination. 2026. \url{https://www.iea.org/commentaries/wired-for-water-how-electrification-is-transforming-desalination}
+\bibitem{iea2019} International Energy Agency. Desalinated water affects the energy equation in the Middle East. 2019. \url{https://www.iea.org/commentaries/desalinated-water-affects-the-energy-equation-in-the-middle-east}
+\bibitem{irena2015} International Renewable Energy Agency. Renewable Desalination: Technology Options for Islands. 2015. \url{https://www.irena.org/Publications/2015/Dec/Renewable-Desalination-Technology-Options-for-Islands}
+\bibitem{irena2012} IRENA/IEA-ETSAP. Water Desalination Using Renewable Energy: Technology Brief. 2012. \url{https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2012/IRENA-ETSAP-Tech-Brief-I12-Water-Desalination.pdf}
+\bibitem{doe2017} U.S. Department of Energy. Bandwidth Study on Energy Use and Potential Energy Savings Opportunities in U.S. Seawater Desalination Systems. 2017. \url{https://www.energy.gov/sites/prod/files/2017/12/f46/Seawater_desalination_bandwidth_study_2017.pdf}
+\bibitem{nrel2007} National Renewable Energy Laboratory. Wind Energy Systems for Water Desalination. NREL/TP-500-39485. \url{https://docs.nrel.gov/docs/fy07osti/39485.pdf}
+\bibitem{iec61724} IEC 61724-1:2021. Photovoltaic system performance - Part 1: Monitoring. \url{https://webstore.iec.ch/en/publication/65561}
+\bibitem{iec61400} IEC 61400-12-1:2022. Wind energy generation systems - Power performance measurements. \url{https://webstore.iec.ch/en/publication/68499}
+\bibitem{iec62933a} IEC 62933-1:2024. Electrical energy storage systems - Vocabulary. \url{https://webstore.iec.ch/en/publication/64642}
+\bibitem{iec62933b} IEC TS 62933-3-3:2022. Planning and performance assessment for energy intensive, islanded and backup applications. \url{https://webstore.iec.ch/en/publication/64911}
+\bibitem{iec62933c} IEC 62933-5-1:2024. Safety considerations for grid-integrated EES systems. \url{https://webstore.iec.ch/en/publication/72239}
+\end{thebibliography}
+
+\input{case_curve_appendix}
+
+\end{document}

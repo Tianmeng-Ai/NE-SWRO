@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "data_policy": "All figures are derived directly from saved simulation time-series CSV outputs.",
+  "python_source_directory": "results/simulation/python",
+  "simulink_source_directory": "results/simulation/simulink",
+  "figures": {
+    "summer_clear_full_response": "figures\\simulation_evidence\\summer_clear_full_response.png",
+    "summer_cloudy_full_response": "figures\\simulation_evidence\\summer_cloudy_full_response.png",
+    "winter_gusty_full_response": "figures\\simulation_evidence\\winter_gusty_full_response.png",
+    "transition_variable_full_response": "figures\\simulation_evidence\\transition_variable_full_response.png",
+    "extreme_cutout_full_response": "figures\\simulation_evidence\\extreme_cutout_full_response.png",
+    "annual_seasonal_windows": "figures\\simulation_evidence\\annual_seasonal_windows.png",
+    "annual_daily_statistics": "figures\\simulation_evidence\\annual_daily_statistics.png",
+    "annual_cumulative_energy_water": "figures\\simulation_evidence\\annual_cumulative_energy_water.png",
+    "annual_operating_points": "figures\\simulation_evidence\\annual_operating_points.png",
+    "cross_platform_overlay": "figures\\simulation_evidence\\cross_platform_overlay.png"
+  },
+  "scenario_statistics": {
+    "summer_clear": {
+      "samples": 288,
+      "renewable_energy_kwh": 10251.834220770437,
+      "grid_energy_kwh": 912.6875671206212,
+      "curtailment_energy_kwh": 2841.166236585308,
+      "soc_min": 0.15,
+      "soc_max": 0.8999916667,
+      "tank_min_m3": 614.0347791407,
+      "tds_max_mg_l": 91.8248636319
+    },
+    "summer_cloudy": {
+      "samples": 288,
+      "renewable_energy_kwh": 14792.173888552912,
+      "grid_energy_kwh": 195.59345476355836,
+      "curtailment_energy_kwh": 5838.0483268355,
+      "soc_min": 0.15,
+      "soc_max": 0.8999916667,
+      "tank_min_m3": 564.8839239236,
+      "tds_max_mg_l": 94.0
+    },
+    "winter_gusty": {
+      "samples": 288,
+      "renewable_energy_kwh": 18544.51915192707,
+      "grid_energy_kwh": 0.0,
+      "curtailment_energy_kwh": 9417.873252280071,
+      "soc_min": 0.5678625319,
+      "soc_max": 0.8999916667,
+      "tank_min_m3": 434.0,
+      "tds_max_mg_l": 86.5
+    },
+    "transition_variable": {
+      "samples": 288,
+      "renewable_energy_kwh": 11629.998756312303,
+      "grid_energy_kwh": 189.97983829526672,
+      "curtailment_energy_kwh": 3373.285600344033,
+      "soc_min": 0.15,
+      "soc_max": 0.8999916667,
+      "tank_min_m3": 434.0,
+      "tds_max_mg_l": 89.0
+    },
+    "extreme_cutout": {
+      "samples": 288,
+      "renewable_energy_kwh": 3312.407880156667,
+      "grid_energy_kwh": 5313.465711721701,
+      "curtailment_energy_kwh": 323.8570436297001,
+      "soc_min": 0.15,
+      "soc_max": 0.5235296784,
+      "tank_min_m3": 479.0633144413,
+      "tds_max_mg_l": 96.5
+    }
+  },
+  "daily_statistics": {
+    "daily_grid_peak_mwh": 4.770622704997001,
+    "daily_curtailment_peak_mwh": 12.2784371048578,
+    "daily_water_min_m3": 1944.0,
+    "daily_water_max_m3": 2661.5637551316,
+    "tank_min_day": "2025-01-03"
+  },
+  "cross_platform_overlay": {
+    "selected_signal_max_abs_error": 5.002220859751105e-11
+  }
+}

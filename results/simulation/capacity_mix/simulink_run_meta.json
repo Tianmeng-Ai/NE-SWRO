@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-12-23T08:25:22Z",
+  "matlab_version": "24.2.0.2712019 (R2024b)",
+  "model_name": "NE_SWRO_CapacityMix",
+  "model_path": "C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink_work\\NE_SWRO_CapacityMix.slx",
+  "output_signal_count": 25,
+  "total_elapsed_s": 63.1037249,
+  "cases": [
+    {
+      "case": "mix_pv000",
+      "status": "PASS",
+      "rows": 8760,
+      "elapsed_s": 38.4578233,
+      "top_level_blocks": 43,
+      "step_s": 3600,
+      "stop_time_s": 3.15324E+7,
+      "message": "Saved C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink\\mix_pv000_timeseries.csv"
+    },
+    {
+      "case": "mix_pv025",
+      "status": "PASS",
+      "rows": 8760,
+      "elapsed_s": 4.2694479,
+      "top_level_blocks": 43,
+      "step_s": 3600,
+      "stop_time_s": 3.15324E+7,
+      "message": "Saved C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink\\mix_pv025_timeseries.csv"
+    },
+    {
+      "case": "mix_pv040",
+      "status": "PASS",
+      "rows": 8760,
+      "elapsed_s": 3.5762411,
+      "top_level_blocks": 43,
+      "step_s": 3600,
+      "stop_time_s": 3.15324E+7,
+      "message": "Saved C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink\\mix_pv040_timeseries.csv"
+    },
+    {
+      "case": "mix_pv060",
+      "status": "PASS",
+      "rows": 8760,
+      "elapsed_s": 3.336559,
+      "top_level_blocks": 43,
+      "step_s": 3600,
+      "stop_time_s": 3.15324E+7,
+      "message": "Saved C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink\\mix_pv060_timeseries.csv"
+    },
+    {
+      "case": "mix_pv075",
+      "status": "PASS",
+      "rows": 8760,
+      "elapsed_s": 3.7177751,
+      "top_level_blocks": 43,
+      "step_s": 3600,
+      "stop_time_s": 3.15324E+7,
+      "message": "Saved C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink\\mix_pv075_timeseries.csv"
+    },
+    {
+      "case": "mix_pv100",
+      "status": "PASS",
+      "rows": 8760,
+      "elapsed_s": 3.2777529,
+      "top_level_blocks": 43,
+      "step_s": 3600,
+      "stop_time_s": 3.15324E+7,
+      "message": "Saved C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink\\mix_pv100_timeseries.csv"
+    },
+    {
+      "case": "scale_1200",
+      "status": "PASS",
+      "rows": 8760,
+      "elapsed_s": 3.2466339,
+      "top_level_blocks": 43,
+      "step_s": 3600,
+      "stop_time_s": 3.15324E+7,
+      "message": "Saved C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink\\scale_1200_timeseries.csv"
+    },
+    {
+      "case": "scale_1800",
+      "status": "PASS",
+      "rows": 8760,
+      "elapsed_s": 3.2054205,
+      "top_level_blocks": 43,
+      "step_s": 3600,
+      "stop_time_s": 3.15324E+7,
+      "message": "Saved C:\\Users\\wangyuzhe\\Desktop\\新能源耦合海水处理仿真完善版\\results\\simulation\\capacity_mix\\simulink\\scale_1800_timeseries.csv"
+    }
+  ]
+}

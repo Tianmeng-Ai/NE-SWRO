@@ -1,0 +1,52 @@
+{
+  "system_config": {
+    "pv_capacity_kw": 532.8,
+    "wind_capacity_kw": 6000.0,
+    "battery_capacity_kwh": 5000.0,
+    "battery_max_power_kw": 2000.0,
+    "ro_design_power_kw": 1500.0
+  },
+  "annual_generation": {
+    "pv_mwh": 456.47193727423127,
+    "wind_mwh": 25232.066111018696,
+    "total_re_mwh": 25688.538048292925
+  },
+  "performance_metrics": {
+    "rule_based": {
+      "fluctuation_suppression": 0.6265408054293028,
+      "re_utilization": 0.5522142213259043,
+      "stability_score": 0.8233714410498182,
+      "cv_ro": 0.21451868518171596,
+      "bess_throughput_kwh": 1078197.7463581953,
+      "total_ro_energy_kwh": 14056796.47423084,
+      "total_ro_hours_h": 8645.0,
+      "load_following": 0.8493782471276885,
+      "re_fluctuation_cv": 0.5744099711571213,
+      "total_curtail_kwh": 11502962.012953982
+    },
+    "power_smoothing": {
+      "fluctuation_suppression": 0.5729961624399533,
+      "re_utilization": 0.5419427951009279,
+      "stability_score": 0.8030353051263549,
+      "cv_ro": 0.24527526201684652,
+      "bess_throughput_kwh": 920745.010918739,
+      "total_ro_energy_kwh": 13919718.111948403,
+      "total_ro_hours_h": 8760.0,
+      "load_following": 0.809833997678975,
+      "re_fluctuation_cv": 0.5744099711571213,
+      "total_curtail_kwh": 11766819.936344523
+    },
+    "multi_objective": {
+      "fluctuation_suppression": 0.6073370628891659,
+      "re_utilization": 0.45816091439883677,
+      "stability_score": 0.8159605097908516,
+      "cv_ro": 0.22554950638030474,
+      "bess_throughput_kwh": 506299.7061680044,
+      "total_ro_energy_kwh": 11767484.081775198,
+      "total_ro_hours_h": 8624.0,
+      "load_following": 0.8375651102944957,
+      "re_fluctuation_cv": 0.5744099711571213,
+      "total_curtail_kwh": 13919053.966517728
+    }
+  }
+}

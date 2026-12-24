@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "data_class": "parameterized software-validation benchmark",
+  "config_sha256": "f3045e24dbc9645dd6f1ee00a1e2a4e749a9ace64ff30d0d673925b739024129",
+  "files": {
+    "summer_clear.csv": "5ec4b25f45a840228e6c4010f8feb922744c0e830c3a371eb3a5f31bfb96ef04",
+    "summer_cloudy.csv": "191bc613e218f451668611394a643709330b3774c9dc678d4cbccf8225e4a1e6",
+    "winter_gusty.csv": "e96f0f0628c925ecf4093d148a507db7d9851c093bb24cfdd8cb05bda37e32e9",
+    "transition_variable.csv": "5ace29fd47b161f24dc4c11c2befa9706e6d949861f0d22d0a1124fb69d2f494",
+    "extreme_cutout.csv": "72cb4b0543ac813748a1e61b0be8b67cdf63798b986bce98d44f0a5ad0a7a587",
+    "annual_8760.csv": "ccce07e04731f8b16efff4a6ebc6fccb28dd971d98c1364a64758063efd587ad"
+  }
+}

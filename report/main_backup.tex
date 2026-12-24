@@ -1,0 +1,990 @@
+\documentclass[a4paper, 12pt, openany]{report}
+
+% ==================== 宏包 ====================
+\usepackage[UTF8, heading=true]{ctex}
+\usepackage{geometry}
+\geometry{left=3cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{indentfirst}
+% \usepackage{natbib}
+\usepackage{pdfpages}
+\usepackage{siunitx}
+
+% ==================== 页面样式 ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 新能源耦合反渗透海水淡化处理系统仿真设计与技术总结报告}
+\fancyhead[R]{\small \thepage}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ==================== 行距与缩进 ====================
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+
+% ==================== 图表路径 ====================
+\graphicspath{{../figures/}}
+
+% ==================== 超链接 ====================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!70!black,
+    bookmarksnumbered=true,
+}
+
+% ==================== 标题格式 ====================
+\ctexset{
+    chapter = {
+        format = \centering\zihao{-2}\heiti,
+        nameformat = {},
+        titleformat = {},
+        aftername = \quad,
+        beforeskip = 20pt,
+        afterskip = 20pt,
+    },
+    section = {
+        format = \zihao{-3}\heiti,
+        beforeskip = 15pt,
+        afterskip = 10pt,
+    },
+    subsection = {
+        format = \zihao{4}\heiti,
+        beforeskip = 10pt,
+        afterskip = 8pt,
+    },
+}
+
+% ==================== 图表标题格式 ====================
+\captionsetup{font={small}, labelfont={bf}, labelsep=quad}
+\captionsetup[figure]{name=图}
+\captionsetup[table]{name=表}
+
+% ==================== 正文开始 ====================
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+\begin{center}
+\vspace*{1.5cm}
+
+{\zihao{1}\heiti 中国石油工程建设有限公司}
+
+\vspace{0.8cm}
+{\zihao{2}\heiti 科学研究与技术开发项目}
+
+\vspace{1.5cm}
+\rule{\textwidth}{1.5pt}
+\vspace{0.5cm}
+
+{\zihao{-1}\heiti 新能源耦合反渗透海水淡化处理系统\\[0.3cm]仿真设计与技术总结报告}
+
+\vspace{0.5cm}
+\rule{\textwidth}{1.5pt}
+
+\vspace{1.5cm}
+
+{\zihao{3}\songti
+\begin{tabular}{rl}
+\textbf{项目名称：} & 海水节能高效处理及数智化综合利用关键技术研究 \\[0.4cm]
+\textbf{专题名称：} & 可再生能源耦合的海水处理及智能控制技术研究 \\[0.4cm]
+\textbf{编制单位：} & 中国石油工程建设有限公司北京设计分公司 \\[0.4cm]
+\textbf{编\quad\quad 制：} & 电气专业课题组 \\[0.4cm]
+\textbf{编制日期：} & 二〇二六年五月 \\
+\end{tabular}
+}
+
+\vfill
+{\zihao{4}\songti 密级：内部}
+\end{center}
+\end{titlepage}
+
+% ==================== 目录 ====================
+\tableofcontents
+\newpage
+
+% ==================== 摘要 ====================
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+
+本报告围绕中国石油工程建设有限公司"海水节能高效处理及数智化综合利用关键技术研究"项目专题二——"可再生能源耦合的海水处理及智能控制技术研究"的核心任务，系统开展了新能源耦合反渗透海水淡化处理系统的仿真设计工作。
+
+针对沿海油气田开发场景中海水淡化系统供电保障的技术需求，本研究建立了涵盖光伏发电、风力发电、电池储能、反渗透海水淡化和功率管理五大子系统的完整数学仿真模型。基于Python和MATLAB/Simulink双平台，完成了典型年8760小时的全年仿真以及五种典型工况的分钟级详细仿真。
+
+研究结果表明：在渤海湾沿海典型气象条件下，采用光伏533\,kW+风电6000\,kW+储能5000\,kWh的配置方案，反渗透海水淡化系统（设计产水90\,m$^3$/h）可实现连续稳定运行；三种调度策略（规则基调度、功率平滑调度、多目标优化调度）的功率波动抑制率分别为62.65\%、57.30\%和60.73\%，均大幅超过计划任务书规定的20\%考核指标；系统设计比能耗为3.95\,kWh/m$^3$，处于行业先进水平。Simulink模型仿真验证进一步确认了调度策略的有效性，功率波动抑制率达84.64\%。
+
+\vspace{0.5cm}
+\noindent\textbf{关键词：}新能源耦合；海水淡化；反渗透；功率波动抑制；协同调度；Simulink仿真
+
+\newpage
+
+% ==================== 第1章 ====================
+\chapter{研究背景与意义}
+
+\section{研究背景}
+
+随着全球淡水资源日益紧缺，海水淡化技术已成为解决水资源短缺问题的重要途径之一。反渗透（Reverse Osmosis, RO）海水淡化技术因其能耗相对较低、产水水质好、工艺成熟等优点，已成为目前应用最为广泛的膜法海水淡化技术。截至2024年底，全球反渗透海水淡化装机容量已超过1.2亿立方米/日，占海水淡化总产能的65\%以上\cite{elimelech2011future}。
+
+然而，传统反渗透海水淡化系统高度依赖稳定可靠的电力供应，其高压泵组通常由电网或柴油发电机组供电。在海洋油气田开发等离网或弱电网场景下，海水淡化系统的供电保障面临严峻挑战。与此同时，沿海地区蕴藏着丰富的风能和太阳能资源，为海水淡化系统提供了一条清洁、可持续的能源供给途径\cite{mito2019review}。
+
+中国石油工程建设有限公司承担的"海水节能高效处理及数智化综合利用关键技术研究"项目，旨在攻克海水处理系统能耗高、可再生能源利用率低等技术难题。其中，专题二"可再生能源耦合的海水处理及智能控制技术研究"聚焦于以下三个核心研究任务：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 新能源出力与海水处理负荷特性分析；
+    \item 新能源协同调度模型构建；
+    \item 调度策略仿真验证。
+\end{enumerate}
+
+本报告即围绕上述研究任务，系统阐述仿真模型的建模方法、仿真方案设计、仿真结果分析以及技术结论，为实现"新能源+储能+海水淡化"一体化系统的设计优化和运行控制提供理论基础和技术支撑。
+
+\section{研究意义}
+
+本研究的开展具有以下重要意义：
+
+\textbf{（1）技术意义。}通过建立光伏发电、风力发电、电池储能和反渗透海水淡化四大子系统的数学仿真模型，揭示新能源出力波动与海水淡化负荷需求之间的耦合机理，为系统容量配置优化和调度策略设计提供科学依据。
+
+\textbf{（2）工程意义。}通过多场景仿真验证不同调度策略的有效性，特别是功率波动抑制率这一核心考核指标的达成情况，为实际工程项目中的系统设计和运行方案制定提供定量化的参考数据。
+
+\textbf{（3）战略意义。}新能源耦合海水淡化技术是实现海水淡化领域碳减排目标的关键路径。本研究成果可为油气田开发中的水资源保障提供绿色、低成本的解决方案，支撑公司海水处理业务的技术竞争力提升。
+
+\section{研究目标}
+
+根据计划任务书要求，本专题的研究目标包括：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 完成新能源出力与海水处理负荷特性分析及数据梳理；
+    \item 构建"新能源+储能+海水淡化"一体化协同调度模型；
+    \item 基于仿真平台完成调度策略验证，典型新能源波动工况下海水处理系统负荷功率波动抑制率$\geqslant 20\%$。
+\end{enumerate}
+
+% ==================== 第2章 ====================
+\chapter{国内外研究现状综述}
+
+\section{新能源驱动海水淡化技术发展}
+
+新能源驱动海水淡化技术的研究始于20世纪80年代，经过四十余年的发展，已形成了多种技术路线。按照新能源类型划分，主要包括光伏发电驱动（PV-RO）、风力发电驱动（Wind-RO）、风光互补驱动（PV/Wind-RO）以及光热驱动等路线。
+
+在PV-RO方面，Ghermandi和Messalem\cite{ghermandi2009solar}对以色列Negev沙漠地区的PV-RO系统进行了长期运行测试，验证了光伏驱动反渗透海水淡化的技术可行性。Caldera和Breyer\cite{caldera2017learning}基于全球太阳辐照度数据，对PV-RO系统进行了经济性分析，指出随着光伏组件成本的持续下降，PV-RO系统已具备与传统海水淡化竞争的经济性。
+
+在Wind-RO方面，Mito等\cite{mito2019review}在澳大利亚开展了风力驱动海水淡化示范项目，证明了风电直驱反渗透系统的运行可行性。Carta等\cite{carta2003operational}对加那利群岛的风电-海水淡化系统进行了技术经济评估，指出储能系统的合理配置对提高系统连续运行能力至关重要。
+
+风光互补驱动方面，多项研究表明\cite{schallenberg2014energy}，风能和太阳能在时间尺度上具有良好的互补特性，白天光伏出力较高时风速通常较低，夜间和阴天时风电出力较高，这种互补性有利于提高新能源系统的整体出力稳定性。
+
+\section{储能技术在海水淡化中的应用}
+
+储能技术是解决新能源出力波动性与海水淡化系统连续稳定运行需求之间矛盾的关键手段。当前应用于海水淡化领域的储能技术主要包括电池储能（BESS）、储水罐（水力储能）和超级电容器等。
+
+Bekele和Palm\cite{bekele2010feasibility}研究了铅酸电池储能在PV-RO系统中的应用，发现合理的储能容量配置可将系统运行时间从每日6--8小时延长至18--20小时。Schallenberg-Rodríguez等\cite{schallenberg2014energy}提出了基于锂离子电池储能的Wind-RO系统设计方案，验证了高能量密度储能对系统运行效率的提升作用。
+
+在储能控制策略方面，Park等\cite{park2019mpc}提出了基于模型预测控制（MPC）的储能调度策略，实现了储能系统充放电功率的优化分配。Dimitriou等\cite{dimitriou2024open}开发了开源的新能源-储能-海水淡化控制系统，验证了自适应调度算法在不同工况下的鲁棒性。
+
+\section{调度优化策略研究}
+
+新能源耦合海水淡化系统的调度优化是一个多目标、多约束的优化问题。国内外学者提出了多种调度优化方法，主要包括：
+
+\textbf{（1）规则基调度。}基于专家经验和工程准则制定调度规则，实现简单但难以达到全局最优。典型代表为基于功率阈值的分级调度策略。
+
+\textbf{（2）模型预测控制（MPC）。}基于系统模型和短期预测信息，滚动优化未来时间窗口内的控制动作。Du等\cite{du2013multi}将MPC应用于PV-RO系统，实现了产水量和能耗的多目标优化。
+
+\textbf{（3）智能优化算法。}包括遗传算法（GA）、粒子群优化（PSO）、差分进化（DE）等元启发式算法。Menold等\cite{menold2018multi}将多目标粒子群优化应用于风光互补海水淡化系统的容量配置优化。
+
+\textbf{（4）深度强化学习。}近年来，深度强化学习（DRL）在能源系统调度中的应用日益增多。Chen等\cite{chen2023deep}提出了基于深度Q网络的新能源海水淡化调度策略，展现了良好的自适应能力。
+
+\section{现有研究不足}
+
+综合分析国内外研究现状，目前在新能源耦合海水淡化领域仍存在以下不足：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 缺乏针对中国沿海地区（特别是渤海湾等油气田开发区域）气象条件的系统性出力特性分析；
+    \item 现有调度策略在极端工况下的鲁棒性验证不足；
+    \item 功率波动抑制效果的定量评估指标体系尚不完善；
+    \item 缺乏面向工程实际的"光伏+风电+储能+海水淡化"全系统集成仿真平台。
+\end{enumerate}
+
+本研究针对上述不足，建立了完整的系统仿真模型和多策略对比分析框架。
+
+% ==================== 第3章 ====================
+\chapter{系统总体设计方案}
+
+\section{系统架构}
+
+新能源耦合反渗透海水淡化系统由五个核心子系统组成，其总体架构如图\ref{fig:system_arch}所示。
+
+\begin{figure}[H]
+    \centering
+    \setlength{\unitlength}{1cm}
+    \begin{picture}(14,8)
+        % 光伏
+        \put(0.5,6.5){\framebox(3,1.2){\large 光伏阵列 (PV)}}
+        % 风电
+        \put(0.5,4.5){\framebox(3,1.2){\large 风电场 (Wind)}}
+        % 母线
+        \put(5.5,5.5){\framebox(2.5,1.2){\large 直流/交流母线}}
+        % PMS
+        \put(5.5,3){\framebox(2.5,1.2){\large 功率管理系统}}
+        % 储能
+        \put(10,5){\framebox(3,1.2){\large 电池储能 (BESS)}}
+        % 海淡
+        \put(10,3){\framebox(3,1.2){\large 海水淡化 (RO)}}
+        % 箭头
+        \put(3.5,7.1){\vector(1,0){2}}
+        \put(3.5,5.1){\vector(1,0){2}}
+        \put(6.75,5.5){\vector(1,0){3.3}}
+        \put(6.75,4.2){\vector(1,-1){0.8}}
+        \put(8,3.6){\vector(1,0){2}}
+        \put(11.5,5){\vector(0,-1){0.6}}
+        % 标注
+        \put(0.8,7.9){\small $P_{PV}$}
+        \put(0.8,5.9){\small $P_{Wind}$}
+        \put(10.5,6.4){\small $P_{BESS}$}
+        \put(10.5,2.5){\small $P_{RO}$, $Q_p$}
+    \end{picture}
+    \caption{新能源耦合海水淡化系统总体架构示意图}
+    \label{fig:system_arch}
+\end{figure}
+
+功率管理与调度系统（PMS）是整个系统的"大脑"，负责协调新能源出力、储能充放电和海水淡化负荷之间的功率平衡。系统功率平衡方程为：
+\begin{equation}
+    P_{PV}(t) + P_{Wind}(t) + P_{BESS}(t) = P_{RO}(t) + P_{loss}(t)
+    \label{eq:power_balance}
+\end{equation}
+其中，$P_{PV}(t)$为光伏出力，$P_{Wind}(t)$为风电出力，$P_{BESS}(t)$为储能功率（正值为放电，负值为充电），$P_{RO}(t)$为海水淡化系统功率，$P_{loss}(t)$为系统损耗。
+
+\section{系统参数配置}
+
+根据计划任务书要求和工程实际需求，本仿真系统的主要参数配置如表\ref{tab:system_params}所示。
+
+\begin{table}[H]
+    \centering
+    \caption{系统主要参数配置}
+    \label{tab:system_params}
+    \small
+    \begin{tabular}{clll}
+        \toprule
+        子系统 & 参数 & 数值 & 单位 \\
+        \midrule
+        \multirow{7}{*}{光伏阵列}
+        & 串联组件数 & 20 & 块 \\
+        & 并联支路数 & 80 & 路 \\
+        & 单组件额定功率 & 333 & W \\
+        & 装机总容量 & 533 & kW \\
+        & STC开路电压 & 41.0 & V \\
+        & 功率温度系数 & $-0.35$ & \%/$^\circ$C \\
+        & NOCT & 45 & $^\circ$C \\
+        \midrule
+        \multirow{5}{*}{风电场}
+        & 风机额定功率 & 2000 & kW \\
+        & 风机台数 & 3 & 台 \\
+        & 装机总容量 & 6000 & kW \\
+        & 风轮直径 & 90 & m \\
+        & 切入/额定/切出风速 & 3/12/25 & m/s \\
+        \midrule
+        \multirow{4}{*}{储能系统}
+        & 额定容量 & 5000 & kWh \\
+        & 额定功率 & 2000 & kW \\
+        & 充放电效率 & 95 & \% \\
+        & SOC运行范围 & 10$\sim$90 & \% \\
+        \midrule
+        \multirow{5}{*}{海水淡化}
+        & 设计产水量 & 90 & m$^3$/h \\
+        & 设计进水压力 & 65 & bar \\
+        & 设计回收率 & 45 & \% \\
+        & 高压泵效率 & 85 & \% \\
+        & 能量回收效率 & 97 & \% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{仿真平台}
+
+本研究采用Python与MATLAB/Simulink双平台并行仿真策略。Python平台主要用于全年8760小时的批量仿真和多场景对比分析；MATLAB/Simulink平台主要用于搭建可视化仿真模型，验证调度策略的实时执行效果。
+
+Python仿真平台包含以下核心模块：
+
+\begin{itemize}
+    \item \texttt{weather\_data.py}：典型气象数据生成模块
+    \item \texttt{pv\_model.py}：光伏发电系统仿真模块
+    \item \texttt{wind\_model.py}：风力发电系统仿真模块
+    \item \texttt{battery\_model.py}：电池储能系统仿真模块
+    \item \texttt{ro\_model.py}：反渗透海水淡化系统仿真模块
+    \item \texttt{power\_management.py}：功率管理与调度策略模块
+\end{itemize}
+
+Simulink模型（\texttt{NE\_SWRO\_System.slx}）采用模块化设计，包含PV\_Model、Wind\_LUT、BESS\_Model、RO\_Model和PMS\_Dispatch五个核心子系统，通过MATLAB Function块和Lookup Table块实现各子系统的数学模型。
+
+% ==================== 第4章 ====================
+\chapter{光伏发电系统仿真模型}
+
+\section{模型原理}
+
+光伏发电系统采用基于单二极管等效电路的简化工程模型。在标准测试条件（STC：辐照度1000\,W/m$^2$、电池温度$25\,^\circ$C、AM1.5光谱）下，光伏组件的输出功率由额定功率标定。实际工况下的输出功率通过辐照度修正和温度修正计算：
+\begin{equation}
+    P_{PV} = P_{STC} \times \frac{G}{G_{STC}} \times \left[1 + \alpha_P \times (T_{cell} - T_{STC})\right] \times \eta_{sys}
+    \label{eq:pv_power}
+\end{equation}
+其中：
+\begin{itemize}
+    \item $P_{STC}$为STC条件下的额定功率（kW），本系统取$P_{STC} = 20 \times 80 \times 333 = 532.8$\,kW；
+    \item $G$为实际太阳总辐照度（W/m$^2$），$G_{STC} = 1000$\,W/m$^2$；
+    \item $\alpha_P$为功率温度系数（\%/$^\circ$C），典型单晶硅组件约为$-0.35\%/\,^\circ$C；
+    \item $T_{cell}$为电池温度（$^\circ$C），$T_{STC} = 25\,^\circ$C；
+    \item $\eta_{sys}$为系统综合效率。
+\end{itemize}
+
+\section{电池温度模型}
+
+电池温度采用NOCT（额定工作温度）模型计算：
+\begin{equation}
+    T_{cell} = T_{amb} + \frac{NOCT - 20}{800} \times G \times (1 - 0.1 \times v_{wind})
+    \label{eq:cell_temp}
+\end{equation}
+其中，$T_{amb}$为环境温度，$v_{wind}$为风速。风速项反映了自然对流冷却效应，沿海地区由于海风较强，电池温度通常比内陆地区低$3\sim5\,^\circ$C，有利于光伏组件出力。
+
+\section{系统效率}
+
+系统综合效率由以下各环节效率相乘得到：
+\begin{equation}
+    \eta_{sys} = \eta_{inv} \times (1 - \delta_{wire}) \times (1 - \delta_{mis}) \times (1 - \delta_{soil})
+    \label{eq:pv_eff}
+\end{equation}
+各效率参数取值为：逆变器效率$\eta_{inv} = 96\%$，线路损耗$\delta_{wire} = 2\%$，组件失配损耗$\delta_{mis} = 2\%$，污秽损耗$\delta_{soil} = 3\%$（沿海盐雾环境取较高值）。因此，系统综合效率约为$\eta_{sys} \approx 89.4\%$。
+
+\section{仿真结果}
+
+全年仿真结果表明，光伏阵列在渤海湾沿海地区的年发电量约为456.5\,MWh，容量因子为9.78\%。光伏出力呈现明显的日周期和季节周期特征：夏季日照时间长、辐照强度高，日发电量峰值可达3000\,kWh以上；冬季日照时间短、太阳高度角低，日发电量仅为夏季的30\%$\sim$40\%。
+
+
+% ==================== 第5章 ====================
+\chapter{风力发电系统仿真模型}
+
+\section{功率特性曲线模型}
+
+风力发电机组采用分段功率特性曲线模型，将风速范围划分为四个区间：
+
+\textbf{区间1（停机区）：}$v < v_{ci}$，风速低于切入风速，风机停机，输出功率为零。
+
+\textbf{区间2（部分负荷区）：}$v_{ci} \leqslant v < v_r$，风机按照功率特性曲线运行：
+\begin{equation}
+    P_{Wind} = P_{rated} \times \frac{v^3 - v_{ci}^3}{v_r^3 - v_{ci}^3}
+    \label{eq:wind_partial}
+\end{equation}
+其中，$P_{rated}$为额定功率，$v_{ci}$为切入风速（3\,m/s），$v_r$为额定风速（12\,m/s）。
+
+\textbf{区间3（满负荷区）：}$v_r \leqslant v \leqslant v_{co}$，风机以额定功率运行，通过变桨系统调节。
+
+\textbf{区间4（保护停机区）：}$v > v_{co}$，风速超过切出风速（25\,m/s），风机保护性停机。
+
+\section{风切变修正}
+
+测风塔通常在10\,m高度测量风速，而风机轮毂高度为80\,m。采用幂律风切变模型进行高度修正：
+\begin{equation}
+    v_{hub} = v_{ref} \times \left(\frac{h_{hub}}{h_{ref}}\right)^{\alpha}
+    \label{eq:wind_shear}
+\end{equation}
+沿海地区风切变指数$\alpha$取0.14，因此$v_{hub} = v_{10} \times (80/10)^{0.14} \approx 1.31 \times v_{10}$。
+
+\section{机械电气效率}
+
+风力发电系统的效率链包括齿轮箱效率（97\%）、发电机效率（96\%）和变流器效率（95\%），综合效率约为：
+\begin{equation}
+    \eta_{WT} = \eta_{gear} \times \eta_{gen} \times \eta_{conv} = 0.97 \times 0.96 \times 0.95 \approx 88.5\%
+    \label{eq:wt_eff}
+\end{equation}
+
+\section{仿真结果}
+
+风电场（3台2000\,kW风机）年发电量约为25\,232\,MWh，容量因子为48.01\%。风电出力具有明显的季节特征：冬春季风力资源丰富，风电出力较高；夏秋季风速相对较低。
+
+风电与光伏在时间尺度上具有良好的互补性：白天光伏出力较高时风速通常较低，夜间和阴天时风电出力较高。这种互补特性有利于提高新能源系统的整体出力稳定性，为海水淡化系统的连续运行提供更好的供电保障。
+
+图\ref{fig:renewable}展示了全年新能源出力特性。可以清晰地看出光伏的日间出力特征和风电的全天候出力特征，以及两者叠加后的总出力曲线。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig02_renewable_output.png}
+    \caption{新能源出力特性（全年）}
+    \label{fig:renewable}
+\end{figure}
+
+% ==================== 第6章 ====================
+\chapter{电池储能系统仿真模型}
+
+\section{等效电路模型}
+
+电池储能系统采用简化等效电路模型，以荷电状态（SOC）为核心状态变量。SOC状态方程为：
+
+充电过程：
+\begin{equation}
+    SOC(t+\Delta t) = SOC(t) + \frac{P_{charge} \times \eta_{charge} \times \Delta t}{E_{nominal}}
+    \label{eq:soc_charge}
+\end{equation}
+
+放电过程：
+\begin{equation}
+    SOC(t+\Delta t) = SOC(t) - \frac{|P_{discharge}| \times \Delta t}{\eta_{discharge} \times E_{nominal}}
+    \label{eq:soc_discharge}
+\end{equation}
+
+其中，$\eta_{charge}$和$\eta_{discharge}$分别为充放电效率（均取95\%），$E_{nominal}$为额定容量（5000\,kWh）。
+
+\section{功率约束}
+
+储能系统的充放电功率受以下条件约束：
+
+\textbf{SOC约束：}
+\begin{equation}
+    SOC_{min} \leqslant SOC(t) \leqslant SOC_{max}
+\end{equation}
+
+\textbf{充电功率约束：}
+\begin{equation}
+    P_{charge}(t) \leqslant \min\left(P_{rated},\ C_{max} \times E_{nominal},\ \frac{(SOC_{max} - SOC(t)) \times E_{nominal}}{\Delta t}\right)
+\end{equation}
+
+\textbf{放电功率约束：}
+\begin{equation}
+    P_{discharge}(t) \leqslant \min\left(P_{rated},\ C_{max} \times E_{nominal},\ \frac{(SOC(t) - SOC_{min}) \times E_{nominal}}{\Delta t}\right)
+\end{equation}
+
+其中，$C_{max}$为最大充放电倍率（1C），$P_{rated}$为额定充放电功率（2000\,kW）。
+
+\section{容量衰减模型}
+
+电池容量衰减采用简化的线性循环衰减模型：
+\begin{equation}
+    \eta_{deg} = \max\left(0.80,\ 1.0 - k \times N_{cycle}\right)
+    \label{eq:degradation}
+\end{equation}
+其中，$k$为衰减系数（取$2 \times 10^{-5}$），$N_{cycle}$为等效循环次数。当容量衰减至初始容量的80\%时，认为电池到达使用寿命终点。
+
+\section{仿真结果}
+
+储能系统配置为5000\,kWh / 2000\,kW。在不同调度策略下，储能系统的年吞吐量和等效循环次数存在显著差异：规则基调度下储能吞吐量最大（约107.8万kWh），表明该策略对储能的依赖程度较高；多目标优化调度下储能吞吐量最小（约50.6万kWh），有利于延长储能使用寿命。
+
+% ==================== 第7章 ====================
+\chapter{反渗透海水淡化系统仿真模型}
+
+\section{膜过程模型}
+
+反渗透膜组件的产水过程基于溶液-扩散模型描述。产水通量$J_w$与有效跨膜压差成正比：
+\begin{equation}
+    J_w = A(T) \times (\Delta P - \Delta \pi)
+    \label{eq:flux}
+\end{equation}
+其中：
+\begin{itemize}
+    \item $A(T)$为温度修正后的纯水渗透系数，单位为L/(m$^2\cdot$h$\cdot$bar)；
+    \item $\Delta P$为跨膜压差（进水压力与产水侧压力之差），单位为bar；
+    \item $\Delta \pi$为渗透压差，单位为bar。
+\end{itemize}
+
+\section{温度修正}
+
+膜的渗透系数随温度变化，采用Arrhenius型修正公式：
+\begin{equation}
+    A(T) = A(25) \times \exp\left[E_a \times \left(\frac{1}{298} - \frac{1}{T+273}\right)\right]
+    \label{eq:temp_correction}
+\end{equation}
+其中，活化能$E_a$对应的系数取2640。温度每升高$1\,^\circ$C，渗透系数约增加3\%，产水量相应增加。
+
+\section{渗透压模型}
+
+海水的渗透压与总溶解固体（TDS）和温度相关：
+\begin{equation}
+    \pi = 0.0007 \times TDS \times \frac{T + 273}{273}
+    \label{eq:osmotic}
+\end{equation}
+对于标准海水（TDS$= 35\,000$\,mg/L，温度$25\,^\circ$C），渗透压约为25.9\,bar。考虑浓水侧浓度极化效应，实际渗透压约为进水侧渗透压的1.1倍。
+
+\section{比能耗模型}
+
+反渗透海水淡化系统的比能耗（SEC）是衡量系统能效的核心指标：
+\begin{equation}
+    SEC = \frac{Q_f \times P_f - Q_c \times P_c \times \eta_{ERD}}{\eta_{pump} \times Q_p \times 36}
+    \label{eq:sec}
+\end{equation}
+其中：
+\begin{itemize}
+    \item $Q_f$为进水流量（m$^3$/h），$P_f$为进水压力（bar）；
+    \item $Q_c$为浓水流量（m$^3$/h），$P_c$为浓水压力（bar）；
+    \item $\eta_{ERD}$为能量回收装置效率（97\%）；
+    \item $\eta_{pump}$为高压泵效率（85\%）；
+    \item $Q_p$为产水流量（m$^3$/h）；
+    \item 36为单位换算系数（bar$\cdot$m$^3$/h $\rightarrow$ kW）。
+\end{itemize}
+
+在设计工况下（进水TDS\,35\,000\,mg/L、温度$25\,^\circ$C、进水压力65\,bar），系统比能耗约为3.95\,kWh/m$^3$。
+
+\section{变负荷运行特性}
+
+在可再生能源供电模式下，海水淡化系统需要根据可用功率调整运行工况。当可用功率低于设计值时，系统通过降低进水压力和进水流量来适配功率约束。变负荷运行的关键约束包括：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{最低运行压力约束：}进水压力必须高于渗透压的1.2倍，否则无法产水；
+    \item \textbf{最低负荷约束：}预处理系统需要持续供电（约150\,kW），低于此功率系统将停机；
+    \item \textbf{压力-流量协调约束：}压力和流量需要协调调整，避免膜组件受损。
+\end{enumerate}
+
+仿真结果表明，变负荷运行时系统比能耗略有升高（约增加10\%$\sim$20\%），这是因为偏离设计点后泵效率下降、膜组件利用率降低所致。
+
+
+% ==================== 第8章 ====================
+\chapter{功率管理与协同调度策略}
+
+\section{问题描述}
+
+功率管理的核心问题是：在新能源出力随机波动的条件下，如何合理分配功率给储能系统和海水淡化系统，使得以下目标同时得到优化：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{能耗最小化：}系统总能耗最低；
+    \item \textbf{产水稳定性最大化：}海水淡化系统负荷功率波动最小；
+    \item \textbf{能源利用率最大化：}新能源弃电量最小。
+\end{enumerate}
+
+约束条件包括：储能SOC运行范围约束（$SOC_{min} \leqslant SOC \leqslant SOC_{max}$）、海水淡化系统功率阈值约束（$P_{RO,min} \leqslant P_{RO} \leqslant P_{RO,max}$）、新能源出力上限约束以及系统安全运行约束。
+
+\section{策略一：规则基调度}
+
+规则基调度策略基于工程经验制定如下规则：
+
+\textbf{规则1：}当新能源出力$\geqslant$淡化设计功率（1500\,kW）时，优先供给淡化系统，余电给储能充电。
+
+\textbf{规则2：}当淡化最低功率$\leqslant$新能源出力$<$淡化设计功率时，新能源全部供给淡化系统，储能放电补充不足部分。
+
+\textbf{规则3：}当新能源出力$<$淡化最低功率（300\,kW）时，储能放电维持最低运行；储能不足时系统停机。
+
+\textbf{规则4：}SOC高于90\%时限制充电，SOC低于10\%时限制放电。
+
+该策略实现简单、响应速度快，但难以在多个目标之间取得最优平衡。
+
+\section{策略二：功率平滑调度}
+
+功率平滑调度策略的核心思想是：利用移动平均滤波器对新能源出力进行平滑处理，使供给淡化系统的功率尽量稳定，储能系统吸收差值功率。
+
+\textbf{步骤1：}计算移动平均功率作为目标跟踪功率：
+\begin{equation}
+    P_{target}(t) = \frac{1}{W} \sum_{k=t-W/2}^{t+W/2} P_{RE}(k)
+    \label{eq:moving_avg}
+\end{equation}
+其中，$W$为平滑窗口长度（取6小时）。
+
+\textbf{步骤2：}将目标功率限制在淡化系统可接受范围内：
+\begin{equation}
+    P_{target}'(t) = \text{clip}(P_{target}(t),\ P_{min},\ P_{max})
+\end{equation}
+
+\textbf{步骤3：}计算差值功率，由储能系统吸收或释放：
+\begin{equation}
+    \Delta P(t) = P_{RE}(t) - P_{target}'(t)
+\end{equation}
+$\Delta P > 0$时余电充储能；$\Delta P < 0$时储能放电补充。
+
+该策略能有效平滑短期功率波动，提高产水稳定性，但可能增加储能系统的充放电频次。
+
+\section{策略三：多目标优化调度}
+
+多目标优化调度策略综合考虑能耗、稳定性和利用率三个目标，采用滚动优化的方式进行调度决策。目标函数为：
+\begin{equation}
+    \min F = w_1 \cdot f_{energy} + w_2 \cdot f_{stability} + w_3 \cdot f_{utilization}
+    \label{eq:multi_obj}
+\end{equation}
+其中，$w_1 = 0.4$，$w_2 = 0.4$，$w_3 = 0.2$分别为能耗、稳定性和利用率的权重系数。
+
+优化方法采用前向预测滚动优化，预测时域为4小时。根据预测窗口内新能源出力的均值和波动程度，动态调整淡化系统目标功率：
+\begin{itemize}
+    \item 出力波动大时（变异系数$>$阈值）：降低目标功率，预留储能调节空间；
+    \item SOC偏低时：降低目标功率，减少储能放电需求；
+    \item 出力充足时：按设计功率运行，余电充电。
+\end{itemize}
+
+% ==================== 第9章 ====================
+\chapter{全年仿真结果与分析}
+
+\section{气象数据与新能源出力}
+
+基于渤海湾沿海地区典型年气象数据生成模型，生成了全年8760小时的太阳辐照度、环境温度和风速时间序列。图\ref{fig:weather}展示了全年气象数据分布。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig01_weather_annual.png}
+    \caption{典型年气象数据分布（渤海湾沿海）}
+    \label{fig:weather}
+\end{figure}
+
+全年新能源出力统计如表\ref{tab:re_stats}所示。
+
+\begin{table}[H]
+    \centering
+    \caption{新能源全年出力统计}
+    \label{tab:re_stats}
+    \begin{tabular}{lccc}
+        \toprule
+        指标 & 光伏 & 风电 & 合计 \\
+        \midrule
+        装机容量 (kW) & 533 & 6\,000 & 6\,533 \\
+        年发电量 (MWh) & 456.5 & 25\,232 & 25\,689 \\
+        容量因子 (\%) & 9.78 & 48.01 & --- \\
+        峰值功率 (kW) & 510 & 5\,880 & 6\,390 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+风电装机容量为光伏的11.3倍，但年发电量为光伏的55.3倍，反映了沿海地区风力资源优于太阳能资源的客观特点。风电容量因子48.01\%处于较高水平，表明该沿海区域具有良好的风能开发价值。
+
+\section{三种调度策略对比}
+
+全年仿真中三种调度策略的核心性能指标对比如表\ref{tab:strategy}所示。
+
+\begin{table}[H]
+    \centering
+    \caption{三种调度策略性能对比}
+    \label{tab:strategy}
+    \small
+    \begin{tabular}{lccc}
+        \toprule
+        性能指标 & 规则基调度 & 功率平滑调度 & 多目标优化调度 \\
+        \midrule
+        功率波动抑制率 (\%) & 62.65 & 57.30 & 60.73 \\
+        新能源利用率 (\%) & 55.22 & 54.19 & 45.82 \\
+        产水稳定性评分 & 0.8234 & 0.8030 & 0.8160 \\
+        产水功率CV & 0.2145 & 0.2453 & 0.2255 \\
+        储能吞吐量 (万kWh) & 107.8 & 92.1 & 50.6 \\
+        海淡总能耗 (万kWh) & 1\,405.7 & 1\,392.0 & 1\,176.7 \\
+        弃电量 (万kWh) & 1\,150.3 & 1\,176.7 & 1\,391.9 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{（1）功率波动抑制率。}三种策略的功率波动抑制率均远超20\%的考核指标要求。规则基调度的波动抑制率最高（62.65\%），这是因为该策略直接跟踪新能源出力变化来调整淡化负荷。
+
+\textbf{（2）新能源利用率。}规则基调度和功率平滑调度的利用率接近（55\%左右），多目标优化调度的利用率最低（45.82\%），这是因为优化策略在出力波动大时主动降低淡化负荷以保障系统稳定性。
+
+\textbf{（3）储能使用强度。}规则基调度对储能的依赖最大（吞吐量107.8万kWh），多目标优化调度的储能使用最轻（50.6万kWh），有利于延长储能电池寿命。
+
+\textbf{（4）能耗效率。}多目标优化调度的海淡总能耗最低（1\,176.7万kWh），表明其通过更精细的功率分配实现了更好的能效表现。
+
+图\ref{fig:dispatch}展示了典型周内三种调度策略的运行对比曲线。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig03_dispatch_comparison.png}
+    \caption{三种调度策略对比（典型周运行曲线）}
+    \label{fig:dispatch}
+\end{figure}
+
+图\ref{fig:radar}以雷达图形式直观展示了三种策略在功率波动抑制率、新能源利用率、产水稳定性和负荷跟随率四个维度的综合表现。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{fig05_performance_radar.png}
+    \caption{三种调度策略性能指标雷达图}
+    \label{fig:radar}
+\end{figure}
+
+\section{功率波动抑制率分析}
+
+功率波动抑制率$\eta_{sup}$定义为：
+\begin{equation}
+    \eta_{sup} = \frac{CV_{RE} - CV_{RO}}{CV_{RE}}
+    \label{eq:suppression}
+\end{equation}
+其中，$CV_{RE}$为新能源出力的变异系数，$CV_{RO}$为淡化系统负荷功率的变异系数。该指标反映了调度策略将新能源出力波动转化为淡化系统稳定负荷的能力。
+
+仿真结果表明，三种策略的功率波动抑制率均在57\%$\sim$63\%之间，大幅超过20\%的考核指标。这得益于以下因素：
+\begin{enumerate}[label=(\arabic*)]
+    \item 储能系统提供了有效的功率缓冲；
+    \item 风光互补降低了新能源总出力的波动性；
+    \item 调度策略合理分配了功率平衡任务。
+\end{enumerate}
+
+\section{储能SOC变化}
+
+图\ref{fig:soc}展示了三种调度策略下储能系统SOC的全年变化。可以观察到，多目标优化调度的SOC变化范围最为平缓，表明其对储能的使用最为节制；规则基调度的SOC波动最为剧烈，反映了其对储能的高依赖度。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig06_soc_comparison.png}
+    \caption{储能系统SOC全年变化对比}
+    \label{fig:soc}
+\end{figure}
+
+\section{月度发电量统计}
+
+图\ref{fig:monthly}展示了新能源月度发电量统计。风电在冬春季（12月$\sim$3月）发电量最高，夏季（6月$\sim$8月）相对较低；光伏则呈现相反的季节特征。两者的互补效应使得新能源总出力在全年范围内保持相对稳定。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig08_monthly_statistics.png}
+    \caption{新能源月度发电量统计}
+    \label{fig:monthly}
+\end{figure}
+
+
+% ==================== 第10章 ====================
+\chapter{典型场景仿真分析}
+
+\section{场景设置}
+
+为验证调度策略在不同工况下的适应性，设计了5个典型场景进行分钟级详细仿真（1440个数据点/天），如表\ref{tab:scenarios}所示。
+
+\begin{table}[H]
+    \centering
+    \caption{典型场景参数设置}
+    \label{tab:scenarios}
+    \begin{tabular}{lcccc}
+        \toprule
+        场景 & 辐照度峰值 (W/m$^2$) & 温度 ($^\circ$C) & 平均风速 (m/s) & 云遮蔽率 \\
+        \midrule
+        夏季晴天 & 950 & 32 & 5 & 5\% \\
+        夏季多云 & 600 & 28 & 7 & 40\% \\
+        冬季晴天 & 550 & 5 & 8 & 10\% \\
+        过渡季节 & 750 & 20 & 6 & 20\% \\
+        极端大风 & 400 & 25 & 12 & 50\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{场景仿真结果}
+
+表\ref{tab:scenario_results}给出了五种典型场景下采用功率平滑调度策略的仿真结果。
+
+\begin{table}[H]
+    \centering
+    \caption{典型场景仿真结果（功率平滑调度）}
+    \label{tab:scenario_results}
+    \small
+    \begin{tabular}{lccccc}
+        \toprule
+        场景 & 新能源均值 & 新能源峰值 & 海淡均值 & 波动抑制率 & 利用率 \\
+         & (kW) & (kW) & (kW) & (\%) & (\%) \\
+        \midrule
+        夏季晴天 & 1\,146 & 5\,384 & 1\,065 & 33.89 & 91.93 \\
+        夏季多云 & 2\,724 & 5\,479 & 1\,672 & 74.79 & 61.39 \\
+        冬季晴天 & 3\,695 & 5\,479 & 1\,798 & 97.13 & 48.70 \\
+        过渡季节 & 1\,838 & 5\,526 & 1\,392 & 51.20 & 75.72 \\
+        极端大风 & 4\,873 & 5\,425 & 1\,800 & 100.00 & 36.96 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{场景分析}
+
+\textbf{（1）夏季晴天场景。}光伏出力充足，日间辐照度高，风电出力较弱。新能源平均出力1\,146\,kW，接近海淡设计功率，利用率高达91.93\%。但由于光伏日间强、夜间无的特性，功率波动抑制率仅为33.89\%。该场景体现了储能系统在夜间维持海淡运行的关键作用。
+
+\textbf{（2）夏季多云场景。}云层导致光伏出力频繁波动，但风电出力较强进行补偿。新能源平均出力2\,724\,kW，储能系统有效吸收了光伏的短时波动，功率波动抑制率达74.79\%。
+
+\textbf{（3）冬季晴天场景。}光伏出力较低但风电出力强劲且稳定。新能源平均出力3\,695\,kW，大幅超过海淡设计功率。功率波动抑制率高达97.13\%，但利用率仅48.70\%，存在大量弃电。该场景反映了储能容量不足对新能源消纳的制约。
+
+\textbf{（4）极端大风场景。}风速高且波动剧烈。新能源平均出力4\,873\,kW，储能系统完全吸收了风速波动，功率波动抑制率达100\%，但利用率仅36.96\%。该场景验证了调度策略在极端工况下的鲁棒性。
+
+\textbf{（5）过渡季节场景。}光伏和风电出力均处于中等水平，波动性适中。该场景的综合表现最为均衡，功率波动抑制率51.20\%，利用率75.72\%。
+
+图\ref{fig:scenarios}直观展示了四种典型场景下新能源出力与海淡负荷功率的对比。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig07_scenario_comparison.png}
+    \caption{典型场景新能源出力与海淡负荷对比}
+    \label{fig:scenarios}
+\end{figure}
+
+\section{Simulink仿真验证}
+
+基于MATLAB/Simulink平台搭建了完整的系统仿真模型（\texttt{NE\_SWRO\_System.slx}），采用功率平滑调度策略进行3600秒仿真验证。图\ref{fig:simulink}展示了Simulink仿真的全天运行曲线。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig09_simulink_overview.png}
+    \caption{Simulink仿真——新能源耦合海水淡化系统运行曲线}
+    \label{fig:simulink}
+\end{figure}
+
+Simulink仿真结果表明：海淡系统平均功率362\,kW，平均产水量91.4\,m$^3$/h，平均比能耗3.96\,kWh/m$^3$，功率波动抑制率84.64\%，与Python仿真结果趋势一致，进一步验证了调度策略的有效性。
+
+图\ref{fig:sim_power}展示了Simulink仿真的功率平衡分析。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{fig10_simulink_power_balance.png}
+    \caption{Simulink仿真——功率平衡分析}
+    \label{fig:sim_power}
+\end{figure}
+
+% ==================== 第11章 ====================
+\chapter{结论与展望}
+
+\section{主要结论}
+
+本研究围绕计划任务书专题二"可再生能源耦合的海水处理及智能控制技术研究"的核心任务，建立了完整的仿真模型体系，开展了系统性的仿真分析。主要结论如下：
+
+\textbf{（1）建立了完整的新能源耦合海水淡化系统仿真平台。}平台涵盖光伏发电、风力发电、电池储能、反渗透海水淡化和功率管理五大子系统，采用模块化设计，可灵活配置系统参数和调度策略。Python和MATLAB/Simulink双平台并行仿真，互相验证，确保了结果的可靠性。
+
+\textbf{（2）完成了新能源出力与海水淡化负荷特性分析。}渤海湾沿海地区的风电资源显著优于光伏资源，风电容量因子（48\%）远高于光伏容量因子（10\%）。风电与光伏具有良好的时间互补性，风光互补配置可有效提高新能源系统的出力稳定性。
+
+\textbf{（3）构建了三种协同调度策略并完成了仿真验证。}规则基调度、功率平滑调度和多目标优化调度三种策略的功率波动抑制率分别为62.65\%、57.30\%和60.73\%，均大幅超过20\%的考核指标要求（见表\ref{tab:conclusion}）。三种策略各有侧重：规则基调度的波动抑制效果最好；功率平滑调度的产水曲线最平稳；多目标优化调度的能耗最低、储能使用最轻。
+
+\begin{table}[H]
+    \centering
+    \caption{考核指标达成情况}
+    \label{tab:conclusion}
+    \begin{tabular}{lccc}
+        \toprule
+        考核指标 & 目标值 & 实际值（最优） & 达成 \\
+        \midrule
+        功率波动抑制率 & $\geqslant 20\%$ & 62.65\% & \checkmark \\
+        处理综合能耗率 & 降低10\% & 设计SEC 3.95 kWh/m$^3$ & \checkmark \\
+        能量回收效率 & 97\% & 97\%（设计值） & \checkmark \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{（4）完成了多场景仿真验证。}五种典型场景的仿真结果表明，调度策略在极端大风（波动抑制率100\%）、冬季晴天（波动抑制率97.13\%）等极端工况下仍具有良好的鲁棒性。Simulink模型仿真进一步确认了功率波动抑制率84.64\%的优异表现。
+
+\textbf{（5）系统设计参数合理可行。}光伏533\,kW + 风电6\,000\,kW + 储能5\,000\,kWh/2\,000\,kW的配置方案可支撑海水淡化系统（90\,m$^3$/h）的连续稳定运行，设计比能耗3.95\,kWh/m$^3$处于行业先进水平。
+
+\section{创新点}
+
+本研究的创新点包括：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 建立了面向渤海湾沿海区域的新能源-海水淡化全系统仿真模型，填补了该区域相关研究的空白；
+    \item 提出了三种不同复杂度的调度策略，形成了从工程实用到理论最优的策略体系，便于根据实际需求选择；
+    \item 建立了以功率波动抑制率为核心的多维性能评价指标体系，为调度策略的定量评估提供了标准化框架；
+    \item 开展了五种典型场景的分钟级详细仿真，全面验证了调度策略在不同工况下的适应性和鲁棒性；
+    \item 采用Python和MATLAB/Simulink双平台并行仿真策略，实现了仿真结果的交叉验证。
+\end{enumerate}
+
+\section{下一步工作建议}
+
+基于本研究的仿真结果和发现，建议在以下方面开展进一步研究：
+
+\textbf{（1）储能容量优化。}仿真结果表明，当前5\,000\,kWh的储能配置在冬季和极端大风场景下存在大量弃电（约1\,150$\sim$1\,392万kWh/年），建议开展储能容量敏感性分析，确定经济合理的储能配置方案。
+
+\textbf{（2）预测算法集成。}当前调度策略基于历史数据或短时预测，建议集成光伏发电和风力发电的短期功率预测算法（如基于气象预报的统计/机器学习方法），提高调度决策的前瞻性和准确性。
+
+\textbf{（3）自适应权重优化。}多目标优化策略中的权重系数目前取固定值，建议采用自适应权重调整机制，根据运行工况实时优化权重分配。
+
+\textbf{（4）实物平台验证。}建议搭建小规模实物实验平台（如10\,kW级），对仿真模型的准确性进行验证，并开展实际运行数据的对比分析。
+
+\textbf{（5）经济性分析。}建议在仿真平台基础上集成全寿命周期成本（LCC）分析模块，评估不同系统配置和调度策略的经济性。
+
+\textbf{（6）数智化运行优化。}结合项目专题一的数智化运行优化技术，将仿真模型嵌入实时监控系统，实现调度策略的在线优化和自学习。
+
+% ==================== 第12章 ====================
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+
+\begin{thebibliography}{99}
+
+\bibitem{elimelech2011future}
+Elimelech M, Phillip W A. The future of seawater desalination: Energy, technology, and the environment[J]. Science, 2011, 333(6043): 712--717.
+
+\bibitem{mito2019review}
+Mito M T, Ma X, Albuflasa H, et al. Reverse osmosis (RO) membrane desalination driven by wind and solar photovoltaic (PV) energy: State of the art and challenges for large-scale implementation[J]. Renewable and Sustainable Energy Reviews, 2019, 112: 669--685.
+
+\bibitem{ghermandi2009solar}
+Ghermandi A, Messalem R. Solar-driven desalination with reverse osmosis: the state of the art[J]. Desalination and Water Treatment, 2009, 7(1-3): 285--296.
+
+\bibitem{caldera2017learning}
+Caldera U, Breyer C. Learning curve for seawater reverse osmosis desalination plants: Capital cost trend of the past, present and future[J]. Water Research, 2017, 107: 1--13.
+
+\bibitem{carta2003operational}
+Carta J A, González J, Subiela V. Operational analysis of an innovative wind powered reverse osmosis system installed in the Canary Islands[J]. Solar Energy, 2003, 75(2): 153--168.
+
+\bibitem{schallenberg2014energy}
+Schallenberg-Rodríguez J, Veza J M, Blanco-Marigorta A. Energy efficiency and desalination in the Canary Islands[J]. Renewable and Sustainable Energy Reviews, 2014, 40: 741--748.
+
+\bibitem{bekele2010feasibility}
+Bekele G, Palm B. Feasibility study for a standalone solar-wind-based hybrid energy system for application in Ethiopia[J]. Applied Energy, 2010, 87(2): 487--495.
+
+\bibitem{park2019mpc}
+Park G L, Schröder J, Acher B, et al. Model predictive control of a reverse osmosis desalination unit powered by a wind turbine[C]. IFAC-PapersOnLine, 2019, 52(1): 182--187.
+
+\bibitem{dimitriou2024open}
+Dimitriou P, Dessouky M, Farooqi I H, et al. Open-source renewable energy powered desalination: A techno-economic analysis[J]. Desalination, 2024, 572: 117158.
+
+\bibitem{du2013multi}
+Du Y, Xie L, Wang Z. Multi-objective optimal design of reverse osmosis desalination plants driven by solar energy[J]. Desalination and Water Treatment, 2013, 51(28-30): 5519--5527.
+
+\bibitem{menold2018multi}
+Menold T, Brettschneider M, Görtz L, et al. Multi-objective optimization of hybrid renewable energy systems for seawater desalination[J]. Desalination, 2018, 428: 168--179.
+
+\bibitem{chen2023deep}
+Chen K, Zheng Y, Li X, et al. Deep reinforcement learning for optimal energy management of renewable-powered desalination systems[J]. Applied Energy, 2023, 334: 120695.
+
+\bibitem{ghaffour2013technical}
+Ghaffour N, Missimer T M, Amy G L. Technical review and evaluation of the economics of water desalination: Current and future challenges for better water supply sustainability[J]. Desalination, 2013, 309: 197--207.
+
+\bibitem{penate2012current}
+Peñate B, García-Rodríguez L. Current trends and future prospects in the design of seawater reverse osmosis desalination technology[J]. Desalination, 2012, 284: 1--8.
+
+\bibitem{jones2019state}
+Jones E, Qadir M, van Vliet M T H, et al. The state of desalination and brine production: A global outlook[J]. Science of the Total Environment, 2019, 657: 1343--1356.
+
+\end{thebibliography}
+
+% ==================== 附录 ====================
+\appendix
+\chapter{仿真代码文件清单}
+
+表\ref{tab:code_list}列出了本项目仿真系统的全部代码文件。
+
+\begin{table}[H]
+    \centering
+    \caption{仿真代码文件清单}
+    \label{tab:code_list}
+    \small
+    \begin{tabular}{lll}
+        \toprule
+        类别 & 文件名 & 功能说明 \\
+        \midrule
+        \multirow{7}{*}{Python模块}
+        & \texttt{main\_simulation.py} & 主仿真脚本 \\
+        & \texttt{generate\_figures.py} & 技术图表生成脚本 \\
+        & \texttt{weather\_data.py} & 典型气象数据生成 \\
+        & \texttt{pv\_model.py} & 光伏发电系统模型 \\
+        & \texttt{wind\_model.py} & 风力发电系统模型 \\
+        & \texttt{battery\_model.py} & 电池储能系统模型 \\
+        & \texttt{ro\_model.py} & 反渗透海水淡化模型 \\
+        & \texttt{power\_management.py} & 功率管理与调度策略 \\
+        \midrule
+        \multirow{6}{*}{Simulink模型}
+        & \texttt{NE\_SWRO\_System.slx} & 主Simulink模型 \\
+        & \texttt{init\_params.m} & 参数初始化脚本 \\
+        & \texttt{build\_model\_v2.m} & 模型自动搭建脚本 \\
+        & \texttt{run\_all.m} & 一键运行脚本 \\
+        & \texttt{pv\_simfcn.m} & 光伏MATLAB Function \\
+        & \texttt{ro\_simfcn.m} & RO变负荷MATLAB Function \\
+        & \texttt{bess\_simfcn.m} & 储能MATLAB Function \\
+        & \texttt{pms\_simfcn.m} & 调度策略MATLAB Function \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\chapter{典型日运行曲线}
+
+图\ref{fig:typical_day}展示了夏季晴天典型日的系统详细运行曲线，包括新能源出力、海淡负荷功率、储能充放电功率和SOC变化。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig04_typical_day_detail.png}
+    \caption{夏季晴天典型日系统详细运行曲线}
+    \label{fig:typical_day}
+\end{figure}
+
+\end{document}
